@@ -9,3 +9,9 @@ node_modules
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 /.vscode
+
+# Claude local state (contract and rules are tracked)
+!/.claude/
+/.claude/*
+!/.claude/rules/
+CLAUDE.local.md
