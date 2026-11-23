@@ -12,7 +12,7 @@
 		"build": "vite build",
 		"preview": "vite preview",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
-		"test": "vitest run --passWithNoTests",
+		"test": "vitest run",
 		"format": "prettier --write .",
 		"format:check": "prettier --check .",
 		"gate": "pnpm check && pnpm test && pnpm build"
