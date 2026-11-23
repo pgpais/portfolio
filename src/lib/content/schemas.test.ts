@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseProject } from './load';
+import { parseDeepDive, parseProject } from './load';
 import { jamData, mediaPaths, projectData } from './test-fixtures/content';
 
 const parse = (data: unknown) => parseProject('fixture-game', data, mediaPaths);
@@ -54,10 +54,65 @@ describe('Project and Jam entry schemas', () => {
 		expect(text).toContain('end must not be before start');
 	});
 
+	it('refuses a Project or Contribution with no Skill tags', () => {
+		expect(problemText(projectData({ skills: [] }))).toContain(
+			'skills: needs at least one Skill tag'
+		);
+		expect(
+			problemText(projectData({ contributions: [{ text: 'Built it.', skills: [] }] }))
+		).toContain('contributions.0.skills: needs at least one Skill tag');
+	});
+
+	it('refuses a Jam entry missing period or skills', () => {
+		const { period: _, skills: __, ...data } = jamData;
+		const text = problemText(data);
+		expect(text).toMatch(/index\.md: period:/);
+		expect(text).toMatch(/index\.md: skills:/);
+	});
+
 	it('refuses non-https links', () => {
 		const text = problemText(
 			projectData({ links: [{ label: 'Site', url: 'http://example.com' }] })
 		);
 		expect(text).toContain('links.0.url: must be an https: URL');
+	});
+});
+
+describe('Deep dive schema', () => {
+	const deepDive = (overrides: Record<string, unknown> = {}) => ({
+		title: 'Netcode',
+		summary: 'How sync works.',
+		published: '2026-10-05',
+		skills: ['godot'],
+		...overrides
+	});
+	const deepDiveText = (data: unknown) =>
+		parseDeepDive('fixture-game', 'netcode', data).problems.join('\n');
+
+	it('accepts a complete Deep dive', () => {
+		const result = parseDeepDive('fixture-game', 'netcode', deepDive({ updated: '2026-11-01' }));
+		expect(result.problems).toEqual([]);
+		expect(result.value?.projectSlug).toBe('fixture-game');
+	});
+
+	it('refuses malformed published and updated dates', () => {
+		expect(deepDiveText(deepDive({ published: '2026-10' }))).toContain(
+			'fixture-game/netcode.md: published: must be a YYYY-MM-DD date'
+		);
+		expect(deepDiveText(deepDive({ updated: '2026-10-32' }))).toContain(
+			'updated: must be a YYYY-MM-DD date'
+		);
+	});
+
+	it('refuses updated before published', () => {
+		expect(deepDiveText(deepDive({ updated: '2026-10-01' }))).toContain(
+			'updated must not be before published'
+		);
+	});
+
+	it('refuses a Deep dive with no Skill tags', () => {
+		expect(deepDiveText(deepDive({ skills: [] }))).toContain(
+			'skills: needs at least one Skill tag'
+		);
 	});
 });

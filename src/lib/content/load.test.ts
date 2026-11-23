@@ -9,7 +9,7 @@ import {
 	type Content
 } from './load';
 import type { JamEntry, Project } from './schemas';
-import { contentFiles, jamData, projectData, siteYaml } from './test-fixtures/content';
+import { contentFiles, jamData, mediaPaths, projectData, siteYaml } from './test-fixtures/content';
 
 const project = (slug: string, overrides: Record<string, unknown> = {}) =>
 	({ ...projectData(overrides), slug }) as Project;
@@ -57,6 +57,52 @@ describe('content loading', () => {
 		]);
 	});
 
+	it('checkReferences reports unknown Skill tags in Jam entries and Deep dives', () => {
+		const problems = checkReferences(
+			content({
+				jamEntries: [jam('jam-game', '2023-04')],
+				deepDives: {
+					'fixture-game': [
+						{
+							title: 'Netcode',
+							summary: 'How sync works.',
+							published: '2026-10-05',
+							skills: ['netcode'],
+							slug: 'netcode',
+							projectSlug: 'fixture-game'
+						}
+					]
+				}
+			})
+		);
+		expect(problems).toEqual([
+			'src/content/projects/jam-game/index.md: skills.0: unknown Skill tag "unity"',
+			'src/content/projects/fixture-game/netcode.md: skills.0: unknown Skill tag "netcode"'
+		]);
+	});
+
+	it('returns sorted content when every file is valid', () => {
+		const result = buildContent(
+			contentFiles({
+				projects: {
+					'fixture-game': projectData(),
+					'featured-game': projectData({ featured: true, order: 5 }),
+					'jam-game': { ...jamData }
+				},
+				media: { 'fixture-game': mediaPaths, 'featured-game': mediaPaths }
+			})
+		);
+		expect(result.projects.map((p) => p.slug)).toEqual(['featured-game', 'fixture-game']);
+		expect(result.jamEntries.map((j) => j.slug)).toEqual(['jam-game']);
+		expect(result.site.bio).toBe('A bio.');
+	});
+
+	it('still checks Skill tags when skills.yaml is an empty list', () => {
+		expect(() => buildContent(contentFiles({ skills: '[]' }))).toThrow(
+			'src/content/projects/fixture-game/index.md: skills.0: unknown Skill tag "godot"'
+		);
+	});
+
 	it('reports every problem, not only the first', () => {
 		const files = contentFiles({
 			projects: {
@@ -98,6 +144,22 @@ describe('content loading', () => {
 		expect(result.problems).toEqual([
 			'src/content/site.yaml: availability.freelance: must be available, limited or booked'
 		]);
+	});
+
+	it('parseSite requires bio, engines and research', () => {
+		const text = siteYaml.replace(/^(bio|engines|research):.*\n/gm, '');
+		const fields = parseSite(text).problems.map((problem) => problem.split(': ')[1]);
+		expect(fields).toEqual(expect.arrayContaining(['bio', 'engines', 'research']));
+	});
+
+	it('parseSite refuses non-https links', () => {
+		const result = parseSite(siteYaml.replace('https://github.com', 'http://github.com'));
+		expect(result.problems).toEqual(['src/content/site.yaml: links.0.url: must be an https: URL']);
+	});
+
+	it('parseSkills refuses ids that are not kebab-case', () => {
+		const result = parseSkills('- { id: Game_Dev, label: Game dev, group: Game Development }');
+		expect(result.problems).toEqual(['src/content/skills.yaml: 0.id: must be a kebab-case id']);
 	});
 
 	it('parseSkills refuses duplicate ids', () => {

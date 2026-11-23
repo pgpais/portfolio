@@ -186,7 +186,7 @@ export function buildContent(files: ContentFiles): Content {
 	};
 
 	const site = collect(parseSite(files.site));
-	const skills = collect(parseSkills(files.skills)) ?? [];
+	const skills = collect(parseSkills(files.skills));
 	const projects: Project[] = [];
 	const jamEntries: JamEntry[] = [];
 	for (const [slug, data] of Object.entries(files.projects)) {
@@ -204,12 +204,13 @@ export function buildContent(files: ContentFiles): Content {
 
 	const content: Content = {
 		site: site as Site,
-		skills,
+		skills: skills ?? [],
 		projects: sortProjects(projects),
 		jamEntries: sortJamEntries(jamEntries),
 		deepDives
 	};
-	if (skills.length) problems.push(...checkReferences(content));
+	// Skip only when skills.yaml failed to parse (already reported), not when it is empty.
+	if (skills) problems.push(...checkReferences(content));
 
 	if (problems.length || !site) {
 		throw new Error(`Content has ${problems.length} problem(s):\n${problems.join('\n')}`);
