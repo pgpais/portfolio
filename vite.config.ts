@@ -1,9 +1,10 @@
+import { enhancedImages } from '@sveltejs/enhanced-img';
 import { sveltekit } from '@sveltejs/kit/vite';
-import type { UserConfig } from 'vite';
-import UnoCSS from 'unocss/vite';
+import { defineConfig } from 'vitest/config';
 
-const config: UserConfig = {
-	plugins: [UnoCSS(), sveltekit()]
-};
-
-export default config;
+export default defineConfig({
+	plugins: [enhancedImages(), sveltekit()],
+	test: {
+		include: ['src/**/*.test.ts']
+	}
+});
