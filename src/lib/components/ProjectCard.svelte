@@ -77,7 +77,6 @@
 	.card {
 		display: flex;
 		flex-direction: column;
-		height: 100%;
 		color: var(--color-text);
 		text-decoration: none;
 		background: var(--color-surface);

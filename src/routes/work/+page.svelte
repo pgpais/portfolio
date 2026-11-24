@@ -202,6 +202,7 @@
 		margin: var(--space-3) 0 0;
 		padding: 0;
 		display: grid;
+		align-content: start;
 		gap: var(--space-3);
 	}
 	.contributions p {

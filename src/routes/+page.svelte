@@ -75,6 +75,10 @@
 		gap: var(--card-gap);
 		grid-template-columns: 1fr;
 	}
+	/* The card stretches to its cell, so cards in a row share one height. */
+	.grid > li {
+		display: grid;
+	}
 	@media (min-width: 40rem) {
 		.grid {
 			grid-template-columns: repeat(2, 1fr);
