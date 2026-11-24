@@ -6,6 +6,7 @@
 	let { items }: { items: MediaItem[] } = $props();
 
 	let dialog: HTMLDialogElement | undefined = $state();
+	let closeButton: HTMLButtonElement | undefined = $state();
 	let open: ImageItem | undefined = $state();
 	let opener: HTMLElement | undefined;
 
@@ -13,6 +14,8 @@
 		opener = event.currentTarget as HTMLElement;
 		open = item;
 		dialog?.showModal();
+		// Focus inside the dialog, so Esc reaches it in every browser.
+		closeButton?.focus();
 	}
 	function close() {
 		dialog?.close();
@@ -21,9 +24,25 @@
 		open = undefined;
 		opener?.focus();
 	}
-	function backdropClick(event: MouseEvent) {
-		if (event.target === dialog) close();
+	function keydown(event: KeyboardEvent) {
+		// Fallback for browsers that don't close a modal dialog on Esc themselves.
+		if (event.key === 'Escape' && dialog?.open) {
+			event.preventDefault();
+			close();
+		}
 	}
+
+	// Listen on the dialog itself: some browsers (iOS Safari) never bubble a click on a
+	// non-interactive element up to Svelte's delegated handler.
+	$effect(() => {
+		const element = dialog;
+		if (!element) return;
+		const backdropClick = (event: MouseEvent) => {
+			if (event.target === element) close();
+		};
+		element.addEventListener('click', backdropClick);
+		return () => element.removeEventListener('click', backdropClick);
+	});
 </script>
 
 {#if items.length}
@@ -49,18 +68,13 @@
 	</ul>
 {/if}
 
-<!-- Esc closes natively; the backdrop click and the Close button are the pointer routes -->
-<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
-<dialog
-	bind:this={dialog}
-	onclose={closed}
-	onclick={backdropClick}
-	aria-label={open?.alt ?? 'Image'}
->
+<!-- Esc (native, with a keydown fallback), a backdrop click and the Close button all close it -->
+<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+<dialog bind:this={dialog} onclose={closed} onkeydown={keydown} aria-label={open?.alt ?? 'Image'}>
 	{#if open}
 		<enhanced:img src={open.picture} alt={open.alt} />
 	{/if}
-	<button type="button" class="close" onclick={close}>Close</button>
+	<button type="button" class="close" bind:this={closeButton} onclick={close}>Close</button>
 </dialog>
 
 <style>
@@ -94,6 +108,7 @@
 		display: block;
 	}
 	dialog {
+		cursor: pointer; /* the backdrop closes it; content resets the cursor below */
 		max-width: min(90vw, var(--max-width));
 		max-height: 90vh;
 		padding: var(--space-3);
@@ -101,6 +116,9 @@
 		border-radius: var(--radius-card);
 		background: var(--color-surface-raised);
 		color: var(--color-text);
+	}
+	dialog > :global(*) {
+		cursor: auto;
 	}
 	dialog :global(img) {
 		display: block;
