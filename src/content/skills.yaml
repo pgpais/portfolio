@@ -19,3 +19,5 @@
 - { id: multiplayer, label: Multiplayer, group: Game Development }
 - { id: networking, label: Networking, group: Game Development }
 - { id: gameplay-programming, label: Gameplay Programming, group: Game Development }
+- { id: ai, label: AI, group: Game Development }
+- { id: tool-development, label: Tool Development, group: Game Development }
