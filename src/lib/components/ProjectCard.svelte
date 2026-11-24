@@ -3,7 +3,7 @@
 	import type { Project } from '$lib/content/schemas';
 
 	/** Set to true when the project pages exist (T6); until then the card is an article, not a link, so the build's link check passes. */
-	export const PROJECT_PAGES_BUILT = false;
+	export const PROJECT_PAGES_BUILT = true;
 
 	/** Skill tags shown on a card before the "+N". */
 	export const TAG_LIMIT = 4;
