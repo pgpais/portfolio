@@ -5,7 +5,7 @@
 	import type { PageData } from './$types';
 
 	/** Set to true when the /work route exists (T5); until then "See all work" is NotBuilt so the build's link check passes. */
-	const WORK_BUILT = false;
+	const WORK_BUILT = true;
 
 	let { data }: { data: PageData } = $props();
 </script>
