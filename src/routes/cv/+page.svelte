@@ -1,16 +1,37 @@
 <script lang="ts">
+	import { goto } from '$app/navigation';
+	import { page } from '$app/state';
 	import AvailabilityBanner from '$lib/components/AvailabilityBanner.svelte';
 	import CvViewer from '$lib/components/CvViewer.svelte';
 	import JamList, { type JamListEntry } from '$lib/components/JamList.svelte';
 	import { formatPeriod, KIND_LABELS, TIMELINE_KIND_LABELS } from '$lib/components/labels';
-	import { history } from './history';
+	import { history, parseOrder, type HistoryOrder } from './history';
 	import type { PageProps } from './$types';
 
 	const CV_URL = '/Pedro_Pais_CV.pdf';
 
 	let { data }: PageProps = $props();
 
-	const groups = $derived(history(data.projects, data.timeline, 'highlights'));
+	const ORDER_LABELS: Record<HistoryOrder, string> = {
+		highlights: 'Highlights',
+		chronological: 'Chronological'
+	};
+
+	// `?order=` is read in an effect: prerendering has no search params, so the built HTML is Highlights.
+	let orderParam: string | null = $state(null);
+	$effect(() => {
+		orderParam = page.url.searchParams.get('order');
+	});
+	const order = $derived(parseOrder(orderParam));
+
+	const groups = $derived(history(data.projects, data.timeline, order));
+
+	function choose(next: HistoryOrder) {
+		goto(next === 'chronological' ? '?order=chronological' : page.url.pathname, {
+			keepFocus: true,
+			noScroll: true
+		});
+	}
 	const jamEntries: JamListEntry[] = $derived(data.jamEntries);
 </script>
 
@@ -31,8 +52,21 @@
 
 <section aria-labelledby="history-heading">
 	<h2 id="history-heading">History</h2>
-	{#each groups as group (group.heading)}
-		<h3>{group.heading}</h3>
+	<div class="order" role="group" aria-label="History order">
+		{#each Object.entries(ORDER_LABELS) as [value, label] (value)}
+			<button
+				type="button"
+				aria-pressed={value === order}
+				onclick={() => choose(value as HistoryOrder)}
+			>
+				{label}
+			</button>
+		{/each}
+	</div>
+	{#each groups as group (group.heading ?? 'all')}
+		{#if group.heading}
+			<h3>{group.heading}</h3>
+		{/if}
 		<ul class="rows">
 			{#each group.items as item (item.type === 'project' ? `p-${item.slug}` : `t-${item.id}`)}
 				<li class={item.type}>
@@ -101,6 +135,27 @@
 	}
 	h2 {
 		margin-bottom: var(--space-3);
+	}
+	.order {
+		display: flex;
+		gap: var(--space-2);
+		margin-bottom: var(--space-3);
+	}
+	button {
+		font: inherit;
+		font-size: var(--step--1);
+		color: var(--color-text);
+		background: transparent;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-card);
+		padding: var(--space-1) var(--space-2);
+		cursor: pointer;
+		white-space: nowrap;
+	}
+	button[aria-pressed='true'] {
+		background: var(--color-accent);
+		color: var(--color-on-accent);
+		border-color: var(--color-accent);
 	}
 	h3 {
 		font-size: var(--step-1);

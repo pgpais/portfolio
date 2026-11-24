@@ -9,21 +9,35 @@ export type HistoryTimelineEntry = Pick<
 export type HistoryItem =
 	({ type: 'project' } & HistoryProject) | ({ type: 'timeline' } & HistoryTimelineEntry);
 
-export type HistoryGroup = { heading: string; items: HistoryItem[] };
+export type HistoryGroup = { heading?: string; items: HistoryItem[] };
 
 export type HistoryOrder = 'highlights' | 'chronological';
+
+/** The History order from `?order=`; anything but `chronological` is Highlights. */
+export function parseOrder(value: string | null): HistoryOrder {
+	return value === 'chronological' ? 'chronological' : 'highlights';
+}
 
 /**
  * The History on `/cv` (Decision 0018). Highlights: Projects (in the given `/work` order), then
  * Timeline entries as Roles (in the given newest-first order); an empty group is left out.
- * Chronological is built in a later task; until then it falls back to Highlights.
+ * Chronological: one group with no heading, both kinds mixed, newest `period.start` first; on a
+ * tie a Project comes before a Timeline entry, and each source keeps its given order.
  */
 export function history(
 	projects: HistoryProject[],
 	timeline: HistoryTimelineEntry[],
 	order: HistoryOrder
 ): HistoryGroup[] {
-	void order;
+	if (order === 'chronological') {
+		const items: HistoryItem[] = [
+			...projects.map((project) => ({ type: 'project' as const, ...project })),
+			...timeline.map((entry) => ({ type: 'timeline' as const, ...entry }))
+		];
+		// Array.prototype.sort is stable; the concatenation puts Projects first, so ties resolve to them.
+		items.sort((a, b) => b.period.start.localeCompare(a.period.start));
+		return items.length > 0 ? [{ items }] : [];
+	}
 	const groups: HistoryGroup[] = [
 		{
 			heading: 'Projects',

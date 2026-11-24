@@ -1,21 +1,20 @@
 import { describe, expect, it } from 'vitest';
-import { history, type HistoryProject, type HistoryTimelineEntry } from './history';
+import { history, parseOrder, type HistoryProject, type HistoryTimelineEntry } from './history';
 
-const period = { start: '2024-01' };
-const project = (slug: string): HistoryProject => ({
+const project = (slug: string, start = '2024-01'): HistoryProject => ({
 	slug,
 	title: slug,
 	pitch: 'Pitch.',
 	role: 'Programmer',
-	period,
+	period: { start },
 	kind: 'game'
 });
-const entry = (id: string): HistoryTimelineEntry => ({
+const entry = (id: string, start = '2024-01'): HistoryTimelineEntry => ({
 	id,
 	title: id,
 	organisation: 'Org',
 	kind: 'phd',
-	period,
+	period: { start },
 	summary: 'Summary.'
 });
 
@@ -41,5 +40,43 @@ describe('history', () => {
 		expect(history([project('a')], [], 'highlights').map((group) => group.heading)).toEqual([
 			'Projects'
 		]);
+	});
+});
+
+describe('parseOrder', () => {
+	it('reads chronological', () => {
+		expect(parseOrder('chronological')).toBe('chronological');
+	});
+
+	it('treats null and unknown values as highlights', () => {
+		expect(parseOrder(null)).toBe('highlights');
+		expect(parseOrder('other')).toBe('highlights');
+	});
+});
+
+describe('history chronological', () => {
+	it('mixes Projects and Timeline entries newest start first', () => {
+		const groups = history(
+			[project('p-old', '2020-01'), project('p-new', '2024-05')],
+			[entry('t-mid', '2022-03')],
+			'chronological'
+		);
+		expect(groups[0].items.map((item) => item.type)).toEqual(['project', 'timeline', 'project']);
+		expect(groups[0].items.map((item) => (item.type === 'project' ? item.slug : item.id))).toEqual([
+			'p-new',
+			't-mid',
+			'p-old'
+		]);
+	});
+
+	it('puts a Project before a Timeline entry with the same start', () => {
+		const groups = history([project('p')], [entry('t')], 'chronological');
+		expect(groups[0].items.map((item) => item.type)).toEqual(['project', 'timeline']);
+	});
+
+	it('has a single group with no heading', () => {
+		const groups = history([project('p')], [entry('t')], 'chronological');
+		expect(groups).toHaveLength(1);
+		expect(groups[0].heading).toBeUndefined();
 	});
 });
