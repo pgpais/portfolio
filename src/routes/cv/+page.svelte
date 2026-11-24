@@ -49,6 +49,7 @@
 </p>
 
 <AvailabilityBanner availability={data.availability} />
+<p><a href="/contact/?reason=job">Hiring? Get in touch →</a></p>
 
 <section aria-labelledby="history-heading">
 	<h2 id="history-heading">History</h2>

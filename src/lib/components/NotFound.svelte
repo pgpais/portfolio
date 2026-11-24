@@ -1,7 +1,3 @@
-<script lang="ts">
-	import NotBuilt from './NotBuilt.svelte';
-</script>
-
 <svelte:head>
 	<title>Page not found · Pedro Pais</title>
 </svelte:head>
@@ -12,7 +8,7 @@
 	<ul>
 		<li><a href="/">Home</a></li>
 		<li><a href="/work/">Work</a></li>
-		<li><NotBuilt>Contact</NotBuilt></li>
+		<li><a href="/contact/">Contact</a></li>
 		<li><a href="/freelance/">Freelance</a></li>
 	</ul>
 </section>

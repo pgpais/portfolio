@@ -1,16 +1,14 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
-	import NotBuilt from './NotBuilt.svelte';
 
 	let { name }: { name: string } = $props();
-
-	const OTHER_ITEMS = ['Contact'];
 
 	const isWork = $derived(page.url.pathname.startsWith('/work'));
 	const isResearch = $derived(page.url.pathname.startsWith('/research'));
 
 	const isCv = $derived(page.url.pathname.startsWith('/cv'));
+	const isContact = $derived(page.url.pathname.startsWith('/contact'));
 
 	let theme = $state<'dark' | 'light'>('dark');
 
@@ -43,9 +41,9 @@
 				<li>
 					<a href="/cv/" aria-current={isCv ? 'page' : undefined}>CV</a>
 				</li>
-				{#each OTHER_ITEMS as item (item)}
-					<li><NotBuilt>{item}</NotBuilt></li>
-				{/each}
+				<li>
+					<a href="/contact/" aria-current={isContact ? 'page' : undefined}>Contact</a>
+				</li>
 			</ul>
 		</nav>
 		<button type="button" class="theme" onclick={toggleTheme}>

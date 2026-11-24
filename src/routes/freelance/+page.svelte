@@ -1,5 +1,4 @@
 <script lang="ts">
-	import NotBuilt from '$lib/components/NotBuilt.svelte';
 	import { freelanceStatus, startingFromText } from './freelance';
 	import type { PageProps } from './$types';
 
@@ -53,8 +52,7 @@
 
 <p class="starting">{startingFromText(data.startingFrom)}</p>
 <p>
-	<!-- Will link to /contact?reason=freelance (Decisions 0012, 0013) once Contact is built -->
-	<NotBuilt>Get in touch →</NotBuilt>
+	<a href="/contact/?reason=freelance">Get in touch →</a>
 </p>
 
 {#if data.testimonials.length > 0}

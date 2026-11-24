@@ -184,12 +184,6 @@ a {
 	white-space: nowrap;
 }
 
-.disabled-link {
-	color: var(--color-text-muted);
-	cursor: default;
-	text-decoration: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
 	*,
 	*::before,

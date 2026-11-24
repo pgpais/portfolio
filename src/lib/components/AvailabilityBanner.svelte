@@ -22,8 +22,6 @@
 </script>
 
 <script lang="ts">
-	import NotBuilt from './NotBuilt.svelte';
-
 	let { availability }: { availability: Availability } = $props();
 	const permanent = $derived(permanentClause(availability));
 	const freelance = $derived(freelanceClause(availability));
@@ -34,8 +32,7 @@
 		<p>
 			{#if permanent}<span>{permanent}</span>{/if}
 			{#if freelance}
-				<!-- Will link to /contact?reason=freelance (Decision 0013) once Contact is built (M7) -->
-				<NotBuilt>{freelance} →</NotBuilt>
+				<a href="/contact/?reason=freelance">{freelance} →</a>
 			{/if}
 		</p>
 	</aside>
