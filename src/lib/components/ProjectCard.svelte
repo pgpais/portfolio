@@ -26,6 +26,7 @@
 </script>
 
 <script lang="ts">
+	import type { Snippet } from 'svelte';
 	import { formatPeriod, STATUS_LABELS } from './labels';
 
 	let {
@@ -33,7 +34,8 @@
 		picture,
 		skillLabels,
 		highlight,
-		linked = PROJECT_PAGES_BUILT
+		linked = PROJECT_PAGES_BUILT,
+		children
 	}: {
 		project: CardProject;
 		picture: Picture;
@@ -41,53 +43,74 @@
 		/** Skill tag id to mark as the active filter (`/work?skill=`). */
 		highlight?: string;
 		linked?: boolean;
+		/** Shown inside the card's frame below the link, e.g. the matching Contributions on a filtered `/work`. */
+		children?: Snippet;
 	} = $props();
 
 	const tags = $derived(cardTags(project.skills, skillLabels));
 </script>
 
-<svelte:element
-	this={linked ? 'a' : 'article'}
+<article
 	class="card"
-	href={linked ? `/work/${project.slug}/` : undefined}
 	style:--project-accent={project.accent}
 	style:--cover-name="cover-{project.slug}"
 >
-	<div class="cover">
-		<enhanced:img src={picture} alt={project.cover.alt} loading="lazy" />
-	</div>
-	<div class="body">
-		<h3>{project.title}</h3>
-		<p class="pitch">{project.pitch}</p>
-		<p class="meta">
-			{project.role} · {formatPeriod(project.period)} · {STATUS_LABELS[project.status]}
-		</p>
-		<ul class="tags" aria-label="Skills">
-			{#each tags.shown as tag (tag.id)}
-				<li>
-					{#if tag.id === highlight}<mark>{tag.label}</mark>{:else}{tag.label}{/if}
-				</li>
-			{/each}
-			{#if tags.extra > 0}<li>+{tags.extra}</li>{/if}
-		</ul>
-	</div>
-</svelte:element>
+	<svelte:element
+		this={linked ? 'a' : 'div'}
+		class="main"
+		href={linked ? `/work/${project.slug}/` : undefined}
+	>
+		<div class="cover">
+			<enhanced:img src={picture} alt={project.cover.alt} loading="lazy" />
+		</div>
+		<div class="body">
+			<h3>{project.title}</h3>
+			<p class="pitch">{project.pitch}</p>
+			<p class="meta">
+				{project.role} · {formatPeriod(project.period)} · {STATUS_LABELS[project.status]}
+			</p>
+			<ul class="tags" aria-label="Skills">
+				{#each tags.shown as tag (tag.id)}
+					<li>
+						{#if tag.id === highlight}<mark>{tag.label}</mark>{:else}{tag.label}{/if}
+					</li>
+				{/each}
+				{#if tags.extra > 0}<li>+{tags.extra}</li>{/if}
+			</ul>
+		</div>
+	</svelte:element>
+	{#if children}
+		<div class="extra">{@render children()}</div>
+	{/if}
+</article>
 
 <style>
 	.card {
 		display: flex;
 		flex-direction: column;
-		color: var(--color-text);
-		text-decoration: none;
 		background: var(--color-surface);
 		border: 1px solid var(--color-border);
 		border-top: var(--card-accent-width) solid var(--project-accent);
 		border-radius: var(--radius-card);
 		overflow: hidden;
+	}
+	.main {
+		display: block;
+		color: var(--color-text);
+		text-decoration: none;
 		transition: background var(--duration-fade);
 	}
-	a.card:hover {
+	/* Without extra content the link fills the card, so cards in a row share one height. */
+	.main:last-child {
+		flex: 1;
+	}
+	a.main:hover {
 		background: var(--color-surface-raised);
+	}
+	.extra {
+		flex: 1;
+		padding: var(--card-padding);
+		border-top: 1px solid var(--color-border);
 	}
 	.cover {
 		aspect-ratio: var(--card-cover-ratio);

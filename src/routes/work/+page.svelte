@@ -66,14 +66,8 @@
 		{#each work.projects as { project, contributions } (project.slug)}
 			<li>
 				<p class="kind">{KIND_LABELS[project.kind]}</p>
-				<ProjectCard
-					{project}
-					picture={project.picture}
-					skillLabels={data.skillLabels}
-					highlight={activeTag?.id}
-				/>
-				{#if activeTag}
-					<ul class="contributions">
+				{#snippet matching()}
+					<ul class="contributions" aria-label="Matching Contributions">
 						{#each contributions as contribution (contribution.text)}
 							<li>
 								<p>{contribution.text}</p>
@@ -87,7 +81,14 @@
 							</li>
 						{/each}
 					</ul>
-				{/if}
+				{/snippet}
+				<ProjectCard
+					{project}
+					picture={project.picture}
+					skillLabels={data.skillLabels}
+					highlight={activeTag?.id}
+					children={activeTag ? matching : undefined}
+				/>
 			</li>
 		{/each}
 	</ul>
@@ -174,11 +175,11 @@
 		gap: var(--card-gap);
 		grid-template-columns: 1fr;
 	}
-	/* Each card's kind label, card and Contributions share rows across the grid row, so cards keep
-	   equal heights and the Contributions sit below them instead of overflowing. */
+	/* Each item's kind label and card share rows across the grid row, so labels line up and cards
+	   in a row share one height. */
 	.grid > li {
 		display: grid;
-		grid-row: span 3;
+		grid-row: span 2;
 		grid-template-rows: subgrid;
 		row-gap: 0;
 	}
@@ -199,7 +200,7 @@
 	}
 	.contributions {
 		list-style: none;
-		margin: var(--space-3) 0 0;
+		margin: 0;
 		padding: 0;
 		display: grid;
 		align-content: start;
