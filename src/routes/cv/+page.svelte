@@ -64,6 +64,8 @@
 		{/each}
 	</div>
 	{#each groups as group (group.heading ?? 'all')}
+		<!-- Rows sit one level below the group heading, or directly under "History" when there is none. -->
+		{@const rowHeading = group.heading ? 'h4' : 'h3'}
 		{#if group.heading}
 			<h3>{group.heading}</h3>
 		{/if}
@@ -71,13 +73,15 @@
 			{#each group.items as item (item.type === 'project' ? `p-${item.slug}` : `t-${item.id}`)}
 				<li class={item.type}>
 					{#if item.type === 'project'}
-						<h4><a href="/work/{item.slug}/">{item.title}</a></h4>
+						<svelte:element this={rowHeading} class="row-title"
+							><a href="/work/{item.slug}/">{item.title}</a></svelte:element
+						>
 						<p class="meta">
 							{item.role} · {formatPeriod(item.period)} · {KIND_LABELS[item.kind]}
 						</p>
 						<p>{item.pitch}</p>
 					{:else}
-						<h4>{item.title}</h4>
+						<svelte:element this={rowHeading} class="row-title">{item.title}</svelte:element>
 						<p class="meta">
 							{item.organisation} · {formatPeriod(item.period)} · {TIMELINE_KIND_LABELS[item.kind]}
 						</p>
@@ -176,7 +180,7 @@
 	.rows li.project {
 		border-left-color: var(--color-accent);
 	}
-	h4 {
+	.row-title {
 		font-size: var(--step-0);
 		margin: 0 0 var(--space-1);
 	}
