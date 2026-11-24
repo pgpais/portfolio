@@ -35,6 +35,7 @@ export const jamData = {
 
 export const siteYaml = `
 name: Test Person
+url: https://example.com
 positioning: Programmer
 engines: Godot
 research: Papers

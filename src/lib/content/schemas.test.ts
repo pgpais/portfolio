@@ -266,6 +266,25 @@ describe('Site schema freelance fields', () => {
 	});
 });
 
+describe('Site url', () => {
+	const site = (url?: string) => {
+		const { url: _url, ...rest } = parseYaml(siteYaml) as Record<string, unknown>;
+		return url === undefined ? rest : { ...rest, url };
+	};
+
+	it('refuses a missing url', () => {
+		expect(issues(SiteSchema, site())).toHaveLength(1);
+	});
+
+	it('refuses an http: url', () => {
+		expect(issues(SiteSchema, site('http://example.com'))).toEqual(['url: must be an https: URL']);
+	});
+
+	it('refuses a url ending in /', () => {
+		expect(issues(SiteSchema, site('https://example.com/'))).toEqual(['url: must not end with /']);
+	});
+});
+
 describe('Contact schema', () => {
 	const site = (overrides: Record<string, unknown>) => {
 		const base = parseYaml(siteYaml) as { contact: Record<string, unknown> };

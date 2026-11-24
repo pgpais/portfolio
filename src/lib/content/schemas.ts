@@ -114,6 +114,12 @@ export const ContactSchema = v.object({
 
 export const SiteSchema = v.object({
 	name: text,
+	url: v.pipe(
+		v.string(),
+		v.url('must be a URL'),
+		v.startsWith('https:', 'must be an https: URL'),
+		v.check((value) => !value.endsWith('/'), 'must not end with /')
+	),
 	positioning: text,
 	engines: text,
 	research: text,

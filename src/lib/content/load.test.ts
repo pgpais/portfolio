@@ -181,6 +181,11 @@ describe('content loading', () => {
 		]);
 	});
 
+	it('parseSite refuses a url ending in /', () => {
+		const result = parseSite(siteYaml.replace(/^url: .*/m, 'url: https://example.com/'));
+		expect(result.problems).toEqual(['src/content/site.yaml: url: must not end with /']);
+	});
+
 	it('parseSite refuses a non-UUID contact formKey', () => {
 		const result = parseSite(siteYaml.replace(/formKey: .*/, 'formKey: nope'));
 		expect(result.problems).toEqual(['src/content/site.yaml: contact.formKey: must be a UUID']);
