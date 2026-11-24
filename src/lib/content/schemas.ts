@@ -101,6 +101,8 @@ export const AvailabilitySchema = v.object({
 	availableFrom: v.optional(MonthSchema)
 });
 
+export const EngagementSchema = v.object({ title: text, summary: text });
+
 export const SiteSchema = v.object({
 	name: text,
 	positioning: text,
@@ -111,9 +113,9 @@ export const SiteSchema = v.object({
 	email: v.pipe(v.string(), v.email('must be an email address')),
 	links: v.array(LinkSchema),
 	availability: AvailabilitySchema,
-	startingFrom: v.optional(
-		v.pipe(v.number(), v.integer(), v.minValue(1, 'must be a positive integer'))
-	)
+	freelanceIntro: text,
+	engagements: v.pipe(v.array(EngagementSchema), v.minLength(1, 'needs at least one Engagement')),
+	startingFrom: v.pipe(v.number(), v.integer(), v.minValue(1, 'must be a positive integer'))
 });
 
 export const SkillSchema = v.object({ id: SkillIdSchema, label: text, group: text });
@@ -154,6 +156,27 @@ export const TimelineEntrySchema = v.object({
 });
 export const TimelineSchema = v.array(TimelineEntrySchema);
 
+export const ServiceSchema = v.object({
+	id: SkillIdSchema,
+	title: text,
+	summary: text,
+	projects: v.pipe(v.array(SkillIdSchema), v.minLength(1, 'needs at least one Project slug')),
+	publications: v.optional(v.array(SkillIdSchema)),
+	skill: v.optional(SkillIdSchema)
+});
+export const ServicesSchema = v.pipe(
+	v.array(ServiceSchema),
+	v.minLength(1, 'needs at least one Service')
+);
+
+export const TestimonialSchema = v.object({
+	quote: text,
+	author: text,
+	role: text,
+	project: v.optional(SkillIdSchema)
+});
+export const TestimonialsSchema = v.array(TestimonialSchema);
+
 export type Period = v.InferOutput<typeof PeriodSchema>;
 export type Link = v.InferOutput<typeof LinkSchema>;
 export type Media = v.InferOutput<typeof MediaSchema>;
@@ -166,3 +189,6 @@ export type JamEntry = v.InferOutput<typeof JamEntrySchema> & { slug: string };
 export type DeepDive = v.InferOutput<typeof DeepDiveSchema> & { slug: string; projectSlug: string };
 export type Publication = v.InferOutput<typeof PublicationSchema>;
 export type TimelineEntry = v.InferOutput<typeof TimelineEntrySchema>;
+export type Engagement = v.InferOutput<typeof EngagementSchema>;
+export type Service = v.InferOutput<typeof ServiceSchema>;
+export type Testimonial = v.InferOutput<typeof TestimonialSchema>;

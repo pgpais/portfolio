@@ -1,0 +1,21 @@
+- id: co-op-multiplayer
+  title: 'DRAFT: Co-op multiplayer & networking'
+  summary: 'DRAFT: Networked co-op in Godot (GodotSteam) and Unity.'
+  projects: [boioshies, noise-panic]
+  skill: networking
+- id: steam-release
+  title: 'DRAFT: Steam integration & release support'
+  summary: 'DRAFT: Steamworks features and getting a build ready to ship on Steam.'
+  projects: [boioshies]
+  skill: steamworks
+- id: gameplay-prototyping
+  title: 'DRAFT: Gameplay programming & prototyping'
+  summary: 'DRAFT: Gameplay systems and fast prototypes, including editor tools.'
+  projects: [dextra, koala-boutique]
+  skill: gameplay-programming
+- id: coop-design-consulting
+  title: 'DRAFT: Co-op & asymmetric design consulting'
+  summary: 'DRAFT: Design advice for co-op and asymmetric games, backed by research.'
+  projects: [lfcg]
+  publications: [lfcg, family-play, interplay-family-gaming]
+  skill: game-design

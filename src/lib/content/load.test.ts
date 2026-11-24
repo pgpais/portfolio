@@ -4,6 +4,8 @@ import {
 	checkReferences,
 	parseSite,
 	parsePublications,
+	parseServices,
+	parseTestimonials,
 	parseSkills,
 	parseTimeline,
 	sortJamEntries,
@@ -12,14 +14,23 @@ import {
 	sortTimeline,
 	type Content
 } from './load';
-import type { JamEntry, Project, Publication, TimelineEntry } from './schemas';
+import type {
+	JamEntry,
+	Project,
+	Publication,
+	Service,
+	Testimonial,
+	TimelineEntry
+} from './schemas';
 import {
 	contentFiles,
 	jamData,
 	mediaPaths,
 	projectData,
 	publicationData,
+	serviceData,
 	siteYaml,
+	testimonialData,
 	timelineData
 } from './test-fixtures/content';
 
@@ -27,6 +38,10 @@ const project = (slug: string, overrides: Record<string, unknown> = {}) =>
 	({ ...projectData(overrides), slug }) as Project;
 const publication = (overrides: Record<string, unknown> = {}) =>
 	publicationData(overrides) as unknown as Publication;
+const service = (overrides: Record<string, unknown> = {}) =>
+	serviceData(overrides) as unknown as Service;
+const testimonial = (overrides: Record<string, unknown> = {}) =>
+	testimonialData(overrides) as unknown as Testimonial;
 const entry = (overrides: Record<string, unknown> = {}) =>
 	timelineData(overrides) as unknown as TimelineEntry;
 const jam = (slug: string, start: string) => ({ ...jamData, period: { start }, slug }) as JamEntry;
@@ -40,6 +55,8 @@ function content(overrides: Partial<Content> = {}): Content {
 		deepDives: {},
 		publications: [],
 		timeline: [],
+		services: [],
+		testimonials: [],
 		...overrides
 	};
 }
@@ -281,5 +298,62 @@ describe('content loading', () => {
 			entry({ id: 'c', period: { start: '2020-10' } })
 		]);
 		expect(timeline.map((t) => t.id)).toEqual(['b', 'c', 'a']);
+	});
+
+	it('reports invalid Service and Testimonial items by index and field', () => {
+		expect(parseServices('- { id: Bad, projects: [] }').problems).toEqual(
+			expect.arrayContaining([
+				'src/content/services.yaml: 0.id: must be a kebab-case id',
+				'src/content/services.yaml: 0.projects: needs at least one Project slug',
+				'src/content/services.yaml: 0.summary: Invalid key: Expected "summary" but received undefined'
+			])
+		);
+		expect(parseTestimonials('- { quote: "" }').problems).toContain(
+			'src/content/testimonials.yaml: 0.quote: must not be empty'
+		);
+	});
+
+	it('checkReferences reports a duplicate Service id', () => {
+		expect(checkReferences(content({ services: [service(), service()] }))).toContain(
+			'src/content/services.yaml: 1.id: duplicate Service id "fixture-service"'
+		);
+	});
+
+	it('checkReferences reports an unknown Project slug in a Service', () => {
+		const problems = checkReferences(
+			content({ services: [service({ projects: ['fixture-game', 'nope'], publications: [] })] })
+		);
+		expect(problems).toEqual([
+			'src/content/services.yaml: 0.projects.1: unknown Project slug "nope"'
+		]);
+	});
+
+	it('checkReferences reports an unknown Publication id in a Service', () => {
+		expect(checkReferences(content({ services: [service()] }))).toEqual([
+			'src/content/services.yaml: 0.publications.0: unknown Publication id "fixture-paper"'
+		]);
+	});
+
+	it('checkReferences reports an unknown Skill tag in a Service', () => {
+		const problems = checkReferences(
+			content({ services: [service({ publications: [], skill: 'nope' })] })
+		);
+		expect(problems).toEqual(['src/content/services.yaml: 0.skill: unknown Skill tag "nope"']);
+	});
+
+	it('checkReferences reports an unknown Project slug in a Testimonial', () => {
+		expect(checkReferences(content({ testimonials: [testimonial({ project: 'nope' })] }))).toEqual([
+			'src/content/testimonials.yaml: 0.project: unknown Project slug "nope"'
+		]);
+	});
+
+	it('refuses an empty services list and a missing testimonials file, accepts testimonials []', () => {
+		expect(() => buildContent(contentFiles({ services: '[]' }))).toThrow(
+			'src/content/services.yaml: (root): needs at least one Service'
+		);
+		expect(() => buildContent(contentFiles({ testimonials: '' }))).toThrow(
+			'src/content/testimonials.yaml: (root)'
+		);
+		expect(buildContent(contentFiles({ testimonials: '[]' })).testimonials).toEqual([]);
 	});
 });

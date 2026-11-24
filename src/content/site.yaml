@@ -14,3 +14,12 @@ availability:
   jobs: open
   freelance: available
   relocation: true
+freelanceIntro: 'DRAFT: I take on freelance work remotely, in CET/WET time zones. If you need help with anything else, even outside these Services, get in touch.'
+engagements:
+  - title: 'DRAFT: Fixed-scope milestones'
+    summary: 'DRAFT: A defined piece of work, paid per milestone.'
+  - title: 'DRAFT: Day-rate contract'
+    summary: 'DRAFT: Full or part time, paid by the day.'
+  - title: 'DRAFT: Short paid consultation'
+    summary: 'DRAFT: A paid session to review your design or code. No equity-only or revenue-share deals.'
+startingFrom: 2000 # DRAFT

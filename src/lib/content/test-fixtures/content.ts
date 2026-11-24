@@ -47,6 +47,10 @@ availability:
   jobs: open
   freelance: available
   relocation: true
+freelanceIntro: Remote work.
+engagements:
+  - { title: Milestones, summary: Fixed scope. }
+startingFrom: 2000
 `;
 
 export const skillsYaml = `
@@ -81,6 +85,36 @@ export function timelineData(overrides: Record<string, unknown> = {}): Record<st
 	};
 }
 
+export function serviceData(overrides: Record<string, unknown> = {}): Record<string, unknown> {
+	return {
+		id: 'fixture-service',
+		title: 'Fixture Service',
+		summary: 'Does fixtures.',
+		projects: ['fixture-game'],
+		publications: ['fixture-paper'],
+		skill: 'godot',
+		...overrides
+	};
+}
+
+export function testimonialData(overrides: Record<string, unknown> = {}): Record<string, unknown> {
+	return {
+		quote: 'Great work.',
+		author: 'Some Client',
+		role: 'Producer',
+		project: 'fixture-game',
+		...overrides
+	};
+}
+
+export const servicesYaml = `
+- id: fixture-service
+  title: Fixture Service
+  summary: Does fixtures.
+  projects: [fixture-game]
+  skill: godot
+`;
+
 export function contentFiles(overrides: Partial<ContentFiles> = {}): ContentFiles {
 	return {
 		projects: { 'fixture-game': projectData() },
@@ -90,6 +124,8 @@ export function contentFiles(overrides: Partial<ContentFiles> = {}): ContentFile
 		skills: skillsYaml,
 		publications: '[]',
 		timeline: '[]',
+		services: servicesYaml,
+		testimonials: '[]',
 		research: new Set(),
 		...overrides
 	};

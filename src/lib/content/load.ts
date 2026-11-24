@@ -5,15 +5,19 @@ import {
 	JamEntrySchema,
 	ProjectSchema,
 	PublicationsSchema,
+	ServicesSchema,
 	SiteSchema,
 	SkillsSchema,
+	TestimonialsSchema,
 	TimelineSchema,
 	type DeepDive,
 	type JamEntry,
 	type Project,
 	type Publication,
+	type Service,
 	type Site,
 	type Skill,
+	type Testimonial,
 	type TimelineEntry
 } from './schemas';
 
@@ -33,12 +37,16 @@ export interface Content {
 	deepDives: Record<string, DeepDive[]>;
 	publications: Publication[];
 	timeline: TimelineEntry[];
+	services: Service[];
+	testimonials: Testimonial[];
 }
 
 const KEBAB = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
 const PUBLICATIONS_FILE = 'src/content/publications.yaml';
 const TIMELINE_FILE = 'src/content/timeline.yaml';
+const SERVICES_FILE = 'src/content/services.yaml';
+const TESTIMONIALS_FILE = 'src/content/testimonials.yaml';
 
 const projectFile = (slug: string) => `src/content/projects/${slug}/index.md`;
 const deepDiveFile = (projectSlug: string, slug: string) =>
@@ -142,6 +150,14 @@ export function parseTimeline(text: string): Parsed<TimelineEntry[]> {
 	return parseYamlFile(TimelineSchema, TIMELINE_FILE, text);
 }
 
+export function parseServices(text: string): Parsed<Service[]> {
+	return parseYamlFile(ServicesSchema, SERVICES_FILE, text);
+}
+
+export function parseTestimonials(text: string): Parsed<Testimonial[]> {
+	return parseYamlFile(TestimonialsSchema, TESTIMONIALS_FILE, text);
+}
+
 /**
  * Checks that every Skill tag exists, every Contribution's Deep dive exists, Publication Project
  * slugs and PDFs exist (`researchFiles` = file names in `src/content/research/`), and ids are unique.
@@ -202,6 +218,35 @@ export function checkReferences(
 		}
 		seenTimeline.add(entry.id);
 	});
+
+	const publicationIds = new Set(content.publications.map((publication) => publication.id));
+	const seenServices = new Set<string>();
+	content.services.forEach((service, i) => {
+		if (seenServices.has(service.id)) {
+			problems.push(`${SERVICES_FILE}: ${i}.id: duplicate Service id "${service.id}"`);
+		}
+		seenServices.add(service.id);
+		service.projects.forEach((slug, j) => {
+			if (!projectSlugs.has(slug)) {
+				problems.push(`${SERVICES_FILE}: ${i}.projects.${j}: unknown Project slug "${slug}"`);
+			}
+		});
+		(service.publications ?? []).forEach((id, j) => {
+			if (!publicationIds.has(id)) {
+				problems.push(`${SERVICES_FILE}: ${i}.publications.${j}: unknown Publication id "${id}"`);
+			}
+		});
+		if (service.skill && !known.has(service.skill)) {
+			problems.push(`${SERVICES_FILE}: ${i}.skill: unknown Skill tag "${service.skill}"`);
+		}
+	});
+	content.testimonials.forEach((testimonial, i) => {
+		if (testimonial.project && !projectSlugs.has(testimonial.project)) {
+			problems.push(
+				`${TESTIMONIALS_FILE}: ${i}.project: unknown Project slug "${testimonial.project}"`
+			);
+		}
+	});
 	return problems;
 }
 
@@ -236,6 +281,8 @@ export interface ContentFiles {
 	skills: string;
 	publications: string;
 	timeline: string;
+	services: string;
+	testimonials: string;
 	/** File names in `src/content/research/`. */
 	research: Set<string>;
 }
@@ -252,6 +299,8 @@ export function buildContent(files: ContentFiles): Content {
 	const skills = collect(parseSkills(files.skills));
 	const publications = collect(parsePublications(files.publications));
 	const timeline = collect(parseTimeline(files.timeline));
+	const services = collect(parseServices(files.services));
+	const testimonials = collect(parseTestimonials(files.testimonials));
 	const projects: Project[] = [];
 	const jamEntries: JamEntry[] = [];
 	for (const [slug, data] of Object.entries(files.projects)) {
@@ -274,7 +323,9 @@ export function buildContent(files: ContentFiles): Content {
 		jamEntries: sortJamEntries(jamEntries),
 		deepDives,
 		publications: sortPublications(publications ?? []),
-		timeline: sortTimeline(timeline ?? [])
+		timeline: sortTimeline(timeline ?? []),
+		services: services ?? [],
+		testimonials: testimonials ?? []
 	};
 	// Skip only when skills.yaml failed to parse (already reported), not when it is empty.
 	if (skills) problems.push(...checkReferences(content, files.research));
@@ -308,6 +359,8 @@ function readContentFiles(): ContentFiles {
 		skills: yamlFiles['/src/content/skills.yaml'] ?? '',
 		publications: yamlFiles['/src/content/publications.yaml'] ?? '',
 		timeline: yamlFiles['/src/content/timeline.yaml'] ?? '',
+		services: yamlFiles['/src/content/services.yaml'] ?? '',
+		testimonials: yamlFiles['/src/content/testimonials.yaml'] ?? '',
 		research: new Set()
 	};
 	for (const [path, metadata] of Object.entries(markdown)) {
@@ -364,4 +417,12 @@ export function getPublications(): Publication[] {
 
 export function getTimeline(): TimelineEntry[] {
 	return loadContent().timeline;
+}
+
+export function getServices(): Service[] {
+	return loadContent().services;
+}
+
+export function getTestimonials(): Testimonial[] {
+	return loadContent().testimonials;
 }

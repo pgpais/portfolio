@@ -1,12 +1,22 @@
 import { describe, expect, it } from 'vitest';
 import * as v from 'valibot';
+import { parse as parseYaml } from 'yaml';
 import { parseDeepDive, parseProject } from './load';
-import { PublicationSchema, TimelineEntrySchema } from './schemas';
+import {
+	PublicationSchema,
+	ServiceSchema,
+	SiteSchema,
+	TestimonialSchema,
+	TimelineEntrySchema
+} from './schemas';
 import {
 	jamData,
 	mediaPaths,
 	projectData,
 	publicationData,
+	serviceData,
+	testimonialData,
+	siteYaml,
 	timelineData
 } from './test-fixtures/content';
 
@@ -184,6 +194,74 @@ describe('Timeline entry schema', () => {
 	it('refuses end before start', () => {
 		expect(problems(timelineData({ period: { start: '2024-05', end: '2024-01' } }))).toEqual([
 			'period: end must not be before start'
+		]);
+	});
+});
+
+const issues = (schema: v.GenericSchema, data: unknown) =>
+	v.safeParse(schema, data).issues?.map((issue) => `${v.getDotPath(issue)}: ${issue.message}`) ??
+	[];
+
+describe('Service schema', () => {
+	it('accepts a full item and one without publications and skill', () => {
+		expect(issues(ServiceSchema, serviceData())).toEqual([]);
+		expect(
+			issues(ServiceSchema, serviceData({ publications: undefined, skill: undefined }))
+		).toEqual([]);
+	});
+
+	it('refuses empty projects', () => {
+		expect(issues(ServiceSchema, serviceData({ projects: [] }))).toEqual([
+			'projects: needs at least one Project slug'
+		]);
+	});
+
+	it('refuses a bad id', () => {
+		expect(issues(ServiceSchema, serviceData({ id: 'Bad Id' }))).toEqual([
+			'id: must be a kebab-case id'
+		]);
+	});
+
+	it('refuses a missing summary', () => {
+		expect(issues(ServiceSchema, serviceData({ summary: undefined }))).toHaveLength(1);
+	});
+});
+
+describe('Testimonial schema', () => {
+	it('accepts an item without a project', () => {
+		expect(issues(TestimonialSchema, testimonialData({ project: undefined }))).toEqual([]);
+	});
+
+	it('refuses an empty quote', () => {
+		expect(issues(TestimonialSchema, testimonialData({ quote: ' ' }))).toEqual([
+			'quote: must not be empty'
+		]);
+	});
+});
+
+describe('Site schema freelance fields', () => {
+	const site = (overrides: Record<string, unknown>) => ({
+		...(parseYaml(siteYaml) as Record<string, unknown>),
+		...overrides
+	});
+
+	it('accepts the fixture Site', () => {
+		expect(issues(SiteSchema, site({}))).toEqual([]);
+	});
+
+	it('refuses a missing startingFrom', () => {
+		expect(issues(SiteSchema, site({ startingFrom: undefined }))).toHaveLength(1);
+	});
+
+	it('refuses a non-positive startingFrom', () => {
+		expect(issues(SiteSchema, site({ startingFrom: 0 }))).toEqual([
+			'startingFrom: must be a positive integer'
+		]);
+	});
+
+	it('refuses empty engagements', () => {
+		expect(issues(SiteSchema, site({ engagements: [] }))).toEqual([
+			'engagements: needs at least one Engagement'
 		]);
 	});
 });
