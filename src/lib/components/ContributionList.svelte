@@ -34,13 +34,20 @@
 		align-content: start;
 		gap: var(--space-3);
 	}
+	/* Every Contribution is as tall as its longest form (3 lines of text, one row of tags), with any
+	   spare room after the tags, so Contributions line up across cards. */
+	.contributions > li {
+		min-height: calc(
+			3 * var(--step-0) * var(--line-height) + var(--space-1) + var(--step--1) *
+				var(--line-height) + 2px
+		);
+	}
 	.contributions > li::marker {
 		color: var(--project-accent);
 	}
-	/* Exactly 3 lines per Contribution: shorter text keeps the room, longer text ends in an ellipsis. */
+	/* At most 3 lines per Contribution; longer text ends in an ellipsis. */
 	p {
 		margin: 0 0 var(--space-1);
-		min-height: 3lh;
 		display: -webkit-box;
 		-webkit-box-orient: vertical;
 		-webkit-line-clamp: 3;

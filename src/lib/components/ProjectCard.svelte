@@ -69,10 +69,10 @@
 				{#if tags.extra > 0}<li>+{tags.extra}</li>{/if}
 			</ul>
 		</div>
+		{#if children}
+			<div class="extra">{@render children()}</div>
+		{/if}
 	</a>
-	{#if children}
-		<div class="extra">{@render children()}</div>
-	{/if}
 </article>
 
 <style>
@@ -136,11 +136,17 @@
 		height: 100%;
 		object-fit: cover;
 	}
+	/* The summary has one height on every card, so the separator and Contributions line up across
+	   cards: room for its longest form (2-line title, 3-line pitch, 1-line meta, 2 rows of tags),
+	   with any spare room after the tags. Longer text is clamped with an ellipsis. */
 	.body {
 		padding: var(--card-padding);
+		min-height: calc(
+			2 * var(--step-2) * var(--line-height-heading) + 3 * var(--step-0) * var(--line-height) +
+				var(--step--1) * var(--line-height) + 2 * (var(--step--1) * var(--line-height) + 2px) +
+				var(--space-1) + 3 * var(--space-2) + 2 * var(--card-padding)
+		);
 	}
-	/* The summary has one height on every card: each part reserves a fixed number of lines and
-	   clamps longer text with an ellipsis, so the separator and Contributions line up across cards. */
 	h3,
 	.pitch {
 		display: -webkit-box;
@@ -150,13 +156,11 @@
 	h3 {
 		font-size: var(--step-2);
 		margin-bottom: var(--space-2);
-		min-height: 2lh;
 		-webkit-line-clamp: 2;
 		line-clamp: 2;
 	}
 	.pitch {
 		margin: 0 0 var(--space-2);
-		min-height: 3lh;
 		-webkit-line-clamp: 3;
 		line-clamp: 3;
 	}
@@ -177,9 +181,6 @@
 		gap: var(--space-1) var(--space-2);
 		font-size: var(--step--1);
 		color: var(--color-text-muted);
-		/* Room for two rows of tags (line + 1px border top and bottom), so one row or two keeps the height. */
-		align-content: flex-start;
-		min-height: calc(2 * (1lh + 2px) + var(--space-1));
 	}
 	.tags li {
 		border: 1px solid var(--color-border);
