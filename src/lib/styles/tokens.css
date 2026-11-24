@@ -1,0 +1,125 @@
+/*
+ * Design tokens (Decision 0015). Every colour, size and duration is a custom property here.
+ * Dark neutral is the default on :root. Light neutral applies under [data-theme='light'],
+ * or under the OS light setting unless [data-theme='dark'] is set.
+ */
+
+/* Fonts. Files live in static/fonts/ (served from /fonts/). */
+@font-face {
+	font-family: 'Space Grotesk';
+	src: url('/fonts/space-grotesk-variable.woff2') format('woff2');
+	font-weight: 300 700;
+	font-style: normal;
+	font-display: swap;
+}
+
+:root {
+	color-scheme: dark;
+
+	/* Spacing steps (4, 8, 16, 24, 40, 64 px) */
+	--space-1: 4px;
+	--space-2: 8px;
+	--space-3: 16px;
+	--space-4: 24px;
+	--space-5: 40px;
+	--space-6: 64px;
+
+	/* Type scale: ratio 1.25 on a 1rem body */
+	--step--1: 0.8rem;
+	--step-0: 1rem;
+	--step-1: 1.25rem;
+	--step-2: 1.5625rem;
+	--step-3: 1.953rem;
+	--step-4: 2.441rem;
+	--step-5: 3.052rem;
+
+	/* Fonts: body is the system stack; headings use --font-display */
+	--font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+	--font-display: 'Space Grotesk', var(--font-body);
+	--line-height: 1.6;
+	--line-height-heading: 1.2;
+
+	/* Shape and layout */
+	--radius-card: 8px;
+	--max-width: 72rem;
+	--page-gutter: var(--space-3);
+
+	/* Motion */
+	--duration-fade: 150ms;
+
+	/* Focus ring */
+	--focus-ring-width: 3px;
+	--focus-ring-offset: 2px;
+
+	/* Cards */
+	--card-cover-ratio: 16 / 9;
+	--card-gap: var(--space-4);
+	--card-padding: var(--space-3);
+	--card-accent-width: 4px; /* Project accent bar on top of a card */
+	/*
+	 * Grid breakpoints (media queries cannot read custom properties, so noted here):
+	 *   Featured project cards 3 columns >= 64rem, 2 columns >= 40rem, 1 column below.
+	 */
+
+	/* Colours: dark neutral (the default) */
+	--color-bg: #121212;
+	--color-surface: #1c1c1c;
+	--color-surface-raised: #262626;
+	--color-text: #ececec;
+	--color-text-muted: #a3a3a3;
+	--color-border: #3a3a3a;
+	--color-link: #8ab4ff;
+	--color-accent: #8ab4ff;
+	--color-on-accent: #0b0b0b;
+	--color-focus: #ffd24a;
+}
+
+/* Colours: light neutral, chosen explicitly */
+[data-theme='light'] {
+	color-scheme: light;
+	--color-bg: #fafafa;
+	--color-surface: #ffffff;
+	--color-surface-raised: #f0f0f0;
+	--color-text: #1a1a1a;
+	--color-text-muted: #595959;
+	--color-border: #d4d4d4;
+	--color-link: #0b57d0;
+	--color-accent: #0b57d0;
+	--color-on-accent: #ffffff;
+	--color-focus: #8a5a00;
+}
+
+/* Colours: light neutral, from the OS setting unless dark is chosen explicitly */
+@media (prefers-color-scheme: light) {
+	:root:not([data-theme='dark']) {
+		color-scheme: light;
+		--color-bg: #fafafa;
+		--color-surface: #ffffff;
+		--color-surface-raised: #f0f0f0;
+		--color-text: #1a1a1a;
+		--color-text-muted: #595959;
+		--color-border: #d4d4d4;
+		--color-link: #0b57d0;
+		--color-accent: #0b57d0;
+		--color-on-accent: #ffffff;
+		--color-focus: #8a5a00;
+	}
+}
+
+/* Base */
+body {
+	margin: 0;
+	background: var(--color-bg);
+	color: var(--color-text);
+	font-family: var(--font-body);
+	font-size: var(--step-0);
+	line-height: var(--line-height);
+}
+
+h1,
+h2,
+h3,
+h4 {
+	font-family: var(--font-display);
+	line-height: var(--line-height-heading);
+}
