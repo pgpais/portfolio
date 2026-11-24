@@ -57,6 +57,8 @@
 	h1 {
 		font-size: var(--home-title-size);
 		margin-bottom: var(--space-3);
+		/* Sized to the text, like the Header link, so the name morphs without stretching. */
+		width: fit-content;
 		view-transition-name: site-name;
 	}
 	.tagline {
