@@ -5,8 +5,6 @@
 
 	let { name }: { name: string } = $props();
 
-	/** Set to true when the /work route exists (T5); until then Work renders as NotBuilt so the build's link check passes. */
-	const WORK_BUILT = true;
 	const OTHER_ITEMS = ['Research', 'CV', 'Contact'];
 
 	const isWork = $derived(page.url.pathname.startsWith('/work'));
@@ -34,11 +32,7 @@
 		<nav aria-label="Main">
 			<ul>
 				<li>
-					{#if WORK_BUILT}
-						<a href="/work/" aria-current={isWork ? 'page' : undefined}>Work</a>
-					{:else}
-						<NotBuilt>Work</NotBuilt>
-					{/if}
+					<a href="/work/" aria-current={isWork ? 'page' : undefined}>Work</a>
 				</li>
 				{#each OTHER_ITEMS as item (item)}
 					<li><NotBuilt>{item}</NotBuilt></li>

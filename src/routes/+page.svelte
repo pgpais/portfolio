@@ -1,12 +1,8 @@
 <script lang="ts">
 	import AvailabilityBanner from '$lib/components/AvailabilityBanner.svelte';
-	import NotBuilt from '$lib/components/NotBuilt.svelte';
 	import ContributionList from '$lib/components/ContributionList.svelte';
 	import ProjectCard from '$lib/components/ProjectCard.svelte';
 	import type { PageData } from './$types';
-
-	/** Set to true when the /work route exists (T5); until then "See all work" is NotBuilt so the build's link check passes. */
-	const WORK_BUILT = true;
 
 	let { data }: { data: PageData } = $props();
 </script>
@@ -36,11 +32,7 @@
 		{/each}
 	</ul>
 	<p class="all">
-		{#if WORK_BUILT}
-			<a href="/work/">See all work →</a>
-		{:else}
-			<NotBuilt>See all work →</NotBuilt>
-		{/if}
+		<a href="/work/">See all work →</a>
 	</p>
 </section>
 
@@ -59,16 +51,6 @@
 	}
 	.featured {
 		padding-block: var(--space-5);
-	}
-	.visually-hidden {
-		position: absolute;
-		width: 1px;
-		height: 1px;
-		margin: -1px;
-		padding: 0;
-		overflow: hidden;
-		clip-path: inset(50%);
-		white-space: nowrap;
 	}
 	.grid {
 		list-style: none;

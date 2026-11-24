@@ -24,8 +24,12 @@
 	function choose(id: string) {
 		goto(`?skill=${encodeURIComponent(id)}`, { keepFocus: true, noScroll: true });
 	}
-	function clear() {
-		goto(page.url.pathname, { keepFocus: true, noScroll: true });
+	let heading: HTMLHeadingElement | undefined = $state();
+
+	// The Clear button disappears with the filter, so focus moves to the page heading.
+	async function clear() {
+		await goto(page.url.pathname, { keepFocus: true, noScroll: true });
+		heading?.focus();
 	}
 </script>
 
@@ -34,7 +38,7 @@
 	<meta name="description" content={data.description} />
 </svelte:head>
 
-<h1>Work</h1>
+<h1 bind:this={heading} tabindex="-1">Work</h1>
 
 <nav class="filter" aria-label="Filter by Skill tag">
 	{#each groups as entry (entry.group)}
@@ -53,12 +57,13 @@
 	{/each}
 </nav>
 
-{#if activeTag}
-	<p class="showing">
+<!-- Always present, so screen readers announce filter changes. -->
+<p class="showing" role="status">
+	{#if activeTag}
 		Showing work with <strong>{activeTag.label}</strong> ·
 		<button type="button" class="clear" onclick={clear}>Clear</button>
-	</p>
-{/if}
+	{/if}
+</p>
 
 <section aria-labelledby="projects-heading">
 	<h2 id="projects-heading" class="visually-hidden">Projects</h2>
@@ -148,15 +153,8 @@
 	.showing {
 		margin: 0 0 var(--space-4);
 	}
-	.visually-hidden {
-		position: absolute;
-		width: 1px;
-		height: 1px;
-		margin: -1px;
-		padding: 0;
-		overflow: hidden;
-		clip-path: inset(50%);
-		white-space: nowrap;
+	.showing:not(:has(*)) {
+		margin: 0;
 	}
 	.grid {
 		list-style: none;

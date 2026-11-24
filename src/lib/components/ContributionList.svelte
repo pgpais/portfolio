@@ -14,7 +14,7 @@
 
 <!-- Bulleted, in the Project's accent colour (set by ProjectCard), so Contributions read apart from the pitch. -->
 <ul class="contributions" aria-label={label}>
-	{#each contributions as contribution (contribution.text)}
+	{#each contributions as contribution, index (index)}
 		<li>
 			<p>{contribution.text}</p>
 			<SkillTags

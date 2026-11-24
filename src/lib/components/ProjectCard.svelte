@@ -2,9 +2,6 @@
 	import type { Picture } from '@sveltejs/enhanced-img';
 	import type { Project } from '$lib/content/schemas';
 
-	/** Set to true when the project pages exist (T6); until then the card is an article, not a link, so the build's link check passes. */
-	export const PROJECT_PAGES_BUILT = true;
-
 	/** Skill tags shown on a card before the "+N". */
 	export const TAG_LIMIT = 4;
 
@@ -34,7 +31,6 @@
 		picture,
 		skillLabels,
 		highlight,
-		linked = PROJECT_PAGES_BUILT,
 		children
 	}: {
 		project: CardProject;
@@ -42,7 +38,6 @@
 		skillLabels: Record<string, string>;
 		/** Skill tag id to mark as the active filter (`/work?skill=`). */
 		highlight?: string;
-		linked?: boolean;
 		/** Shown inside the card's frame below the link, e.g. the matching Contributions on a filtered `/work`. */
 		children?: Snippet;
 	} = $props();
@@ -55,11 +50,7 @@
 	style:--project-accent={project.accent}
 	style:--cover-name="cover-{project.slug}"
 >
-	<svelte:element
-		this={linked ? 'a' : 'div'}
-		class="main"
-		href={linked ? `/work/${project.slug}/` : undefined}
-	>
+	<a class="main" href="/work/{project.slug}/">
 		<div class="cover">
 			<enhanced:img src={picture} alt={project.cover.alt} loading="lazy" />
 		</div>
@@ -78,7 +69,7 @@
 				{#if tags.extra > 0}<li>+{tags.extra}</li>{/if}
 			</ul>
 		</div>
-	</svelte:element>
+	</a>
 	{#if children}
 		<div class="extra">{@render children()}</div>
 	{/if}
