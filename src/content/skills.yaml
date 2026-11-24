@@ -9,14 +9,13 @@
 - { id: java, label: Java, group: Programming Languages }
 - { id: game-design, label: Game Design, group: Game Development }
 - { id: python, label: Python, group: Programming Languages }
-- { id: ts, label: Typescript, group: Programming Languages }
+- { id: ts, label: TypeScript, group: Programming Languages }
 - { id: supabase, label: Supabase, group: Databases }
 - { id: css, label: CSS, group: Markup & Style }
 - { id: html, label: HTML, group: Markup & Style }
 - { id: sass, label: Sass, group: Markup & Style }
-- { id: reactjs, label: React Js, group: Libraries }
+- { id: reactjs, label: React, group: Libraries }
 - { id: steamworks, label: Steamworks, group: Game Development }
 - { id: multiplayer, label: Multiplayer, group: Game Development }
 - { id: networking, label: Networking, group: Game Development }
 - { id: gameplay-programming, label: Gameplay Programming, group: Game Development }
-- { id: game-development, label: Game Development, group: Game Development }

@@ -7,26 +7,25 @@ order: 1
 kind: game
 role: Lead Programmer
 accent: '#7b68ee'
-teamSize: 2 # DRAFT
+teamSize: 5
 period:
   start: '2026-09'
 skills:
   - godot
   - csharp
   - game-design
-  - game-development
   - steamworks
   - multiplayer
   - networking
   - gameplay-programming
 cover:
   src: media/boioshies_mockup.jpg
-  alt: 'DRAFT: Mockup of Boioshies'
+  alt: 'Mockup of Boioshies'
 media: []
 links:
   - label: Steam
     url: https://store.steampowered.com/app/5320020
-outcome: 'DRAFT: In development; Steam page live.'
+outcome: 'In development; Steam page live.'
 contributions:
   - text: "Implemented the game's core gameplay objects. Such as the TargetBalls and Pockets"
     skills: [gameplay-programming, godot, csharp]
