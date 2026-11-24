@@ -170,8 +170,9 @@
 		);
 	}
 	/* The status label is laid over the card (it cannot sit inside the link), on the title's first line:
-	   below the cover (16:9 of the card width) and the body padding. The title reserves the label's
-	   width (one character is at most 1ch at this size) so the two never overlap. */
+	   below the cover (`--card-cover-ratio` of the card width) and the body padding, with the h3's line
+	   height. Change those three together. The title reserves about the label's width (1ch per
+	   character, roomy for the current labels) so the two never overlap. */
 	.title {
 		font-size: var(--step--1);
 		padding-right: calc(var(--status-chars) * 1ch + var(--space-2));
@@ -187,6 +188,10 @@
 		line-height: calc(var(--step-2) * var(--line-height-heading));
 		color: var(--color-text-muted);
 		text-decoration: none;
+	}
+	/* A plain label lets clicks through to the card link under it. */
+	span.status {
+		pointer-events: none;
 	}
 	a.status:hover {
 		text-decoration: underline;
