@@ -4,13 +4,17 @@ import {
 	DeepDiveSchema,
 	JamEntrySchema,
 	ProjectSchema,
+	PublicationsSchema,
 	SiteSchema,
 	SkillsSchema,
+	TimelineSchema,
 	type DeepDive,
 	type JamEntry,
 	type Project,
+	type Publication,
 	type Site,
-	type Skill
+	type Skill,
+	type TimelineEntry
 } from './schemas';
 
 /** One problem line: `<file>: <field>: <reason>`. */
@@ -27,9 +31,14 @@ export interface Content {
 	projects: Project[];
 	jamEntries: JamEntry[];
 	deepDives: Record<string, DeepDive[]>;
+	publications: Publication[];
+	timeline: TimelineEntry[];
 }
 
 const KEBAB = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+
+const PUBLICATIONS_FILE = 'src/content/publications.yaml';
+const TIMELINE_FILE = 'src/content/timeline.yaml';
 
 const projectFile = (slug: string) => `src/content/projects/${slug}/index.md`;
 const deepDiveFile = (projectSlug: string, slug: string) =>
@@ -125,8 +134,22 @@ export function parseSkills(text: string): Parsed<Skill[]> {
 	return problems.length ? { problems } : parsed;
 }
 
-/** Checks that every Skill tag exists and every Contribution's Deep dive exists. */
-export function checkReferences(content: Content): Problem[] {
+export function parsePublications(text: string): Parsed<Publication[]> {
+	return parseYamlFile(PublicationsSchema, PUBLICATIONS_FILE, text);
+}
+
+export function parseTimeline(text: string): Parsed<TimelineEntry[]> {
+	return parseYamlFile(TimelineSchema, TIMELINE_FILE, text);
+}
+
+/**
+ * Checks that every Skill tag exists, every Contribution's Deep dive exists, Publication Project
+ * slugs and PDFs exist (`researchFiles` = file names in `src/content/research/`), and ids are unique.
+ */
+export function checkReferences(
+	content: Content,
+	researchFiles: ReadonlySet<string> = new Set()
+): Problem[] {
 	const known = new Set(content.skills.map((skill) => skill.id));
 	const problems: Problem[] = [];
 	const checkTags = (file: string, field: string, tags: string[]) =>
@@ -153,6 +176,32 @@ export function checkReferences(content: Content): Problem[] {
 			checkTags(deepDiveFile(deepDive.projectSlug, deepDive.slug), 'skills', deepDive.skills);
 		}
 	}
+
+	const projectSlugs = new Set(content.projects.map((project) => project.slug));
+	const seenPublications = new Set<string>();
+	content.publications.forEach((publication, i) => {
+		if (seenPublications.has(publication.id)) {
+			problems.push(`${PUBLICATIONS_FILE}: ${i}.id: duplicate Publication id "${publication.id}"`);
+		}
+		seenPublications.add(publication.id);
+		if (publication.project && !projectSlugs.has(publication.project)) {
+			problems.push(
+				`${PUBLICATIONS_FILE}: ${i}.project: unknown Project slug "${publication.project}"`
+			);
+		}
+		if (publication.pdf && !researchFiles.has(publication.pdf)) {
+			problems.push(
+				`${PUBLICATIONS_FILE}: ${i}.pdf: file ${publication.pdf} does not exist in src/content/research/`
+			);
+		}
+	});
+	const seenTimeline = new Set<string>();
+	content.timeline.forEach((entry, i) => {
+		if (seenTimeline.has(entry.id)) {
+			problems.push(`${TIMELINE_FILE}: ${i}.id: duplicate Timeline entry id "${entry.id}"`);
+		}
+		seenTimeline.add(entry.id);
+	});
 	return problems;
 }
 
@@ -166,6 +215,16 @@ export function sortJamEntries(jamEntries: JamEntry[]): JamEntry[] {
 	return [...jamEntries].sort((a, b) => b.period.start.localeCompare(a.period.start));
 }
 
+/** Newest `published` first. */
+export function sortPublications(publications: Publication[]): Publication[] {
+	return [...publications].sort((a, b) => b.published.localeCompare(a.published));
+}
+
+/** Newest `period.start` first. */
+export function sortTimeline(timeline: TimelineEntry[]): TimelineEntry[] {
+	return [...timeline].sort((a, b) => b.period.start.localeCompare(a.period.start));
+}
+
 export interface ContentFiles {
 	/** Project slug → `index.md` frontmatter. */
 	projects: Record<string, unknown>;
@@ -175,6 +234,10 @@ export interface ContentFiles {
 	media: Record<string, Set<string>>;
 	site: string;
 	skills: string;
+	publications: string;
+	timeline: string;
+	/** File names in `src/content/research/`. */
+	research: Set<string>;
 }
 
 /** Parses and checks every content file, collecting all problems before throwing. */
@@ -187,6 +250,8 @@ export function buildContent(files: ContentFiles): Content {
 
 	const site = collect(parseSite(files.site));
 	const skills = collect(parseSkills(files.skills));
+	const publications = collect(parsePublications(files.publications));
+	const timeline = collect(parseTimeline(files.timeline));
 	const projects: Project[] = [];
 	const jamEntries: JamEntry[] = [];
 	for (const [slug, data] of Object.entries(files.projects)) {
@@ -207,10 +272,12 @@ export function buildContent(files: ContentFiles): Content {
 		skills: skills ?? [],
 		projects: sortProjects(projects),
 		jamEntries: sortJamEntries(jamEntries),
-		deepDives
+		deepDives,
+		publications: sortPublications(publications ?? []),
+		timeline: sortTimeline(timeline ?? [])
 	};
 	// Skip only when skills.yaml failed to parse (already reported), not when it is empty.
-	if (skills) problems.push(...checkReferences(content));
+	if (skills) problems.push(...checkReferences(content, files.research));
 
 	if (problems.length || !site) {
 		throw new Error(`Content has ${problems.length} problem(s):\n${problems.join('\n')}`);
@@ -226,6 +293,7 @@ function readContentFiles(): ContentFiles {
 		{ query: '?metadata', import: 'metadata', eager: true }
 	);
 	const mediaFiles = import.meta.glob('/src/content/projects/*/media/*');
+	const researchFiles = import.meta.glob('/src/content/research/*');
 	const yamlFiles = import.meta.glob<string>('/src/content/*.yaml', {
 		query: '?raw',
 		import: 'default',
@@ -237,13 +305,19 @@ function readContentFiles(): ContentFiles {
 		deepDives: {},
 		media: {},
 		site: yamlFiles['/src/content/site.yaml'] ?? '',
-		skills: yamlFiles['/src/content/skills.yaml'] ?? ''
+		skills: yamlFiles['/src/content/skills.yaml'] ?? '',
+		publications: yamlFiles['/src/content/publications.yaml'] ?? '',
+		timeline: yamlFiles['/src/content/timeline.yaml'] ?? '',
+		research: new Set()
 	};
 	for (const [path, metadata] of Object.entries(markdown)) {
 		const [, projectSlug, fileName] = path.match(PROJECT_PATH) ?? [];
 		const slug = fileName.replace(/\.md$/, '');
 		if (slug === 'index') files.projects[projectSlug] = metadata ?? {};
 		else (files.deepDives[projectSlug] ??= {})[slug] = metadata ?? {};
+	}
+	for (const path of Object.keys(researchFiles)) {
+		files.research.add(path.slice(path.lastIndexOf('/') + 1));
 	}
 	for (const path of Object.keys(mediaFiles)) {
 		const [, projectSlug, fileName] = path.match(PROJECT_PATH) ?? [];
@@ -282,4 +356,12 @@ export function tryGetProject(slug: string): Project | undefined {
 
 export function getJamEntries(): JamEntry[] {
 	return loadContent().jamEntries;
+}
+
+export function getPublications(): Publication[] {
+	return loadContent().publications;
+}
+
+export function getTimeline(): TimelineEntry[] {
+	return loadContent().timeline;
 }

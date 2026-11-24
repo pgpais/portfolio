@@ -3,16 +3,32 @@ import {
 	buildContent,
 	checkReferences,
 	parseSite,
+	parsePublications,
 	parseSkills,
+	parseTimeline,
 	sortJamEntries,
 	sortProjects,
+	sortPublications,
+	sortTimeline,
 	type Content
 } from './load';
-import type { JamEntry, Project } from './schemas';
-import { contentFiles, jamData, mediaPaths, projectData, siteYaml } from './test-fixtures/content';
+import type { JamEntry, Project, Publication, TimelineEntry } from './schemas';
+import {
+	contentFiles,
+	jamData,
+	mediaPaths,
+	projectData,
+	publicationData,
+	siteYaml,
+	timelineData
+} from './test-fixtures/content';
 
 const project = (slug: string, overrides: Record<string, unknown> = {}) =>
 	({ ...projectData(overrides), slug }) as Project;
+const publication = (overrides: Record<string, unknown> = {}) =>
+	publicationData(overrides) as unknown as Publication;
+const entry = (overrides: Record<string, unknown> = {}) =>
+	timelineData(overrides) as unknown as TimelineEntry;
 const jam = (slug: string, start: string) => ({ ...jamData, period: { start }, slug }) as JamEntry;
 
 function content(overrides: Partial<Content> = {}): Content {
@@ -22,6 +38,8 @@ function content(overrides: Partial<Content> = {}): Content {
 		projects: [project('fixture-game')],
 		jamEntries: [],
 		deepDives: {},
+		publications: [],
+		timeline: [],
 		...overrides
 	};
 }
@@ -170,5 +188,86 @@ describe('content loading', () => {
 		expect(result.problems).toEqual([
 			'src/content/skills.yaml: 1.id: duplicate Skill tag id "godot"'
 		]);
+	});
+
+	it('checkReferences reports an unknown Publication project slug', () => {
+		const problems = checkReferences(
+			content({ publications: [publication({ pdf: undefined, project: 'nope' })] })
+		);
+		expect(problems).toEqual([
+			'src/content/publications.yaml: 0.project: unknown Project slug "nope"'
+		]);
+	});
+
+	it('checkReferences reports a missing Publication PDF', () => {
+		const publications = [publication()];
+		expect(checkReferences(content({ publications }), new Set(['fixture-paper.pdf']))).toEqual([]);
+		expect(checkReferences(content({ publications }), new Set())).toEqual([
+			'src/content/publications.yaml: 0.pdf: file fixture-paper.pdf does not exist in src/content/research/'
+		]);
+	});
+
+	it('checkReferences reports duplicate Publication and Timeline entry ids', () => {
+		const problems = checkReferences(
+			content({
+				publications: [publication({ pdf: undefined }), publication({ pdf: undefined })],
+				timeline: [entry(), entry()]
+			})
+		);
+		expect(problems).toEqual([
+			'src/content/publications.yaml: 1.id: duplicate Publication id "fixture-paper"',
+			'src/content/timeline.yaml: 1.id: duplicate Timeline entry id "fixture-phd"'
+		]);
+	});
+
+	it('reports a missing publications.yaml and timeline.yaml', () => {
+		expect(() => buildContent(contentFiles({ publications: '' }))).toThrow(
+			'src/content/publications.yaml: (root)'
+		);
+		expect(() => buildContent(contentFiles({ timeline: '' }))).toThrow(
+			'src/content/timeline.yaml: (root)'
+		);
+	});
+
+	it('reports invalid Publication and Timeline items by index and field', () => {
+		expect(parsePublications('- { id: Bad }').problems).toContain(
+			'src/content/publications.yaml: 0.id: must be a kebab-case id'
+		);
+		expect(parseTimeline('- { id: ok, kind: job }').problems).toContain(
+			'src/content/timeline.yaml: 0.kind: must be phd, scholarship, teaching, student-group or education'
+		);
+	});
+
+	it('builds Publications and Timeline entries from YAML, newest first', () => {
+		const result = buildContent(
+			contentFiles({
+				publications: `
+- { id: old, title: T, venue: V, published: 2020-01, authors: [A], doi: "https://doi.org/1" }
+- { id: new, title: T, venue: V, published: "2024-03", authors: [A], doi: "https://doi.org/2" }
+`.replace('2020-01', '"2020-01"'),
+				timeline: `
+- { id: a, title: T, organisation: O, kind: phd, period: { start: "2019-01" }, summary: S }
+- { id: b, title: T, organisation: O, kind: teaching, period: { start: "2022-09" }, summary: S }
+`
+			})
+		);
+		expect(result.publications.map((p) => p.id)).toEqual(['new', 'old']);
+		expect(result.timeline.map((t) => t.id)).toEqual(['b', 'a']);
+	});
+
+	it('sorts Publications and Timeline entries newest first', () => {
+		const publications = sortPublications([
+			publication({ id: 'a', published: '2021-02' }),
+			publication({ id: 'b', published: '2024-11' }),
+			publication({ id: 'c', published: '2022-05' })
+		]);
+		expect(publications.map((p) => p.id)).toEqual(['b', 'c', 'a']);
+
+		const timeline = sortTimeline([
+			entry({ id: 'a', period: { start: '2018-09' } }),
+			entry({ id: 'b', period: { start: '2023-01' } }),
+			entry({ id: 'c', period: { start: '2020-10' } })
+		]);
+		expect(timeline.map((t) => t.id)).toEqual(['b', 'c', 'a']);
 	});
 });

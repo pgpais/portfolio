@@ -118,6 +118,41 @@ export const SiteSchema = v.object({
 export const SkillSchema = v.object({ id: SkillIdSchema, label: text, group: text });
 export const SkillsSchema = v.array(SkillSchema);
 
+const authors = v.pipe(v.array(text), v.minLength(1, 'needs at least one author'));
+
+export const PublicationSchema = v.object({
+	id: SkillIdSchema,
+	title: text,
+	venue: text,
+	published: MonthSchema,
+	authors,
+	doi: v.pipe(v.string(), v.url('must be a URL'), v.startsWith('https:', 'must be an https: URL')),
+	pdf: v.optional(
+		v.pipe(
+			v.string(),
+			v.nonEmpty('must not be empty'),
+			v.check((name) => !/[\\/]/.test(name), 'must be a file name without a path'),
+			v.check((name) => !EXTERNAL.test(name), 'must not be an external URL')
+		)
+	),
+	award: v.optional(text),
+	project: v.optional(SkillIdSchema)
+});
+export const PublicationsSchema = v.array(PublicationSchema);
+
+export const TimelineEntrySchema = v.object({
+	id: SkillIdSchema,
+	title: text,
+	organisation: text,
+	kind: v.picklist(
+		['phd', 'scholarship', 'teaching', 'student-group', 'education'],
+		'must be phd, scholarship, teaching, student-group or education'
+	),
+	period: PeriodSchema,
+	summary: text
+});
+export const TimelineSchema = v.array(TimelineEntrySchema);
+
 export type Period = v.InferOutput<typeof PeriodSchema>;
 export type Link = v.InferOutput<typeof LinkSchema>;
 export type Media = v.InferOutput<typeof MediaSchema>;
@@ -128,3 +163,5 @@ export type Skill = v.InferOutput<typeof SkillSchema>;
 export type Project = v.InferOutput<typeof ProjectSchema> & { slug: string };
 export type JamEntry = v.InferOutput<typeof JamEntrySchema> & { slug: string };
 export type DeepDive = v.InferOutput<typeof DeepDiveSchema> & { slug: string; projectSlug: string };
+export type Publication = v.InferOutput<typeof PublicationSchema>;
+export type TimelineEntry = v.InferOutput<typeof TimelineEntrySchema>;

@@ -54,6 +54,33 @@ export const skillsYaml = `
 - { id: unity, label: Unity, group: Game Development }
 `;
 
+export function publicationData(overrides: Record<string, unknown> = {}): Record<string, unknown> {
+	return {
+		id: 'fixture-paper',
+		title: 'A Fixture Paper',
+		venue: 'Fixture Conference',
+		published: '2024-05',
+		authors: ['Test Person', 'Other Author'],
+		doi: 'https://doi.org/10.1000/fixture',
+		pdf: 'fixture-paper.pdf',
+		award: 'Best Paper',
+		project: 'fixture-game',
+		...overrides
+	};
+}
+
+export function timelineData(overrides: Record<string, unknown> = {}): Record<string, unknown> {
+	return {
+		id: 'fixture-phd',
+		title: 'PhD Researcher',
+		organisation: 'Fixture University',
+		kind: 'phd',
+		period: { start: '2020-01', end: '2024-01' },
+		summary: 'Researched fixtures.',
+		...overrides
+	};
+}
+
 export function contentFiles(overrides: Partial<ContentFiles> = {}): ContentFiles {
 	return {
 		projects: { 'fixture-game': projectData() },
@@ -61,6 +88,9 @@ export function contentFiles(overrides: Partial<ContentFiles> = {}): ContentFile
 		media: { 'fixture-game': mediaPaths },
 		site: siteYaml,
 		skills: skillsYaml,
+		publications: '[]',
+		timeline: '[]',
+		research: new Set(),
 		...overrides
 	};
 }
