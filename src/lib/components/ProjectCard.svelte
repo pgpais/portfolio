@@ -115,7 +115,6 @@
 		border-top: var(--card-accent-width) solid var(--project-accent);
 		border-radius: var(--radius-card);
 		overflow: hidden;
-		container-type: inline-size;
 		transition: background var(--duration-fade);
 	}
 	.main {
@@ -170,20 +169,22 @@
 		grid-row: 2;
 		padding: var(--card-padding);
 	}
-	/* The status label is laid over the card (it cannot sit inside the link), on the title's first line:
-	   below the cover (`--card-cover-ratio` of the card width) and the body padding, with the h3's line
-	   height. Change those three together. The title reserves about the label's width (1ch per
-	   character, roomy for the current labels) so the two never overlap. */
+	/* The status label is laid over the card (it cannot sit inside the link), in the summary row on the
+	   title's first line: inset by the body padding, with the h3's line height. The card is a subgrid,
+	   so it cannot be a size container (containment turns subgrid off). The title reserves about the
+	   label's width (1ch per character, roomy for the current labels) so the two never overlap. */
 	.title {
 		font-size: var(--step--1);
 		padding-right: calc(var(--status-chars) * 1ch + var(--space-2));
 	}
 	.status {
-		position: absolute;
+		position: relative;
 		z-index: 1;
-		top: calc(100cqw / (var(--card-cover-ratio)) + var(--card-padding));
-		right: var(--card-padding);
-		flex: none;
+		grid-row: 2;
+		grid-column: 1;
+		align-self: start;
+		justify-self: end;
+		margin: var(--card-padding) var(--card-padding) 0 0;
 		white-space: nowrap;
 		font-size: var(--step--1);
 		line-height: calc(var(--step-2) * var(--line-height-heading));
@@ -205,7 +206,7 @@
 	}
 	h3 {
 		font-size: var(--step-2);
-		margin-bottom: var(--space-1);
+		margin: 0 0 var(--space-1);
 		-webkit-line-clamp: 2;
 		line-clamp: 2;
 	}
