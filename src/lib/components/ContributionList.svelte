@@ -37,9 +37,10 @@
 	.contributions > li::marker {
 		color: var(--project-accent);
 	}
-	/* At most 3 lines per Contribution; longer text ends in an ellipsis. */
+	/* Exactly 3 lines per Contribution: shorter text keeps the room, longer text ends in an ellipsis. */
 	p {
 		margin: 0 0 var(--space-1);
+		min-height: 3lh;
 		display: -webkit-box;
 		-webkit-box-orient: vertical;
 		-webkit-line-clamp: 3;

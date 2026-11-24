@@ -139,17 +139,34 @@
 	.body {
 		padding: var(--card-padding);
 	}
+	/* The summary has one height on every card: each part reserves a fixed number of lines and
+	   clamps longer text with an ellipsis, so the separator and Contributions line up across cards. */
+	h3,
+	.pitch {
+		display: -webkit-box;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+	}
 	h3 {
 		font-size: var(--step-2);
 		margin-bottom: var(--space-2);
+		min-height: 2lh;
+		-webkit-line-clamp: 2;
+		line-clamp: 2;
 	}
 	.pitch {
 		margin: 0 0 var(--space-2);
+		min-height: 3lh;
+		-webkit-line-clamp: 3;
+		line-clamp: 3;
 	}
 	.meta {
 		margin: 0 0 var(--space-2);
 		font-size: var(--step--1);
 		color: var(--color-text-muted);
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
 	}
 	.tags {
 		list-style: none;
@@ -160,6 +177,9 @@
 		gap: var(--space-1) var(--space-2);
 		font-size: var(--step--1);
 		color: var(--color-text-muted);
+		/* Room for two rows of tags (line + 1px border top and bottom), so one row or two keeps the height. */
+		align-content: flex-start;
+		min-height: calc(2 * (1lh + 2px) + var(--space-1));
 	}
 	.tags li {
 		border: 1px solid var(--color-border);
