@@ -84,7 +84,7 @@
 			<ul class="research">
 				{#each data.research as publication (publication.id)}
 					<li>
-						<a href={publication.doi} rel="noopener"
+						<a href="/research/#{publication.id}"
 							>{publication.title} · {publication.venue} · {publication.published.slice(0, 4)}</a
 						>
 					</li>

@@ -37,7 +37,7 @@ export const load: PageServerLoad = ({ params }) => {
 		previous: { slug: previous.slug, title: previous.title },
 		next: { slug: next.slug, title: next.title },
 		research: relatedResearch(getPublications(), project.slug).map(
-			({ id, title, venue, published, doi }) => ({ id, title, venue, published, doi })
+			({ id, title, venue, published }) => ({ id, title, venue, published })
 		)
 	};
 };

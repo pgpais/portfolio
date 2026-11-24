@@ -5,9 +5,10 @@
 
 	let { name }: { name: string } = $props();
 
-	const OTHER_ITEMS = ['Research', 'CV', 'Contact'];
+	const OTHER_ITEMS = ['CV', 'Contact'];
 
 	const isWork = $derived(page.url.pathname.startsWith('/work'));
+	const isResearch = $derived(page.url.pathname.startsWith('/research'));
 
 	let theme = $state<'dark' | 'light'>('dark');
 
@@ -33,6 +34,9 @@
 			<ul>
 				<li>
 					<a href="/work/" aria-current={isWork ? 'page' : undefined}>Work</a>
+				</li>
+				<li>
+					<a href="/research/" aria-current={isResearch ? 'page' : undefined}>Research</a>
 				</li>
 				{#each OTHER_ITEMS as item (item)}
 					<li><NotBuilt>{item}</NotBuilt></li>
