@@ -37,7 +37,13 @@
 	.contributions > li::marker {
 		color: var(--project-accent);
 	}
+	/* At most 3 lines per Contribution; longer text ends in an ellipsis. */
 	p {
 		margin: 0 0 var(--space-1);
+		display: -webkit-box;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 3;
+		line-clamp: 3;
+		overflow: hidden;
 	}
 </style>

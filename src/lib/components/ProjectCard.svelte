@@ -77,6 +77,7 @@
 
 <style>
 	.card {
+		position: relative;
 		display: flex;
 		flex-direction: column;
 		background: var(--color-surface);
@@ -84,19 +85,33 @@
 		border-top: var(--card-accent-width) solid var(--project-accent);
 		border-radius: var(--radius-card);
 		overflow: hidden;
+		transition: background var(--duration-fade);
 	}
 	.main {
 		display: block;
 		color: var(--color-text);
 		text-decoration: none;
-		transition: background var(--duration-fade);
+	}
+	/* The link's hit area covers the whole card, extra content included (it holds no links of its own). */
+	.main::after {
+		content: '';
+		position: absolute;
+		inset: 0;
 	}
 	/* Without extra content the link fills the card, so cards in a row share one height. */
 	.main:last-child {
 		flex: 1;
 	}
-	a.main:hover {
+	.card:has(.main:hover) {
 		background: var(--color-surface-raised);
+	}
+	/* Focus ring on the whole card, since the whole card is the link. */
+	.main:focus-visible {
+		outline: none;
+	}
+	.card:has(.main:focus-visible) {
+		outline: var(--focus-ring-width) solid var(--color-focus);
+		outline-offset: var(--focus-ring-offset);
 	}
 	.extra {
 		flex: 1;
