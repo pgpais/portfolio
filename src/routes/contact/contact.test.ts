@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { emailSubject, formPayload, parseReason, submitResult } from './contact';
+import { emailSubject, formPayload, isCaptchaUnsolved, parseReason, submitResult } from './contact';
 
 describe('parseReason', () => {
 	it.each(['freelance', 'job', 'other'])('maps %s through', (value) => {
@@ -51,5 +51,17 @@ describe('submitResult', () => {
 		[500, { success: true }]
 	])('is an error for %s %j', (status, body) => {
 		expect(submitResult(status, body)).toBe('error');
+	});
+});
+
+describe('isCaptchaUnsolved', () => {
+	it('is true when the widget field is empty', () => {
+		expect(isCaptchaUnsolved({ name: 'Ana', 'h-captcha-response': '' })).toBe(true);
+	});
+	it('is false when the widget field has a token', () => {
+		expect(isCaptchaUnsolved({ name: 'Ana', 'h-captcha-response': 'token' })).toBe(false);
+	});
+	it('is false when there is no widget field', () => {
+		expect(isCaptchaUnsolved({ name: 'Ana' })).toBe(false);
 	});
 });

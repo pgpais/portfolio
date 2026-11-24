@@ -37,6 +37,14 @@ export function formPayload(
 	return payload;
 }
 
+/** The field the hCaptcha widget adds to the form. */
+export const CAPTCHA_FIELD = 'h-captcha-response';
+
+/** True when the hCaptcha widget is on the form but not solved; with no widget (script not loaded) Web3Forms decides. */
+export function isCaptchaUnsolved(fields: Record<string, string>): boolean {
+	return CAPTCHA_FIELD in fields && fields[CAPTCHA_FIELD] === '';
+}
+
 /** Sent only for HTTP 200 with `success: true`; everything else is an error. */
 export function submitResult(status: number, body: unknown): 'sent' | 'error' {
 	const success =

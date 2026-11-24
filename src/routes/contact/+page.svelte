@@ -4,6 +4,7 @@
 	import AvailabilityBanner from '$lib/components/AvailabilityBanner.svelte';
 	import {
 		formPayload,
+		isCaptchaUnsolved,
 		parseReason,
 		REASONS,
 		submitResult,
@@ -14,6 +15,7 @@
 
 	const SEND_LABEL = 'Send message';
 	const SENDING_LABEL = 'Sending…';
+	const CAPTCHA_MESSAGE = 'Please complete the captcha, then send again.';
 	const FREELANCE_LINE = 'Hiring for freelance work? See what I offer →';
 
 	let { data }: PageProps = $props();
@@ -24,9 +26,14 @@
 		reason = parseReason(page.url.searchParams.get('reason'));
 	});
 
-	let progress: 'idle' | 'sending' | 'sent' | 'error' = $state('idle');
+	let progress: 'idle' | 'sending' | 'sent' | 'error' | 'captcha' = $state('idle');
 	let sender = $state('');
 	let status: HTMLDivElement | undefined = $state();
+
+	async function showStatus() {
+		await tick();
+		status?.focus();
+	}
 
 	async function submit(event: SubmitEvent) {
 		event.preventDefault();
@@ -35,6 +42,11 @@
 		const fields: Record<string, string> = {};
 		for (const [key, value] of new FormData(form)) {
 			if (typeof value === 'string') fields[key] = value;
+		}
+		if (isCaptchaUnsolved(fields)) {
+			progress = 'captcha';
+			await showStatus();
+			return;
 		}
 		sender = fields.name ?? '';
 		progress = 'sending';
@@ -50,8 +62,9 @@
 			result = 'error';
 		}
 		progress = result;
-		await tick();
-		status?.focus();
+		// An hCaptcha token works once, so a retry needs a fresh solve.
+		if (result === 'error') (window as { hcaptcha?: { reset(): void } }).hcaptcha?.reset();
+		await showStatus();
 	}
 </script>
 
@@ -66,16 +79,6 @@
 <AvailabilityBanner availability={data.availability} />
 
 <div class="layout">
-	<aside aria-label="Other ways to reach me">
-		<ul>
-			<li><a href="mailto:{data.email}">{data.email}</a></li>
-			{#if data.linkedIn}
-				<li><a href={data.linkedIn.url}>{data.linkedIn.label}</a></li>
-			{/if}
-			<li><a href="/freelance/">{FREELANCE_LINE}</a></li>
-		</ul>
-	</aside>
-
 	<div class="main">
 		<div class="status" role="status" tabindex="-1" bind:this={status}>
 			{#if progress === 'sent'}
@@ -85,6 +88,8 @@
 					Something went wrong sending your message. Please email me at
 					<a href="mailto:{data.email}">{data.email}</a> instead.
 				</p>
+			{:else if progress === 'captcha'}
+				<p>{CAPTCHA_MESSAGE}</p>
 			{/if}
 		</div>
 
@@ -152,6 +157,17 @@
 			</form>
 		{/if}
 	</div>
+
+	<!-- After the form in the HTML so Tab reaches the form first; CSS shows it first on phones. -->
+	<aside aria-label="Other ways to reach me">
+		<ul>
+			<li><a href="mailto:{data.email}">{data.email}</a></li>
+			{#if data.linkedIn}
+				<li><a href={data.linkedIn.url}>{data.linkedIn.label}</a></li>
+			{/if}
+			<li><a href="/freelance/">{FREELANCE_LINE}</a></li>
+		</ul>
+	</aside>
 </div>
 
 <style>
@@ -164,6 +180,9 @@
 		gap: var(--space-4);
 		margin-top: var(--space-4);
 		padding-bottom: var(--space-6);
+	}
+	aside {
+		order: -1;
 	}
 	aside ul {
 		list-style: none;
@@ -245,11 +264,10 @@
 			align-items: flex-start;
 		}
 		.main {
-			order: 1;
 			flex: 1;
 		}
 		aside {
-			order: 2;
+			order: 0;
 			flex: 0 0 16rem;
 		}
 	}
