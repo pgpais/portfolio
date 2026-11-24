@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cardTags } from './ProjectCard.svelte';
+import { cardTags, statusLink } from './ProjectCard.svelte';
 
 const labels = { a: 'Alpha', b: 'Beta' };
 
@@ -14,5 +14,22 @@ describe('cardTags', () => {
 	});
 	it('has no extra when the tags fit', () => {
 		expect(cardTags(['a', 'b'], labels).extra).toBe(0);
+	});
+});
+
+describe('statusLink', () => {
+	const links = [
+		{ label: 'Itch.io', url: 'https://example.itch.io/a' },
+		{ label: 'Website', url: 'https://example.com' }
+	];
+	it('returns the first link for a released Project', () => {
+		expect(statusLink({ status: 'released', links })).toEqual(links[0]);
+	});
+	it('returns undefined for in-development and discontinued Projects', () => {
+		expect(statusLink({ status: 'in-development', links })).toBeUndefined();
+		expect(statusLink({ status: 'discontinued', links })).toBeUndefined();
+	});
+	it('returns undefined for a released Project without links', () => {
+		expect(statusLink({ status: 'released', links: [] })).toBeUndefined();
 	});
 });

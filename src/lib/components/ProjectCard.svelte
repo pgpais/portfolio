@@ -1,6 +1,6 @@
 <script module lang="ts">
 	import type { Picture } from '@sveltejs/enhanced-img';
-	import type { Project } from '$lib/content/schemas';
+	import type { Link, Project } from '$lib/content/schemas';
 
 	/** Skill tags shown on a card before the "+N". */
 	export const TAG_LIMIT = 4;
@@ -8,8 +8,13 @@
 	/** The Project fields a card shows, as plain data (a server load can return them). */
 	export type CardProject = Pick<
 		Project,
-		'slug' | 'title' | 'pitch' | 'role' | 'period' | 'status' | 'accent' | 'skills'
+		'slug' | 'title' | 'pitch' | 'role' | 'period' | 'status' | 'accent' | 'skills' | 'links'
 	> & { cover: { src: string; alt: string } };
+
+	/** The link behind the status label: a released Project's first link, if it has one. */
+	export function statusLink(project: Pick<CardProject, 'status' | 'links'>): Link | undefined {
+		return project.status === 'released' ? project.links[0] : undefined;
+	}
 
 	/** The first `limit` Skill tags with their labels, and how many are left over. */
 	export function cardTags(
@@ -43,22 +48,27 @@
 	} = $props();
 
 	const tags = $derived(cardTags(project.skills, skillLabels));
+	const link = $derived(statusLink(project));
+	const statusText = $derived(link ? 'Released ↗' : STATUS_LABELS[project.status]);
 </script>
 
 <article
 	class="card"
 	style:--project-accent={project.accent}
 	style:--cover-name="cover-{project.slug}"
+	style:--status-chars={statusText.length}
 >
 	<a class="main" href="/work/{project.slug}/">
 		<div class="cover">
 			<enhanced:img src={picture} alt={project.cover.alt} loading="lazy" />
 		</div>
 		<div class="body">
-			<h3>{project.title}</h3>
+			<div class="title">
+				<h3>{project.title}</h3>
+			</div>
 			<p class="pitch">{project.pitch}</p>
 			<p class="meta">
-				{project.role} · {formatPeriod(project.period)} · {STATUS_LABELS[project.status]}
+				{project.role} · {formatPeriod(project.period)}
 			</p>
 			<ul class="tags" aria-label="Skills">
 				{#each tags.shown as tag (tag.id)}
@@ -73,6 +83,17 @@
 			<div class="extra">{@render children()}</div>
 		{/if}
 	</a>
+	{#if link}
+		<a
+			class="status"
+			href={link.url}
+			target="_blank"
+			rel="noopener"
+			aria-label="Released, open on {link.label}">{statusText}</a
+		>
+	{:else}
+		<span class="status">{statusText}</span>
+	{/if}
 </article>
 
 <style>
@@ -85,6 +106,7 @@
 		border-top: var(--card-accent-width) solid var(--project-accent);
 		border-radius: var(--radius-card);
 		overflow: hidden;
+		container-type: inline-size;
 		transition: background var(--duration-fade);
 	}
 	.main {
@@ -146,6 +168,28 @@
 				var(--step--1) * var(--line-height) + 2 * (var(--step--1) * var(--line-height) + 2px) +
 				var(--space-1) + 3 * var(--space-2) + 2 * var(--card-padding)
 		);
+	}
+	/* The status label is laid over the card (it cannot sit inside the link), on the title's first line:
+	   below the cover (16:9 of the card width) and the body padding. The title reserves the label's
+	   width (one character is at most 1ch at this size) so the two never overlap. */
+	.title {
+		font-size: var(--step--1);
+		padding-right: calc(var(--status-chars) * 1ch + var(--space-2));
+	}
+	.status {
+		position: absolute;
+		z-index: 1;
+		top: calc(100cqw / (var(--card-cover-ratio)) + var(--card-padding));
+		right: var(--card-padding);
+		flex: none;
+		white-space: nowrap;
+		font-size: var(--step--1);
+		line-height: calc(var(--step-2) * var(--line-height-heading));
+		color: var(--color-text-muted);
+		text-decoration: none;
+	}
+	a.status:hover {
+		text-decoration: underline;
 	}
 	h3,
 	.pitch {

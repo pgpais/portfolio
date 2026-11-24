@@ -20,6 +20,7 @@ export const load: PageServerLoad = () => {
 			status: project.status,
 			accent: project.accent,
 			skills: project.skills,
+			links: project.links,
 			cover: project.cover,
 			contributions: project.contributions.map(({ text, skills }) => ({ text, skills }))
 		})),
