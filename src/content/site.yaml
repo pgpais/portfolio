@@ -2,6 +2,7 @@ name: Pedro Pais
 positioning: 'Gameplay & multiplayer programmer for co-op games'
 engines: Godot · C# · Unity
 research: "CHI '23 Best Paper · CHI & CSCW author"
+researchIntro: 'DRAFT: My research looks at cooperative and asymmetric game design, accessibility for blind and low-vision players, and how families play together.'
 bio: Game developer specialised in cooperative and asymmetric play. Experienced in Unity and Godot with published research on game design and accessibility at top-tier conferences. Skilled in bridging technical development and design to create engaging multiplayer experiences.
 email: pgpaisdev@gmail.com
 links:

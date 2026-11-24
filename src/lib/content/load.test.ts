@@ -170,6 +170,18 @@ describe('content loading', () => {
 		expect(fields).toEqual(expect.arrayContaining(['bio', 'engines', 'research']));
 	});
 
+	it('parseSite accepts a researchIntro', () => {
+		const result = parseSite(siteYaml.replace(/^(research:.*\n)/m, '$1researchIntro: An intro.\n'));
+		expect(result.problems).toEqual([]);
+		expect(result.value?.researchIntro).toBe('An intro.');
+	});
+
+	it('parseSite accepts a site without researchIntro', () => {
+		const result = parseSite(siteYaml);
+		expect(result.problems).toEqual([]);
+		expect(result.value?.researchIntro).toBeUndefined();
+	});
+
 	it('parseSite refuses non-https links', () => {
 		const result = parseSite(siteYaml.replace('https://github.com', 'http://github.com'));
 		expect(result.problems).toEqual(['src/content/site.yaml: links.0.url: must be an https: URL']);

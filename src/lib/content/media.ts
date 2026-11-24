@@ -5,12 +5,20 @@ import type { Media } from './schemas';
 // Pages read content only through the loading module (M5 plan, decision P7). The globs live here because a
 // Picture, a URL map or a Component cannot come from a server load. Browser-safe: no Node APIs.
 
-const images = import.meta.glob<Picture>('/src/content/projects/*/media/*.{jpg,jpeg,png,webp,avif}', {
+const images = import.meta.glob<Picture>(
+	'/src/content/projects/*/media/*.{jpg,jpeg,png,webp,avif}',
+	{
+		eager: true,
+		query: { enhanced: true },
+		import: 'default'
+	}
+);
+const videos = import.meta.glob<string>('/src/content/projects/*/media/*.{mp4,webm}', {
 	eager: true,
-	query: { enhanced: true },
+	query: '?url',
 	import: 'default'
 });
-const videos = import.meta.glob<string>('/src/content/projects/*/media/*.{mp4,webm}', {
+const researchPdfs = import.meta.glob<string>('/src/content/research/*.pdf', {
 	eager: true,
 	query: '?url',
 	import: 'default'
@@ -22,12 +30,16 @@ const deepDiveBodies = import.meta.glob<{ default: Component }>([
 ]);
 
 export type MediaItem =
-	| { kind: 'image'; picture: Picture; alt: string }
-	| { kind: 'video'; url: string; alt: string };
+	{ kind: 'image'; picture: Picture; alt: string } | { kind: 'video'; url: string; alt: string };
 
 /** The glob key of a file in a Project folder; `src` is relative, e.g. `media/cover.jpg`. */
 export function mediaKey(slug: string, src: string): string {
 	return `/src/content/projects/${slug}/${src}`;
+}
+
+/** The glob key of an author PDF in `src/content/research/`. */
+export function researchKey(file: string): string {
+	return `/src/content/research/${file}`;
 }
 
 function lookup<T>(map: Record<string, T>, key: string): T {
@@ -57,4 +69,9 @@ export async function getProjectBody(slug: string): Promise<Component> {
 export async function getDeepDiveBody(projectSlug: string, slug: string): Promise<Component> {
 	const load = lookup(deepDiveBodies, mediaKey(projectSlug, `${slug}.md`));
 	return (await load()).default;
+}
+
+/** The URL of an author PDF in `src/content/research/`. */
+export function getResearchPdf(file: string): string {
+	return lookup(researchPdfs, researchKey(file));
 }

@@ -106,6 +106,7 @@ export const SiteSchema = v.object({
 	positioning: text,
 	engines: text,
 	research: text,
+	researchIntro: v.optional(text),
 	bio: text,
 	email: v.pipe(v.string(), v.email('must be an email address')),
 	links: v.array(LinkSchema),
