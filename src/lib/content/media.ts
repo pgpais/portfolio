@@ -2,7 +2,7 @@ import type { Component } from 'svelte';
 import type { Picture } from '@sveltejs/enhanced-img';
 import type { Media } from './schemas';
 
-// Pages read content only through the loading module (Decision P7). The globs live here because a
+// Pages read content only through the loading module (M5 plan, decision P7). The globs live here because a
 // Picture, a URL map or a Component cannot come from a server load. Browser-safe: no Node APIs.
 
 const images = import.meta.glob<Picture>('/src/content/projects/*/media/*.{jpg,jpeg,png,webp,avif}', {
