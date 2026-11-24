@@ -109,6 +109,8 @@
 		display: grid;
 		grid-row: span var(--card-rows, 2);
 		grid-template-rows: subgrid;
+		/* One column no wider than the cell: content (nowrap meta, the status label) never widens it. */
+		grid-template-columns: minmax(0, 1fr);
 		row-gap: 0;
 		background: var(--color-surface);
 		border: 1px solid var(--color-border);
@@ -123,6 +125,7 @@
 		grid-row: 1 / -1;
 		grid-column: 1;
 		grid-template-rows: subgrid;
+		grid-template-columns: minmax(0, 1fr);
 		row-gap: 0;
 		color: var(--color-text);
 		text-decoration: none;
@@ -149,6 +152,7 @@
 		grid-row: 3 / -1;
 		display: grid;
 		grid-template-rows: subgrid;
+		grid-template-columns: minmax(0, 1fr);
 		row-gap: 0;
 		margin-inline: var(--card-padding);
 		padding: var(--space-2) 0 var(--card-padding);

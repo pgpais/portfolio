@@ -34,6 +34,7 @@
 		grid-row: 1 / -1;
 		display: grid;
 		grid-template-rows: subgrid;
+		grid-template-columns: minmax(0, 1fr);
 		row-gap: var(--space-2);
 	}
 	.contributions > li::marker {

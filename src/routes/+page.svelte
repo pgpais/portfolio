@@ -102,6 +102,7 @@
 		display: grid;
 		grid-row: span var(--card-rows);
 		grid-template-rows: subgrid;
+		grid-template-columns: minmax(0, 1fr);
 		row-gap: 0;
 	}
 	.all {
