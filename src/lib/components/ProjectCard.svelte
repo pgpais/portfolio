@@ -119,7 +119,9 @@
 	}
 	.main {
 		display: grid;
+		/* Column 1 too, or the status label (row 2, column 1) pushes the link into a new column. */
 		grid-row: 1 / -1;
+		grid-column: 1;
 		grid-template-rows: subgrid;
 		row-gap: 0;
 		color: var(--color-text);
