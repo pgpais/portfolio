@@ -16,6 +16,11 @@
 		return project.status === 'discontinued' ? undefined : project.links[0];
 	}
 
+	/** Rows a card spans in a subgrid: 2 for the cover and summary, plus one per Contribution. */
+	export function cardRows(counts: number[]): number {
+		return 2 + Math.max(0, ...counts);
+	}
+
 	/** The first `limit` Skill tags with their labels, and how many are left over. */
 	export function cardTags(
 		skills: string[],
@@ -99,8 +104,12 @@
 <style>
 	.card {
 		position: relative;
-		display: flex;
-		flex-direction: column;
+		/* Rows come from the page grid (--card-rows): cover, summary, then one per Contribution. Subgrid
+		   rows size to the tallest card in the row, so no heights are reserved. */
+		display: grid;
+		grid-row: span var(--card-rows, 2);
+		grid-template-rows: subgrid;
+		row-gap: 0;
 		background: var(--color-surface);
 		border: 1px solid var(--color-border);
 		border-top: var(--card-accent-width) solid var(--project-accent);
@@ -110,7 +119,10 @@
 		transition: background var(--duration-fade);
 	}
 	.main {
-		display: block;
+		display: grid;
+		grid-row: 1 / -1;
+		grid-template-rows: subgrid;
+		row-gap: 0;
 		color: var(--color-text);
 		text-decoration: none;
 	}
@@ -119,10 +131,6 @@
 		content: '';
 		position: absolute;
 		inset: 0;
-	}
-	/* Without extra content the link fills the card, so cards in a row share one height. */
-	.main:last-child {
-		flex: 1;
 	}
 	.card:has(.main:hover) {
 		background: var(--color-surface-raised);
@@ -135,19 +143,18 @@
 		outline: var(--focus-ring-width) solid var(--color-focus);
 		outline-offset: var(--focus-ring-offset);
 	}
+	/* Rows 3 to the end, one per Contribution. The hairline is inset by the card padding. */
 	.extra {
-		flex: 1;
-		padding: 0 var(--card-padding) var(--card-padding);
-	}
-	/* Hairline inside the padding, so the summary and the extra content read as one card body. */
-	.extra::before {
-		content: '';
-		display: block;
-		height: 1px;
-		margin-bottom: var(--space-2);
-		background: var(--color-border);
+		grid-row: 3 / -1;
+		display: grid;
+		grid-template-rows: subgrid;
+		row-gap: 0;
+		margin-inline: var(--card-padding);
+		padding: var(--space-2) 0 var(--card-padding);
+		border-top: 1px solid var(--color-border);
 	}
 	.cover {
+		grid-row: 1;
 		aspect-ratio: var(--card-cover-ratio);
 		background: var(--color-surface-raised);
 		view-transition-name: var(--cover-name);
@@ -158,16 +165,10 @@
 		height: 100%;
 		object-fit: cover;
 	}
-	/* The summary has one height on every card, so the separator and Contributions line up across
-	   cards: room for its longest form (2-line title, 3-line pitch, 1-line meta, 2 rows of tags),
-	   with any spare room after the tags. Longer text is clamped with an ellipsis. */
+	/* The summary is row 2; its height is the tallest card's in the row. Longer text is clamped. */
 	.body {
+		grid-row: 2;
 		padding: var(--card-padding);
-		min-height: calc(
-			2 * var(--step-2) * var(--line-height-heading) + 3 * var(--step-0) * var(--line-height) +
-				var(--step--1) * var(--line-height) + 2 * (var(--step--1) * var(--line-height) + 2px) +
-				var(--space-1) + 3 * var(--space-1) + 2 * var(--card-padding)
-		);
 	}
 	/* The status label is laid over the card (it cannot sit inside the link), on the title's first line:
 	   below the cover (`--card-cover-ratio` of the card width) and the body padding, with the h3's line

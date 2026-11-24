@@ -30,17 +30,11 @@
 		list-style: disc;
 		margin: 0;
 		padding: 0 0 0 var(--space-4);
+		/* One subgrid row per Contribution, shared with the other cards in the row. */
+		grid-row: 1 / -1;
 		display: grid;
-		align-content: start;
-		gap: var(--space-2);
-	}
-	/* Every Contribution is as tall as its longest form (3 lines of text, one row of tags), with any
-	   spare room after the tags, so Contributions line up across cards. */
-	.contributions > li {
-		min-height: calc(
-			3 * var(--step-0) * var(--line-height) + var(--space-1) + var(--step--1) *
-				var(--line-height) + 2px
-		);
+		grid-template-rows: subgrid;
+		row-gap: var(--space-2);
 	}
 	.contributions > li::marker {
 		color: var(--project-accent);

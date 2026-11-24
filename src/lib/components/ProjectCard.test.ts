@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cardTags, statusLink } from './ProjectCard.svelte';
+import { cardRows, cardTags, statusLink } from './ProjectCard.svelte';
 
 const labels = { a: 'Alpha', b: 'Beta' };
 
@@ -14,6 +14,16 @@ describe('cardTags', () => {
 	});
 	it('has no extra when the tags fit', () => {
 		expect(cardTags(['a', 'b'], labels).extra).toBe(0);
+	});
+});
+
+describe('cardRows', () => {
+	it('is 2 with no Contributions', () => {
+		expect(cardRows([])).toBe(2);
+		expect(cardRows([0, 0])).toBe(2);
+	});
+	it('is 2 plus the largest Contribution count', () => {
+		expect(cardRows([1, 3, 2])).toBe(5);
 	});
 });
 
