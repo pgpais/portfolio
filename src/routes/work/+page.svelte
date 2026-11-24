@@ -198,13 +198,17 @@
 		font-size: var(--step--1);
 		color: var(--color-text-muted);
 	}
+	/* Bulleted, in the Project's accent colour, so Contributions read apart from the pitch above. */
 	.contributions {
-		list-style: none;
+		list-style: disc;
 		margin: 0;
-		padding: 0;
+		padding: 0 0 0 var(--space-4);
 		display: grid;
 		align-content: start;
 		gap: var(--space-3);
+	}
+	.contributions > li::marker {
+		color: var(--project-accent);
 	}
 	.contributions p {
 		margin: 0 0 var(--space-1);
