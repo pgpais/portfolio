@@ -1,6 +1,5 @@
 <script lang="ts">
 	import type { Site } from '$lib/content/schemas';
-	import NotBuilt from './NotBuilt.svelte';
 
 	let { site }: { site: Site } = $props();
 
@@ -19,7 +18,7 @@
 				<li><a href={link.url}>{link.label}</a></li>
 			{/each}
 			<li><a href="/Pedro_Pais_CV.pdf" download>Download CV</a></li>
-			<li><NotBuilt>Freelance</NotBuilt></li>
+			<li><a href="/freelance/">Freelance</a></li>
 		</ul>
 		<p class="legal">&copy; {site.name}. Code MIT, content all rights reserved.</p>
 	</div>

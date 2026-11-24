@@ -13,7 +13,7 @@
 		<li><a href="/">Home</a></li>
 		<li><a href="/work/">Work</a></li>
 		<li><NotBuilt>Contact</NotBuilt></li>
-		<li><NotBuilt>Freelance</NotBuilt></li>
+		<li><a href="/freelance/">Freelance</a></li>
 	</ul>
 </section>
 
