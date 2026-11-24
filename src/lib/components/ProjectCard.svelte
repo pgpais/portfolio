@@ -144,7 +144,7 @@
 		content: '';
 		display: block;
 		height: 1px;
-		margin-bottom: var(--space-3);
+		margin-bottom: var(--space-2);
 		background: var(--color-border);
 	}
 	.cover {
@@ -166,7 +166,7 @@
 		min-height: calc(
 			2 * var(--step-2) * var(--line-height-heading) + 3 * var(--step-0) * var(--line-height) +
 				var(--step--1) * var(--line-height) + 2 * (var(--step--1) * var(--line-height) + 2px) +
-				var(--space-1) + 3 * var(--space-2) + 2 * var(--card-padding)
+				var(--space-1) + 3 * var(--space-1) + 2 * var(--card-padding)
 		);
 	}
 	/* The status label is laid over the card (it cannot sit inside the link), on the title's first line:
@@ -204,17 +204,17 @@
 	}
 	h3 {
 		font-size: var(--step-2);
-		margin-bottom: var(--space-2);
+		margin-bottom: var(--space-1);
 		-webkit-line-clamp: 2;
 		line-clamp: 2;
 	}
 	.pitch {
-		margin: 0 0 var(--space-2);
+		margin: 0 0 var(--space-1);
 		-webkit-line-clamp: 3;
 		line-clamp: 3;
 	}
 	.meta {
-		margin: 0 0 var(--space-2);
+		margin: 0 0 var(--space-1);
 		font-size: var(--step--1);
 		color: var(--color-text-muted);
 		white-space: nowrap;

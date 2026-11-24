@@ -32,7 +32,7 @@
 		padding: 0 0 0 var(--space-4);
 		display: grid;
 		align-content: start;
-		gap: var(--space-3);
+		gap: var(--space-2);
 	}
 	/* Every Contribution is as tall as its longest form (3 lines of text, one row of tags), with any
 	   spare room after the tags, so Contributions line up across cards. */
