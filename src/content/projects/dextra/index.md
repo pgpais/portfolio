@@ -28,13 +28,13 @@ links:
     url: "https://kipset.itch.io/dextra"
 outcome: 'DRAFT: outcome not written yet.'
 contributions:
-  - text: "Implemented the player controller and movement mechanics centered around the game's \"turn right only\" core mechanic."
+  - text: "Built the player controller and movement for the \"turn right only\" mechanic"
     skills: [unity, csharp, gameplay-programming]  # DRAFT
-  - text: "Designed modular gameplay components for hazards, collectibles and interactive objects using Unity's component-based architecture, enabling rapid creation of new gameplay elements."
+  - text: "Designed modular Unity components for hazards, collectibles and interactables"
     skills: [unity, csharp, gameplay-programming]  # DRAFT
-  - text: "Developed editor tools that streamlined level creation and reduced iteration time for designers."
+  - text: "Built editor tools that cut level-creation time for designers"
     skills: [unity, tool-development]  # DRAFT
-  - text: "Collaborated closely with designers to prototype and refine puzzle mechanics and overall game feel."
+  - text: "Prototyped and refined puzzle mechanics and game feel with designers"
     skills: [game-design, gameplay-programming]  # DRAFT
 ---
 

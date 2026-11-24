@@ -28,11 +28,11 @@ media:
 links: []
 outcome: 'DRAFT: outcome not written yet.'
 contributions:
-  - text: "Designing gameplay systems for two asymmetric player roles, ship crew and surface explorers, requiring synchronized interactions across independent but interdependent experiences."
+  - text: "Designing interlinked asymmetric roles: ship crew and surface explorers"
     skills: [game-design, gameplay-programming]  # DRAFT
-  - text: "Designing and implementing a server-authoritative multiplayer architecture with delegated authority for player-controlled objects, ensuring smooth and synchronized gameplay across clients."
+  - text: "Building server-authoritative netcode with delegated player authority"
     skills: [multiplayer, godot, csharp]  # DRAFT
-  - text: "Integrating Steamworks through GodotSteam, implementing lobby creation and multiplayer session management."
+  - text: "Integrating Steamworks via GodotSteam: lobbies and session management"
     skills: [steamworks, multiplayer, godot]  # DRAFT
 ---
 

@@ -27,11 +27,11 @@ links:
     url: https://store.steampowered.com/app/5320020
 outcome: 'In development; Steam page live.'
 contributions:
-  - text: "Implemented the game's core gameplay objects. Such as the TargetBalls and Pockets"
+  - text: "Built core gameplay objects: TargetBalls and Pockets"
     skills: [gameplay-programming, godot, csharp]
-  - text: Integrated the game with steamworks
+  - text: "Integrated the game with Steamworks"
     skills: [steamworks]
-  - text: "Implementing the game's networking solution, leveraging GodotSteam plugin"
+  - text: "Implementing networking with the GodotSteam plugin"
     skills: [networking, multiplayer, godot]
 ---
 

@@ -41,13 +41,13 @@ links:
     url: "https://github.com/pgpais/Koala-Boutique-Parent"
 outcome: 'DRAFT: outcome not written yet.'
 contributions:
-  - text: "Designed and implemented the complete gameplay architecture for both the Adventurer and Manager applications."
+  - text: "Architected gameplay for both apps: Adventurer and Manager"
     skills: [unity, csharp, game-design]  # DRAFT
-  - text: "Built an event-driven synchronization layer using Firebase to keep two independently running games synchronized in real time."
+  - text: "Built an event-driven Firebase layer syncing two games in real time"
     skills: [unity, csharp]  # DRAFT
-  - text: "Developed gameplay systems including inventory, crafting, economy, progression, quests and shop."
+  - text: "Built inventory, crafting, economy, progression, quest and shop systems"
     skills: [unity, csharp, game-design]  # DRAFT
-  - text: "Extended the TopDown Engine with custom systems supporting the project's asymmetric cooperative gameplay."
+  - text: "Extended the TopDown Engine for asymmetric co-op gameplay"
     skills: [unity, csharp]  # DRAFT
 ---
 
