@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
+	import Seo from '$lib/components/Seo.svelte';
 	import ProjectCard from '$lib/components/ProjectCard.svelte';
 	import JamList from '$lib/components/JamList.svelte';
 	import ContributionList from '$lib/components/ContributionList.svelte';
@@ -34,10 +35,15 @@
 	}
 </script>
 
-<svelte:head>
-	<title>Work · Pedro Pais</title>
-	<meta name="description" content={data.description} />
-</svelte:head>
+<Seo
+	title="Work · Pedro Pais"
+	description={data.description}
+	path="/work/"
+	siteUrl={data.site.url}
+	siteName={data.site.name}
+	image={data.defaultImage}
+	imageAlt={data.defaultImageAlt}
+/>
 
 <h1 bind:this={heading} tabindex="-1">Work</h1>
 

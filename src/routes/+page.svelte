@@ -2,14 +2,26 @@
 	import AvailabilityBanner from '$lib/components/AvailabilityBanner.svelte';
 	import ContributionList from '$lib/components/ContributionList.svelte';
 	import ProjectCard from '$lib/components/ProjectCard.svelte';
+	import Seo from '$lib/components/Seo.svelte';
+	import { jsonLdScript, personJsonLd } from './home';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
+	const jsonLd = $derived(jsonLdScript(personJsonLd(data.site)));
 </script>
 
+<Seo
+	title="Pedro Pais"
+	description={data.lines.positioning}
+	path="/"
+	siteUrl={data.site.url}
+	siteName={data.site.name}
+	image={data.defaultImage}
+	imageAlt={data.defaultImageAlt}
+/>
+
 <svelte:head>
-	<title>Pedro Pais</title>
-	<meta name="description" content={data.lines.positioning} />
+	{@html `<script type="application/ld+json">${jsonLd}</script>`}
 </svelte:head>
 
 <section class="intro">

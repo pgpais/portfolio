@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Seo from '$lib/components/Seo.svelte';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import AvailabilityBanner from '$lib/components/AvailabilityBanner.svelte';
@@ -35,10 +36,15 @@
 	const jamEntries: JamListEntry[] = $derived(data.jamEntries);
 </script>
 
-<svelte:head>
-	<title>CV · {data.siteName}</title>
-	<meta name="description" content={data.description} />
-</svelte:head>
+<Seo
+	title="CV · {data.siteName}"
+	description={data.description}
+	path="/cv/"
+	siteUrl={data.site.url}
+	siteName={data.site.name}
+	image={data.defaultImage}
+	imageAlt={data.defaultImageAlt}
+/>
 
 <h1>CV</h1>
 

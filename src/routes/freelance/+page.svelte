@@ -1,14 +1,20 @@
 <script lang="ts">
+	import Seo from '$lib/components/Seo.svelte';
 	import { freelanceStatus, startingFromText } from './freelance';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
 </script>
 
-<svelte:head>
-	<title>Freelance · {data.siteName}</title>
-	<meta name="description" content={data.description} />
-</svelte:head>
+<Seo
+	title="Freelance · {data.siteName}"
+	description={data.description}
+	path="/freelance/"
+	siteUrl={data.site.url}
+	siteName={data.site.name}
+	image={data.defaultImage}
+	imageAlt={data.defaultImageAlt}
+/>
 
 <h1>Freelance</h1>
 

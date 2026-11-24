@@ -1,14 +1,20 @@
 <script lang="ts">
+	import Seo from '$lib/components/Seo.svelte';
 	import { authorList } from './research';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
 </script>
 
-<svelte:head>
-	<title>Research · {data.siteName}</title>
-	<meta name="description" content={data.description} />
-</svelte:head>
+<Seo
+	title="Research · {data.siteName}"
+	description={data.description}
+	path="/research/"
+	siteUrl={data.site.url}
+	siteName={data.site.name}
+	image={data.defaultImage}
+	imageAlt={data.defaultImageAlt}
+/>
 
 <h1>Research</h1>
 

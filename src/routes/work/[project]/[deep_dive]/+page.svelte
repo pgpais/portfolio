@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Breadcrumb from '$lib/components/Breadcrumb.svelte';
+	import Seo from '$lib/components/Seo.svelte';
 	import SkillTags from '$lib/components/SkillTags.svelte';
 	import { formatDate } from '$lib/components/labels';
 	import type { PageProps } from './$types';
@@ -10,10 +11,16 @@
 	const Body = $derived(data.Body);
 </script>
 
-<svelte:head>
-	<title>{deepDive.title} · {data.siteName}</title>
-	<meta name="description" content={deepDive.summary} />
-</svelte:head>
+<Seo
+	title="{deepDive.title} · {data.siteName}"
+	description={deepDive.summary}
+	path="/work/{project.slug}/{deepDive.slug}/"
+	siteUrl={data.site.url}
+	siteName={data.site.name}
+	image={data.coverUrl}
+	imageAlt={data.coverAlt}
+	type="article"
+/>
 
 <article style:--project-accent={project.accent}>
 	<Breadcrumb

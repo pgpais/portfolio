@@ -28,6 +28,7 @@ export const load: PageServerLoad = ({ params }) => {
 			updated: deepDive.updated,
 			skills: deepDive.skills.map((id) => ({ id, label: labels.get(id) ?? id }))
 		},
+		cover: { slug: project.slug, src: project.cover.src, alt: project.cover.alt },
 		contributionIndex: findContributionIndex(project, deepDive.slug)
 	};
 };

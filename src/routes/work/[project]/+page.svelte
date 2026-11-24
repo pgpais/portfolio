@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Breadcrumb from '$lib/components/Breadcrumb.svelte';
 	import Gallery from '$lib/components/Gallery.svelte';
+	import Seo from '$lib/components/Seo.svelte';
 	import SkillTags from '$lib/components/SkillTags.svelte';
 	import { formatPeriod, KIND_LABELS, STATUS_LABELS } from '$lib/components/labels';
 	import type { PageProps } from './$types';
@@ -18,10 +19,15 @@
 	]);
 </script>
 
-<svelte:head>
-	<title>{project.title} · {data.siteName}</title>
-	<meta name="description" content={project.pitch} />
-</svelte:head>
+<Seo
+	title="{project.title} · {data.siteName}"
+	description={project.pitch}
+	path="/work/{project.slug}/"
+	siteUrl={data.site.url}
+	siteName={data.site.name}
+	image={data.picture.img.src}
+	imageAlt={project.cover.alt}
+/>
 
 <article style:--project-accent={project.accent}>
 	<Breadcrumb items={[{ label: 'Work', href: '/work/' }, { label: project.title }]} />

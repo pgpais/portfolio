@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Seo from '$lib/components/Seo.svelte';
 	import { page } from '$app/state';
 	import { tick } from 'svelte';
 	import AvailabilityBanner from '$lib/components/AvailabilityBanner.svelte';
@@ -68,9 +69,17 @@
 	}
 </script>
 
+<Seo
+	title="Contact · {data.siteName}"
+	description={data.description}
+	path="/contact/"
+	siteUrl={data.site.url}
+	siteName={data.site.name}
+	image={data.defaultImage}
+	imageAlt={data.defaultImageAlt}
+/>
+
 <svelte:head>
-	<title>Contact · {data.siteName}</title>
-	<meta name="description" content={data.description} />
 	<script src="https://web3forms.com/client/script.js" async defer></script>
 </svelte:head>
 
