@@ -181,6 +181,11 @@ describe('content loading', () => {
 		]);
 	});
 
+	it('parseSite refuses a non-UUID contact formKey', () => {
+		const result = parseSite(siteYaml.replace(/formKey: .*/, 'formKey: nope'));
+		expect(result.problems).toEqual(['src/content/site.yaml: contact.formKey: must be a UUID']);
+	});
+
 	it('parseSite requires bio, engines and research', () => {
 		const text = siteYaml.replace(/^(bio|engines|research):.*\n/gm, '');
 		const fields = parseSite(text).problems.map((problem) => problem.split(': ')[1]);

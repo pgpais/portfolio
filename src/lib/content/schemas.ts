@@ -103,6 +103,15 @@ export const AvailabilitySchema = v.object({
 
 export const EngagementSchema = v.object({ title: text, summary: text });
 
+const textList = (name: string) =>
+	v.pipe(v.array(text), v.minLength(1, `needs at least one ${name}`));
+
+export const ContactSchema = v.object({
+	formKey: v.pipe(v.string(), v.uuid('must be a UUID')),
+	budgets: textList('budget'),
+	timelines: textList('timeline')
+});
+
 export const SiteSchema = v.object({
 	name: text,
 	positioning: text,
@@ -115,7 +124,8 @@ export const SiteSchema = v.object({
 	availability: AvailabilitySchema,
 	freelanceIntro: text,
 	engagements: v.pipe(v.array(EngagementSchema), v.minLength(1, 'needs at least one Engagement')),
-	startingFrom: v.pipe(v.number(), v.integer(), v.minValue(1, 'must be a positive integer'))
+	startingFrom: v.pipe(v.number(), v.integer(), v.minValue(1, 'must be a positive integer')),
+	contact: ContactSchema
 });
 
 export const SkillSchema = v.object({ id: SkillIdSchema, label: text, group: text });
@@ -189,6 +199,7 @@ export type JamEntry = v.InferOutput<typeof JamEntrySchema> & { slug: string };
 export type DeepDive = v.InferOutput<typeof DeepDiveSchema> & { slug: string; projectSlug: string };
 export type Publication = v.InferOutput<typeof PublicationSchema>;
 export type TimelineEntry = v.InferOutput<typeof TimelineEntrySchema>;
+export type Contact = v.InferOutput<typeof ContactSchema>;
 export type Engagement = v.InferOutput<typeof EngagementSchema>;
 export type Service = v.InferOutput<typeof ServiceSchema>;
 export type Testimonial = v.InferOutput<typeof TestimonialSchema>;

@@ -23,3 +23,16 @@ engagements:
   - title: 'DRAFT: Short paid consultation'
     summary: 'DRAFT: A paid session to review your design or code. No equity-only or revenue-share deals.'
 startingFrom: 2000 # DRAFT
+contact:
+  formKey: 00000000-0000-4000-8000-000000000000 # DRAFT
+  budgets:
+    - 'DRAFT: Under €2,000'
+    - 'DRAFT: €2,000–5,000'
+    - 'DRAFT: €5,000–15,000'
+    - 'DRAFT: Over €15,000'
+    - 'DRAFT: Not sure yet'
+  timelines:
+    - 'DRAFT: As soon as possible'
+    - 'DRAFT: Within a month'
+    - 'DRAFT: 1–3 months'
+    - 'DRAFT: Flexible'

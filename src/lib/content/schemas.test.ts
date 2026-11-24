@@ -265,3 +265,33 @@ describe('Site schema freelance fields', () => {
 		]);
 	});
 });
+
+describe('Contact schema', () => {
+	const site = (overrides: Record<string, unknown>) => {
+		const base = parseYaml(siteYaml) as { contact: Record<string, unknown> };
+		return { ...base, contact: { ...base.contact, ...overrides } };
+	};
+
+	it('refuses a missing contact', () => {
+		const { contact: _contact, ...rest } = parseYaml(siteYaml) as Record<string, unknown>;
+		expect(issues(SiteSchema, rest)).toHaveLength(1);
+	});
+
+	it('refuses a non-UUID formKey', () => {
+		expect(issues(SiteSchema, site({ formKey: 'nope' }))).toEqual([
+			'contact.formKey: must be a UUID'
+		]);
+	});
+
+	it('refuses empty budgets', () => {
+		expect(issues(SiteSchema, site({ budgets: [] }))).toEqual([
+			'contact.budgets: needs at least one budget'
+		]);
+	});
+
+	it('refuses empty timelines', () => {
+		expect(issues(SiteSchema, site({ timelines: [] }))).toEqual([
+			'contact.timelines: needs at least one timeline'
+		]);
+	});
+});

@@ -51,6 +51,12 @@ freelanceIntro: Remote work.
 engagements:
   - { title: Milestones, summary: Fixed scope. }
 startingFrom: 2000
+contact:
+  formKey: 11111111-1111-4111-8111-111111111111
+  budgets:
+    - Under 2000
+  timelines:
+    - Flexible
 `;
 
 export const skillsYaml = `
