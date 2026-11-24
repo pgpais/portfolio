@@ -2,7 +2,7 @@
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import Seo from '$lib/components/Seo.svelte';
-	import ProjectCard from '$lib/components/ProjectCard.svelte';
+	import ProjectCard, { cardRows } from '$lib/components/ProjectCard.svelte';
 	import JamList from '$lib/components/JamList.svelte';
 	import ContributionList from '$lib/components/ContributionList.svelte';
 	import { formatPeriod, KIND_LABELS } from '$lib/components/labels';
@@ -22,6 +22,10 @@
 		groups.flatMap((entry) => entry.tags).find((tag) => tag.id === skillParam)
 	);
 	const work = $derived(filterWork(data.projects, data.jamEntries, activeTag?.id));
+	// Contributions only show under a Skill tag filter; without one cards hug their summaries.
+	const rows = $derived(
+		activeTag ? cardRows(work.projects.map((p) => p.contributions.length)) : cardRows([])
+	);
 
 	function choose(id: string) {
 		goto(`?skill=${encodeURIComponent(id)}`, { keepFocus: true, noScroll: true });
@@ -74,7 +78,7 @@
 
 <section aria-labelledby="projects-heading">
 	<h2 id="projects-heading" class="visually-hidden">Projects</h2>
-	<ul class="grid">
+	<ul class="grid" style:--card-rows={rows}>
 		{#each work.projects as { project, contributions } (project.slug)}
 			<li>
 				<p class="kind">{KIND_LABELS[project.kind]}</p>
@@ -162,11 +166,11 @@
 		gap: var(--card-gap);
 		grid-template-columns: repeat(auto-fill, minmax(min(var(--card-min-width), 100%), 1fr));
 	}
-	/* Each item's kind label and card share rows across the grid row, so labels line up and cards
-	   in a row share one height. */
+	/* Each item's Kind label and card share rows across the grid row, so labels line up, cards in a
+	   row share one height and the Nth Contributions line up. */
 	.grid > li {
 		display: grid;
-		grid-row: span 2;
+		grid-row: span calc(var(--card-rows) + 1);
 		grid-template-rows: subgrid;
 		row-gap: 0;
 	}

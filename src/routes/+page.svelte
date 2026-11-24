@@ -1,13 +1,14 @@
 <script lang="ts">
 	import AvailabilityBanner from '$lib/components/AvailabilityBanner.svelte';
 	import ContributionList from '$lib/components/ContributionList.svelte';
-	import ProjectCard from '$lib/components/ProjectCard.svelte';
+	import ProjectCard, { cardRows } from '$lib/components/ProjectCard.svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import { jsonLdScript, personJsonLd } from './home';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
 	const jsonLd = $derived(jsonLdScript(personJsonLd(data.site)));
+	const rows = $derived(cardRows(data.projects.map((p) => p.contributions.length)));
 </script>
 
 <Seo
@@ -36,7 +37,7 @@
 
 <section class="featured" aria-labelledby="featured-heading">
 	<h2 id="featured-heading" class="visually-hidden">Featured projects</h2>
-	<ul class="grid">
+	<ul class="grid" style:--card-rows={rows}>
 		{#each data.projects as project (project.slug)}
 			<li>
 				<ProjectCard {project} picture={project.picture} skillLabels={data.skillLabels}>
@@ -95,9 +96,13 @@
 		gap: var(--card-gap);
 		grid-template-columns: repeat(auto-fill, minmax(min(var(--card-min-width), 100%), 1fr));
 	}
-	/* The card stretches to its cell, so cards in a row share one height. */
+	/* Each item spans the card's rows (cover, summary, one per Contribution) as a subgrid, so cards in
+	   a row share one height, separators line up and the Nth Contributions line up. */
 	.grid > li {
 		display: grid;
+		grid-row: span var(--card-rows);
+		grid-template-rows: subgrid;
+		row-gap: 0;
 	}
 	.all {
 		margin: var(--space-4) 0 0;
