@@ -1,9 +1,17 @@
+<script module lang="ts">
+	/** The Header shows the name on every page except home, where the intro's h1 holds it (Decision 0022). */
+	export function showsName(pathname: string): boolean {
+		return pathname !== '/';
+	}
+</script>
+
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 
 	let { name }: { name: string } = $props();
 
+	const hasName = $derived(showsName(page.url.pathname));
 	const isWork = $derived(page.url.pathname.startsWith('/work'));
 	const isResearch = $derived(page.url.pathname.startsWith('/research'));
 
@@ -29,7 +37,9 @@
 
 <header class="header">
 	<div class="container row">
-		<a class="name" href="/">{name}</a>
+		{#if hasName}
+			<a class="name" href="/">{name}</a>
+		{/if}
 		<nav aria-label="Main">
 			<ul>
 				<li>
@@ -69,6 +79,7 @@
 		color: var(--color-text);
 		text-decoration: none;
 		white-space: nowrap;
+		view-transition-name: site-name;
 	}
 	nav {
 		flex: 1;

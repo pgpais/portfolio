@@ -46,6 +46,7 @@
 
 	/* Motion */
 	--duration-fade: 150ms;
+	--duration-slide: 350ms; /* the name sliding between Header and home intro */
 
 	/* Focus ring */
 	--focus-ring-width: 3px;
@@ -75,7 +76,9 @@
 	--project-prose-width: 44rem; /* line length of the description */
 
 	/* Page tokens: home */
-	--home-title-size: var(--step-4); /* positioning line (h1) */
+	--home-title-size: var(--step-4); /* the name (h1) */
+	--home-tagline-size: var(--step-2); /* positioning tagline under the name */
+	--home-slide-distance: var(--space-3); /* first-load slide-up offset of the name */
 	--home-intro-padding: var(--space-5); /* space around the intro lines */
 
 	/* Page tokens: CV */

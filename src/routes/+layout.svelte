@@ -8,6 +8,8 @@
 
 	// Cross-fade between pages where the browser supports view transitions; otherwise a plain navigation.
 	onNavigate((navigation) => {
+		// Ends the home first-load animation for the rest of the visit.
+		document.documentElement.dataset.navigated = '';
 		if (!document.startViewTransition) return;
 		return new Promise((resolve) => {
 			document.startViewTransition(async () => {
@@ -26,6 +28,9 @@
 <Footer site={data.site} />
 
 <style>
+	:global(::view-transition-group(site-name)) {
+		animation-duration: var(--duration-slide);
+	}
 	:global(::view-transition-old(root)),
 	:global(::view-transition-new(root)) {
 		animation-duration: var(--duration-fade);

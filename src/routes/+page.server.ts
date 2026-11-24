@@ -6,6 +6,7 @@ export const load: PageServerLoad = () => {
 	return {
 		lines: {
 			positioning: site.positioning,
+			bio: site.bio,
 			engines: site.engines,
 			research: site.research
 		},

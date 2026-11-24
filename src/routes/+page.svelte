@@ -25,7 +25,9 @@
 </svelte:head>
 
 <section class="intro">
-	<h1>{data.lines.positioning}</h1>
+	<h1>{data.site.name}</h1>
+	<p class="tagline">{data.lines.positioning}</p>
+	<p class="bio">{data.lines.bio}</p>
 	<p class="line">{data.lines.engines}</p>
 	<p class="line">{data.lines.research}</p>
 </section>
@@ -55,6 +57,25 @@
 	h1 {
 		font-size: var(--home-title-size);
 		margin-bottom: var(--space-3);
+		view-transition-name: site-name;
+	}
+	.tagline {
+		margin: 0 0 var(--space-3);
+		font-size: var(--home-tagline-size);
+	}
+	.bio {
+		margin: 0 0 var(--space-3);
+		font-size: var(--step-1);
+	}
+	/* First load only: the layout sets data-navigated on the first client-side navigation. */
+	:global(html:not([data-navigated])) h1 {
+		animation: name-in var(--duration-slide) ease-out;
+	}
+	@keyframes name-in {
+		from {
+			opacity: 0;
+			transform: translateY(var(--home-slide-distance));
+		}
 	}
 	.line {
 		margin: 0 0 var(--space-1);
