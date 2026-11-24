@@ -2,6 +2,7 @@
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import ProjectCard from '$lib/components/ProjectCard.svelte';
+	import JamList from '$lib/components/JamList.svelte';
 	import ContributionList from '$lib/components/ContributionList.svelte';
 	import { formatPeriod, KIND_LABELS } from '$lib/components/labels';
 	import { filterWork, tagsInUse } from './filter';
@@ -93,16 +94,7 @@
 {#if work.jamEntries.length > 0}
 	<section class="jams" aria-labelledby="jams-heading">
 		<h2 id="jams-heading">Game jams &amp; early work</h2>
-		<ul>
-			{#each work.jamEntries as jam (jam.slug)}
-				<li>
-					<strong>{jam.title}</strong> · {jam.pitch} · {jam.period.start.slice(0, 4)}
-					{#each jam.links as link (link.url)}
-						· <a href={link.url} rel="noopener">{link.label}</a>
-					{/each}
-				</li>
-			{/each}
-		</ul>
+		<JamList jamEntries={work.jamEntries} />
 	</section>
 {/if}
 
@@ -189,12 +181,5 @@
 	}
 	.jams {
 		padding-block: var(--space-5);
-	}
-	.jams ul {
-		list-style: none;
-		margin: 0;
-		padding: 0;
-		display: grid;
-		gap: var(--space-2);
 	}
 </style>
