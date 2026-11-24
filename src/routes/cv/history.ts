@@ -1,0 +1,38 @@
+import type { Project, TimelineEntry } from '$lib/content/schemas';
+
+export type HistoryProject = Pick<Project, 'slug' | 'title' | 'pitch' | 'role' | 'period' | 'kind'>;
+export type HistoryTimelineEntry = Pick<
+	TimelineEntry,
+	'id' | 'title' | 'organisation' | 'kind' | 'period' | 'summary'
+>;
+
+export type HistoryItem =
+	({ type: 'project' } & HistoryProject) | ({ type: 'timeline' } & HistoryTimelineEntry);
+
+export type HistoryGroup = { heading: string; items: HistoryItem[] };
+
+export type HistoryOrder = 'highlights' | 'chronological';
+
+/**
+ * The History on `/cv` (Decision 0018). Highlights: Projects (in the given `/work` order), then
+ * Timeline entries as Roles (in the given newest-first order); an empty group is left out.
+ * Chronological is built in a later task; until then it falls back to Highlights.
+ */
+export function history(
+	projects: HistoryProject[],
+	timeline: HistoryTimelineEntry[],
+	order: HistoryOrder
+): HistoryGroup[] {
+	void order;
+	const groups: HistoryGroup[] = [
+		{
+			heading: 'Projects',
+			items: projects.map((project) => ({ type: 'project' as const, ...project }))
+		},
+		{
+			heading: 'Roles',
+			items: timeline.map((entry) => ({ type: 'timeline' as const, ...entry }))
+		}
+	];
+	return groups.filter((group) => group.items.length > 0);
+}

@@ -1,4 +1,4 @@
-import type { Period, Project } from '$lib/content/schemas';
+import type { Period, Project, TimelineEntry } from '$lib/content/schemas';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -29,4 +29,12 @@ export const KIND_LABELS: Record<Project['kind'], string> = {
 	game: 'Game',
 	tool: 'Tool',
 	'research-software': 'Research software'
+};
+
+export const TIMELINE_KIND_LABELS: Record<TimelineEntry['kind'], string> = {
+	phd: 'PhD',
+	scholarship: 'Scholarship',
+	teaching: 'Teaching',
+	'student-group': 'Student group',
+	education: 'Education'
 };

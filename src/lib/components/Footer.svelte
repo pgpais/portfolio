@@ -18,7 +18,7 @@
 			{#each socials as link (link.label)}
 				<li><a href={link.url}>{link.label}</a></li>
 			{/each}
-			<li><NotBuilt>Download CV</NotBuilt></li>
+			<li><a href="/Pedro_Pais_CV.pdf" download>Download CV</a></li>
 			<li><NotBuilt>Freelance</NotBuilt></li>
 		</ul>
 		<p class="legal">&copy; {site.name}. Code MIT, content all rights reserved.</p>

@@ -1,0 +1,138 @@
+<script lang="ts">
+	import AvailabilityBanner from '$lib/components/AvailabilityBanner.svelte';
+	import CvViewer from '$lib/components/CvViewer.svelte';
+	import JamList, { type JamListEntry } from '$lib/components/JamList.svelte';
+	import { formatPeriod, KIND_LABELS, TIMELINE_KIND_LABELS } from '$lib/components/labels';
+	import { history } from './history';
+	import type { PageProps } from './$types';
+
+	const CV_URL = '/Pedro_Pais_CV.pdf';
+
+	let { data }: PageProps = $props();
+
+	const groups = $derived(history(data.projects, data.timeline, 'highlights'));
+	const jamEntries: JamListEntry[] = $derived(data.jamEntries);
+</script>
+
+<svelte:head>
+	<title>CV · {data.siteName}</title>
+	<meta name="description" content={data.description} />
+</svelte:head>
+
+<h1>CV</h1>
+
+<p class="bio">{data.bio}</p>
+
+<p class="download">
+	<a class="button" href={CV_URL} download>Download CV (PDF)</a>
+</p>
+
+<AvailabilityBanner availability={data.availability} />
+
+<section aria-labelledby="history-heading">
+	<h2 id="history-heading">History</h2>
+	{#each groups as group (group.heading)}
+		<h3>{group.heading}</h3>
+		<ul class="rows">
+			{#each group.items as item (item.type === 'project' ? `p-${item.slug}` : `t-${item.id}`)}
+				<li class={item.type}>
+					{#if item.type === 'project'}
+						<h4><a href="/work/{item.slug}/">{item.title}</a></h4>
+						<p class="meta">
+							{item.role} · {formatPeriod(item.period)} · {KIND_LABELS[item.kind]}
+						</p>
+						<p>{item.pitch}</p>
+					{:else}
+						<h4>{item.title}</h4>
+						<p class="meta">
+							{item.organisation} · {formatPeriod(item.period)} · {TIMELINE_KIND_LABELS[item.kind]}
+						</p>
+						<p>{item.summary}</p>
+					{/if}
+				</li>
+			{/each}
+		</ul>
+	{/each}
+</section>
+
+<section aria-labelledby="jams-heading">
+	<h2 id="jams-heading">Game jams &amp; early work</h2>
+	<JamList {jamEntries} />
+</section>
+
+<section aria-labelledby="publications-heading">
+	<h2 id="publications-heading">Publications</h2>
+	<ul class="publications">
+		{#each data.publications as publication (publication.id)}
+			<li>
+				{publication.title} · {publication.venue} · {publication.published.slice(
+					0,
+					4
+				)}{#if publication.award}
+					· {publication.award}{/if}
+			</li>
+		{/each}
+	</ul>
+	<p><a href="/research/">PDFs and details on Research →</a></p>
+</section>
+
+<section class="viewer" aria-labelledby="viewer-heading">
+	<h2 id="viewer-heading">Read the CV</h2>
+	<CvViewer url={CV_URL} title="CV of {data.siteName}" />
+</section>
+
+<style>
+	h1 {
+		margin-top: var(--space-5);
+	}
+	.bio {
+		max-width: var(--project-prose-width);
+	}
+	.button {
+		display: inline-block;
+		color: var(--color-text);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-card);
+		padding: var(--space-1) var(--space-2);
+		text-decoration: none;
+	}
+	section {
+		margin-top: var(--space-5);
+	}
+	h2 {
+		margin-bottom: var(--space-3);
+	}
+	h3 {
+		font-size: var(--step-1);
+		margin: var(--space-4) 0 var(--space-2);
+	}
+	ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: var(--space-3);
+	}
+	.rows li {
+		border-left: var(--project-accent-bar) solid var(--color-border);
+		padding-left: var(--space-3);
+	}
+	/* Projects carry the accent bar, Timeline entries the neutral one. */
+	.rows li.project {
+		border-left-color: var(--color-accent);
+	}
+	h4 {
+		font-size: var(--step-0);
+		margin: 0 0 var(--space-1);
+	}
+	.rows p {
+		margin: 0 0 var(--space-1);
+	}
+	.meta {
+		font-size: var(--step--1);
+		color: var(--color-text-muted);
+	}
+	.viewer {
+		padding-bottom: var(--space-6);
+	}
+</style>

@@ -78,6 +78,9 @@
 	--home-title-size: var(--step-4); /* positioning line (h1) */
 	--home-intro-padding: var(--space-5); /* space around the intro lines */
 
+	/* Page tokens: CV */
+	--cv-viewer-height: 90vh; /* height of the embedded CV PDF */
+
 	/* Colours: dark neutral (the default) */
 	--color-bg: #121212;
 	--color-surface: #1c1c1c;
