@@ -2,7 +2,7 @@
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import ProjectCard from '$lib/components/ProjectCard.svelte';
-	import SkillTags from '$lib/components/SkillTags.svelte';
+	import ContributionList from '$lib/components/ContributionList.svelte';
 	import { formatPeriod, KIND_LABELS } from '$lib/components/labels';
 	import { filterWork, tagsInUse } from './filter';
 	import type { PageData } from './$types';
@@ -67,20 +67,11 @@
 			<li>
 				<p class="kind">{KIND_LABELS[project.kind]}</p>
 				{#snippet matching()}
-					<ul class="contributions" aria-label="Matching Contributions">
-						{#each contributions as contribution (contribution.text)}
-							<li>
-								<p>{contribution.text}</p>
-								<SkillTags
-									label="Contribution skills"
-									tags={contribution.skills.map((id) => ({
-										id,
-										label: data.skillLabels[id] ?? id
-									}))}
-								/>
-							</li>
-						{/each}
-					</ul>
+					<ContributionList
+						{contributions}
+						skillLabels={data.skillLabels}
+						label="Matching Contributions"
+					/>
 				{/snippet}
 				<ProjectCard
 					{project}
@@ -197,21 +188,6 @@
 		margin: 0 0 var(--space-1);
 		font-size: var(--step--1);
 		color: var(--color-text-muted);
-	}
-	/* Bulleted, in the Project's accent colour, so Contributions read apart from the pitch above. */
-	.contributions {
-		list-style: disc;
-		margin: 0;
-		padding: 0 0 0 var(--space-4);
-		display: grid;
-		align-content: start;
-		gap: var(--space-3);
-	}
-	.contributions > li::marker {
-		color: var(--project-accent);
-	}
-	.contributions p {
-		margin: 0 0 var(--space-1);
 	}
 	.jams {
 		padding-block: var(--space-5);

@@ -19,7 +19,8 @@ export const load: PageServerLoad = () => {
 			status: project.status,
 			accent: project.accent,
 			skills: project.skills,
-			cover: project.cover
+			cover: project.cover,
+			contributions: project.contributions.map(({ text, skills }) => ({ text, skills }))
 		})),
 		skillLabels: Object.fromEntries(getSkills().map((skill) => [skill.id, skill.label]))
 	};

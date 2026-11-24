@@ -1,6 +1,7 @@
 <script lang="ts">
 	import AvailabilityBanner from '$lib/components/AvailabilityBanner.svelte';
 	import NotBuilt from '$lib/components/NotBuilt.svelte';
+	import ContributionList from '$lib/components/ContributionList.svelte';
 	import ProjectCard from '$lib/components/ProjectCard.svelte';
 	import type { PageData } from './$types';
 
@@ -28,7 +29,9 @@
 	<ul class="grid">
 		{#each data.projects as project (project.slug)}
 			<li>
-				<ProjectCard {project} picture={project.picture} skillLabels={data.skillLabels} />
+				<ProjectCard {project} picture={project.picture} skillLabels={data.skillLabels}>
+					<ContributionList contributions={project.contributions} skillLabels={data.skillLabels} />
+				</ProjectCard>
 			</li>
 		{/each}
 	</ul>
