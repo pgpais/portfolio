@@ -1,1 +1,34 @@
-[]
+- id: interplay-family-gaming
+  title: The Interplay of Family Life and Digital Gaming
+  venue: 'Games: Research and Practice'
+  published: '2022-04' # DRAFT
+  authors: ['DRAFT: Pedro Pais']
+  doi: https://doi.org/10.1145/3760426
+  pdf: interplay-family-gaming.pdf
+- id: family-play
+  title: Promoting Family Play through Asymmetric Game Design
+  venue: "Computer-Supported Cooperative Work '24"
+  published: '2023-06' # DRAFT
+  authors: ['DRAFT: Pedro Pais']
+  doi: https://doi.org/10.1145/3637392
+  project: koala-boutique
+- id: lfcg
+  title: Living Framework for Understanding Cooperative Games
+  venue: "CHI '24"
+  published: '2024-01' # DRAFT
+  authors: ['DRAFT: Pedro Pais']
+  doi: https://doi.org/10.1145/3613904.3641953
+  project: lfcg
+- id: zelda-cane
+  title: '"My Zelda Cane": Strategies Used by Blind Players to Play Visual-Centric Digital Games'
+  venue: "CHI '23"
+  published: '2022-09' # DRAFT
+  authors: ['DRAFT: Pedro Pais']
+  doi: https://doi.org/10.1145/3544548.3580702
+  award: "CHI '23 Best Paper Award"
+- id: social-gaming
+  title: 'Social gaming: A systematic review'
+  venue: 'Computers in Human Behavior, Volume 147, 2023'
+  published: '2022-09' # DRAFT
+  authors: ['DRAFT: Pedro Pais']
+  doi: https://doi.org/10.1016/j.chb.2023.107851
