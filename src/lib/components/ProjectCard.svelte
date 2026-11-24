@@ -11,9 +11,9 @@
 		'slug' | 'title' | 'pitch' | 'role' | 'period' | 'status' | 'accent' | 'skills' | 'links'
 	> & { cover: { src: string; alt: string } };
 
-	/** The link behind the status label: a released Project's first link, if it has one. */
+	/** The link behind the status label: a released or in-development Project's first link, if it has one. */
 	export function statusLink(project: Pick<CardProject, 'status' | 'links'>): Link | undefined {
-		return project.status === 'released' ? project.links[0] : undefined;
+		return project.status === 'discontinued' ? undefined : project.links[0];
 	}
 
 	/** The first `limit` Skill tags with their labels, and how many are left over. */
@@ -49,7 +49,7 @@
 
 	const tags = $derived(cardTags(project.skills, skillLabels));
 	const link = $derived(statusLink(project));
-	const statusText = $derived(link ? 'Released ↗' : STATUS_LABELS[project.status]);
+	const statusText = $derived(`${STATUS_LABELS[project.status]}${link ? ' ↗' : ''}`);
 </script>
 
 <article
@@ -89,7 +89,7 @@
 			href={link.url}
 			target="_blank"
 			rel="noopener"
-			aria-label="Released, open on {link.label}">{statusText}</a
+			aria-label="{STATUS_LABELS[project.status]}, open on {link.label}">{statusText}</a
 		>
 	{:else}
 		<span class="status">{statusText}</span>

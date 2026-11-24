@@ -25,11 +25,14 @@ describe('statusLink', () => {
 	it('returns the first link for a released Project', () => {
 		expect(statusLink({ status: 'released', links })).toEqual(links[0]);
 	});
-	it('returns undefined for in-development and discontinued Projects', () => {
-		expect(statusLink({ status: 'in-development', links })).toBeUndefined();
+	it('returns the first link for an in-development Project', () => {
+		expect(statusLink({ status: 'in-development', links })).toEqual(links[0]);
+	});
+	it('returns undefined for a discontinued Project', () => {
 		expect(statusLink({ status: 'discontinued', links })).toBeUndefined();
 	});
-	it('returns undefined for a released Project without links', () => {
+	it('returns undefined for a Project without links', () => {
 		expect(statusLink({ status: 'released', links: [] })).toBeUndefined();
+		expect(statusLink({ status: 'in-development', links: [] })).toBeUndefined();
 	});
 });
