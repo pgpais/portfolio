@@ -100,8 +100,15 @@
 	}
 	.extra {
 		flex: 1;
-		padding: var(--card-padding);
-		border-top: 1px solid var(--color-border);
+		padding: 0 var(--card-padding) var(--card-padding);
+	}
+	/* Hairline inside the padding, so the summary and the extra content read as one card body. */
+	.extra::before {
+		content: '';
+		display: block;
+		height: 1px;
+		margin-bottom: var(--space-3);
+		background: var(--color-border);
 	}
 	.cover {
 		aspect-ratio: var(--card-cover-ratio);
