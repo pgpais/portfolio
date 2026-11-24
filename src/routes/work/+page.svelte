@@ -174,6 +174,14 @@
 		gap: var(--card-gap);
 		grid-template-columns: 1fr;
 	}
+	/* Each card's kind label, card and Contributions share rows across the grid row, so cards keep
+	   equal heights and the Contributions sit below them instead of overflowing. */
+	.grid > li {
+		display: grid;
+		grid-row: span 3;
+		grid-template-rows: subgrid;
+		row-gap: 0;
+	}
 	@media (min-width: 40rem) {
 		.grid {
 			grid-template-columns: repeat(2, 1fr);
