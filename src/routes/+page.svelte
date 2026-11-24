@@ -93,21 +93,11 @@
 		padding: 0;
 		display: grid;
 		gap: var(--card-gap);
-		grid-template-columns: 1fr;
+		grid-template-columns: repeat(auto-fill, minmax(min(var(--card-min-width), 100%), 1fr));
 	}
 	/* The card stretches to its cell, so cards in a row share one height. */
 	.grid > li {
 		display: grid;
-	}
-	@media (min-width: 40rem) {
-		.grid {
-			grid-template-columns: repeat(2, 1fr);
-		}
-	}
-	@media (min-width: 64rem) {
-		.grid {
-			grid-template-columns: repeat(3, 1fr);
-		}
 	}
 	.all {
 		margin: var(--space-4) 0 0;

@@ -41,7 +41,7 @@
 
 	/* Shape and layout */
 	--radius-card: 8px;
-	--max-width: 72rem;
+	--max-width: 80rem;
 	--page-gutter: var(--space-3);
 
 	/* Motion */
@@ -57,10 +57,8 @@
 	--card-gap: var(--space-4);
 	--card-padding: var(--space-3);
 	--card-accent-width: 4px; /* Project accent bar on top of a card */
-	/*
-	 * Grid breakpoints (media queries cannot read custom properties, so noted here):
-	 *   Featured project cards 3 columns >= 64rem, 2 columns >= 40rem, 1 column below.
-	 */
+	/* Narrowest a project card column gets before the grid drops a column, so the meta line fits.*/
+	--card-min-width: 22rem;
 
 	/* Skip link: offset from the top-left corner when focused, and its padding */
 	--skip-link-offset: var(--space-2);

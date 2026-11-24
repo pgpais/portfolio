@@ -160,7 +160,7 @@
 		padding: 0;
 		display: grid;
 		gap: var(--card-gap);
-		grid-template-columns: 1fr;
+		grid-template-columns: repeat(auto-fill, minmax(min(var(--card-min-width), 100%), 1fr));
 	}
 	/* Each item's kind label and card share rows across the grid row, so labels line up and cards
 	   in a row share one height. */
@@ -169,16 +169,6 @@
 		grid-row: span 2;
 		grid-template-rows: subgrid;
 		row-gap: 0;
-	}
-	@media (min-width: 40rem) {
-		.grid {
-			grid-template-columns: repeat(2, 1fr);
-		}
-	}
-	@media (min-width: 64rem) {
-		.grid {
-			grid-template-columns: repeat(3, 1fr);
-		}
 	}
 	.kind {
 		margin: 0 0 var(--space-1);
