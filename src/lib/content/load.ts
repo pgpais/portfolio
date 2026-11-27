@@ -159,17 +159,17 @@ export function sortProjects(projects: Project[]): Project[] {
 	return [...projects].sort((a, b) => Number(b.featured) - Number(a.featured) || a.order - b.order);
 }
 
-/** Newest `period.start` first. */
+/** Newest `period.start` year first. */
 export function sortJamEntries(jamEntries: JamEntry[]): JamEntry[] {
 	return [...jamEntries].sort(newestFirst((jam) => jam.period.start));
 }
 
-/** Newest `published` first. */
+/** Newest `year` first. */
 export function sortPublications(publications: Publication[]): Publication[] {
-	return [...publications].sort(newestFirst((publication) => publication.published));
+	return [...publications].sort(newestFirst((publication) => publication.year));
 }
 
-/** Newest `period.start` first. */
+/** Newest `period.start` year first. */
 export function sortTimeline(timeline: TimelineEntry[]): TimelineEntry[] {
 	return [...timeline].sort(newestFirst((entry) => entry.period.start));
 }

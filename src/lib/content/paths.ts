@@ -55,10 +55,10 @@ export function mediaType(src: string): 'image' | 'video' | undefined {
 }
 
 /**
- * A comparator for newest-first sorts, on the date string `getDate` returns. Ties keep their order,
- * because `Array.prototype.sort` is stable. Lives here, not in `load.ts`, because `/cv` runs it in the
+ * A comparator for newest-first sorts, on the year (`'YYYY'`) `getYear` returns. Items from the same
+ * year keep their order, because `Array.prototype.sort` is stable. Lives here, not in `load.ts`, because `/cv` runs it in the
  * browser and `load.ts` globs all content.
  */
-export function newestFirst<T>(getDate: (item: T) => string): (a: T, b: T) => number {
-	return (a, b) => getDate(b).localeCompare(getDate(a));
+export function newestFirst<T>(getYear: (item: T) => string): (a: T, b: T) => number {
+	return (a, b) => getYear(b).localeCompare(getYear(a));
 }

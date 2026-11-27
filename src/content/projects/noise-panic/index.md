@@ -9,7 +9,8 @@ role: "Lead Programmer"
 accent: '#ff69b4'  # DRAFT
 teamSize: 1  # DRAFT
 period:
-  start: '2026-01'
+  start: '2026'
+  end: '2026' # DRAFT: end year
 skills:
   - godot
   - csharp

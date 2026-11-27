@@ -9,7 +9,8 @@ role: "Lead Programmer, Designer"
 accent: '#ff4500'
 teamSize: 1  # DRAFT
 period:
-  start: '2021-01'
+  start: '2021'
+  end: '2021' # DRAFT: end year
 skills:
   - unity
   - csharp

@@ -9,7 +9,8 @@ role: "Lead Programmer"
 accent: '#00ffff'
 teamSize: 1  # DRAFT
 period:
-  start: '2025-01'
+  start: '2025'
+  end: '2025' # DRAFT: end year
 skills:
   - svelte
   - ts

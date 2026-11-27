@@ -110,10 +110,7 @@
 	<ul class="publications">
 		{#each data.publications as publication (publication.id)}
 			<li>
-				{publication.title} · {publication.venue} · {publication.published.slice(
-					0,
-					4
-				)}{#if publication.award}
+				{publication.title} · {publication.venue} · {publication.year}{#if publication.award}
 					· {publication.award}{/if}
 			</li>
 		{/each}

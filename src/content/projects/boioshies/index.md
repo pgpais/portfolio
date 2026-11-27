@@ -9,7 +9,8 @@ role: Lead Programmer
 accent: '#7b68ee'
 teamSize: 5
 period:
-  start: '2026-09'
+  start: '2026'
+  end: current
 skills:
   - godot
   - csharp

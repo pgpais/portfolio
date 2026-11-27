@@ -3,8 +3,8 @@ title: "Roboto Repairaton"
 pitch: "Global Game Jam 2020 entry. I implemented most of the gameplay features and the chaos event system (flashing lights and fast moving conveyor belts, for example)."
 status: jam
 period:
-  start: '2020-01'
-  end: '2020-01'
+  start: '2020'
+  end: '2020'
 skills:
   - unity
   - csharp

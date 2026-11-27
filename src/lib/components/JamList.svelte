@@ -3,19 +3,21 @@
 		slug: string;
 		title: string;
 		pitch: string;
-		period: { start: string };
+		period: { start: string; end: string };
 		links: { label: string; url: string }[];
 	};
 </script>
 
 <script lang="ts">
+	import { formatPeriod } from './labels';
+
 	let { jamEntries }: { jamEntries: JamListEntry[] } = $props();
 </script>
 
 <ul>
 	{#each jamEntries as jam (jam.slug)}
 		<li>
-			<strong>{jam.title}</strong> · {jam.pitch} · {jam.period.start.slice(0, 4)}
+			<strong>{jam.title}</strong> · {jam.pitch} · {formatPeriod(jam.period)}
 			{#each jam.links as link (link.url)}
 				· <a href={link.url} rel="noopener">{link.label}</a>
 			{/each}

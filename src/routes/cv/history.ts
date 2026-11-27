@@ -22,7 +22,7 @@ export function parseOrder(value: string | null): HistoryOrder {
 /**
  * The History on `/cv` (Decision 0018). Highlights: Projects (in the given `/work` order), then
  * Timeline entries as Roles (in the given newest-first order); an empty group is left out.
- * Chronological: one group with no heading, both kinds mixed, newest `period.start` first; on a
+ * Chronological: one group with no heading, both kinds mixed, newest `period.start` year first; on a
  * tie a Project comes before a Timeline entry, and each source keeps its given order.
  */
 export function history(

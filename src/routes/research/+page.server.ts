@@ -13,7 +13,7 @@ export const load: PageServerLoad = () => {
 			id: publication.id,
 			title: publication.title,
 			venue: publication.venue,
-			published: publication.published,
+			year: publication.year,
 			authors: publication.authors,
 			doi: publication.doi,
 			pdf: publication.pdf,

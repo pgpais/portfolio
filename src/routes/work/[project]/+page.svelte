@@ -91,7 +91,7 @@
 				{#each data.research as publication (publication.id)}
 					<li>
 						<a href="/research/#{publication.id}"
-							>{publication.title} · {publication.venue} · {publication.published.slice(0, 4)}</a
+							>{publication.title} · {publication.venue} · {publication.year}</a
 						>
 					</li>
 				{/each}

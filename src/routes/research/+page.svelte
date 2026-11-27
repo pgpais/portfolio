@@ -26,7 +26,7 @@
 	{#each data.publications as publication (publication.id)}
 		<li id={publication.id}>
 			<h2>{publication.title}</h2>
-			<p class="meta">{publication.venue} · {publication.published.slice(0, 4)}</p>
+			<p class="meta">{publication.venue} · {publication.year}</p>
 			{#if publication.award}
 				<p class="award">{publication.award}</p>
 			{/if}

@@ -40,7 +40,8 @@ const publication = (overrides: Record<string, unknown> = {}) =>
 	publicationData(overrides) as unknown as Publication;
 const entry = (overrides: Record<string, unknown> = {}) =>
 	timelineData(overrides) as unknown as TimelineEntry;
-const jam = (slug: string, start: string) => ({ ...jamData, period: { start }, slug }) as JamEntry;
+const jam = (slug: string, year: string) =>
+	({ ...jamData, period: { start: year, end: year }, slug }) as JamEntry;
 
 describe('content loading', () => {
 	it('returns sorted content when every file is valid', () => {
@@ -93,11 +94,7 @@ describe('content loading', () => {
 		]);
 		expect(projects.map((p) => p.slug)).toEqual(['a', 'b', 'd', 'c']);
 
-		const jams = sortJamEntries([
-			jam('old', '2019-03'),
-			jam('new', '2023-11'),
-			jam('mid', '2021-07')
-		]);
+		const jams = sortJamEntries([jam('old', '2019'), jam('new', '2023'), jam('mid', '2021')]);
 		expect(jams.map((j) => j.slug)).toEqual(['new', 'mid', 'old']);
 	});
 
@@ -168,12 +165,12 @@ describe('content loading', () => {
 		const result = buildContent(
 			contentFiles({
 				publications: `
-- { id: old, title: T, venue: V, published: 2020-01, authors: [A], doi: "https://doi.org/1" }
-- { id: new, title: T, venue: V, published: "2024-03", authors: [A], doi: "https://doi.org/2" }
-`.replace('2020-01', '"2020-01"'),
+- { id: old, title: T, venue: V, year: 2020, authors: [A], doi: "https://doi.org/1" }
+- { id: new, title: T, venue: V, year: "2024", authors: [A], doi: "https://doi.org/2" }
+`.replace('2020,', '"2020",'),
 				timeline: `
-- { id: a, title: T, organisation: O, kind: phd, period: { start: "2019-01" }, summary: S }
-- { id: b, title: T, organisation: O, kind: teaching, period: { start: "2022-09" }, summary: S }
+- { id: a, title: T, organisation: O, kind: phd, period: { start: "2019", end: "2020" }, summary: S }
+- { id: b, title: T, organisation: O, kind: teaching, period: { start: "2022", end: current }, summary: S }
 `
 			})
 		);
@@ -183,16 +180,16 @@ describe('content loading', () => {
 
 	it('sorts Publications and Timeline entries newest first', () => {
 		const publications = sortPublications([
-			publication({ id: 'a', published: '2021-02' }),
-			publication({ id: 'b', published: '2024-11' }),
-			publication({ id: 'c', published: '2022-05' })
+			publication({ id: 'a', year: '2021' }),
+			publication({ id: 'b', year: '2024' }),
+			publication({ id: 'c', year: '2022' })
 		]);
 		expect(publications.map((p) => p.id)).toEqual(['b', 'c', 'a']);
 
 		const timeline = sortTimeline([
-			entry({ id: 'a', period: { start: '2018-09' } }),
-			entry({ id: 'b', period: { start: '2023-01' } }),
-			entry({ id: 'c', period: { start: '2020-10' } })
+			entry({ id: 'a', period: { start: '2018', end: '2019' } }),
+			entry({ id: 'b', period: { start: '2023', end: '2024' } }),
+			entry({ id: 'c', period: { start: '2020', end: '2021' } })
 		]);
 		expect(timeline.map((t) => t.id)).toEqual(['b', 'c', 'a']);
 	});

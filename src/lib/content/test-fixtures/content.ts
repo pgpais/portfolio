@@ -22,7 +22,7 @@ export function projectData(overrides: Record<string, unknown> = {}): ProjectInp
 		accent: '#123abc',
 		role: 'Programmer',
 		teamSize: 3,
-		period: { start: '2024-01', end: '2024-06' },
+		period: { start: '2024', end: '2024' },
 		skills: ['godot'],
 		cover: { src: 'media/cover.jpg', alt: 'Cover' },
 		media: [{ src: 'media/shot.png', alt: 'Shot', kind: 'image' }],
@@ -47,7 +47,7 @@ export const jamData: JamEntryInput = {
 	title: 'Jam Game',
 	pitch: 'Made in 48 hours.',
 	status: 'jam',
-	period: { start: '2023-04' },
+	period: { start: '2023', end: '2023' },
 	skills: ['unity'],
 	links: []
 };
@@ -89,7 +89,7 @@ export function publicationData(overrides: Record<string, unknown> = {}): Public
 		id: 'fixture-paper',
 		title: 'A Fixture Paper',
 		venue: 'Fixture Conference',
-		published: '2024-05',
+		year: '2024',
 		authors: ['Test Person', 'Other Author'],
 		doi: 'https://doi.org/10.1000/fixture',
 		pdf: 'fixture-paper.pdf',
@@ -105,7 +105,7 @@ export function timelineData(overrides: Record<string, unknown> = {}): TimelineE
 		title: 'PhD Researcher',
 		organisation: 'Fixture University',
 		kind: 'phd',
-		period: { start: '2020-01', end: '2024-01' },
+		period: { start: '2020', end: '2024' },
 		summary: 'Researched fixtures.'
 	};
 	return { ...data, ...overrides } as TimelineEntryInput;

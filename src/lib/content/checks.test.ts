@@ -39,7 +39,8 @@ const testimonial = (overrides: Record<string, unknown> = {}) =>
 	testimonialData(overrides) as unknown as Testimonial;
 const entry = (overrides: Record<string, unknown> = {}) =>
 	timelineData(overrides) as unknown as TimelineEntry;
-const jam = (slug: string, start: string) => ({ ...jamData, period: { start }, slug }) as JamEntry;
+const jam = (slug: string, year: string) =>
+	({ ...jamData, period: { start: year, end: year }, slug }) as JamEntry;
 const deepDive = (slug: string, overrides: Record<string, unknown> = {}) =>
 	({ ...deepDiveData(overrides), slug, projectSlug: 'fixture-game' }) as DeepDive;
 
@@ -106,7 +107,7 @@ describe('checkReferences', () => {
 	it('reports unknown Skill tags in Jam entries and Deep dives', () => {
 		const problems = checkReferences(
 			content({
-				jamEntries: [{ ...jam('jam-game', '2023-04'), skills: ['nope'] }],
+				jamEntries: [{ ...jam('jam-game', '2023'), skills: ['nope'] }],
 				deepDives: { 'fixture-game': [deepDive('netcode', { skills: ['netcode'] })] }
 			})
 		);
@@ -210,7 +211,7 @@ describe('checkInvariants', () => {
 			]
 		};
 		expect(checkInvariants(base)).toHaveLength(1);
-		expect(checkInvariants({ ...base, jamEntries: [jam('jam-game', '2023-04')] })).toEqual([]);
+		expect(checkInvariants({ ...base, jamEntries: [jam('jam-game', '2023')] })).toEqual([]);
 		expect(
 			checkInvariants({ ...base, deepDives: { 'fixture-game': [deepDive('netcode')] } })
 		).toEqual([]);

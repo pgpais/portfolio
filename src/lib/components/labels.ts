@@ -8,9 +8,10 @@ export function formatMonth(month: string): string {
 	return `${MONTHS[Number(number) - 1]} ${year}`;
 }
 
-/** `{start: '2024-09', end: '2025-03'}` → `Sep 2024 – Mar 2025`; without `end` → `Sep 2024 – present`. */
+/** `{start: '2021', end: '2023'}` → `2021 – 2023`; equal years → `2025`; `end: 'current'` → `2025 – present`. */
 export function formatPeriod(period: Period): string {
-	return `${formatMonth(period.start)} – ${period.end ? formatMonth(period.end) : 'present'}`;
+	if (period.end === 'current') return `${period.start} – present`;
+	return period.end === period.start ? period.start : `${period.start} – ${period.end}`;
 }
 
 /** `2026-03-14` → `14 Mar 2026`. */

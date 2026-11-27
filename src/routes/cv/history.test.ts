@@ -1,20 +1,20 @@
 import { describe, expect, it } from 'vitest';
 import { history, parseOrder, type HistoryProject, type HistoryTimelineEntry } from './history';
 
-const project = (slug: string, start = '2024-01'): HistoryProject => ({
+const project = (slug: string, start = '2024'): HistoryProject => ({
 	slug,
 	title: slug,
 	pitch: 'Pitch.',
 	role: 'Programmer',
-	period: { start },
+	period: { start, end: start },
 	kind: 'game'
 });
-const entry = (id: string, start = '2024-01'): HistoryTimelineEntry => ({
+const entry = (id: string, start = '2024'): HistoryTimelineEntry => ({
 	id,
 	title: id,
 	organisation: 'Org',
 	kind: 'phd',
-	period: { start },
+	period: { start, end: start },
 	summary: 'Summary.'
 });
 
@@ -57,8 +57,8 @@ describe('parseOrder', () => {
 describe('history chronological', () => {
 	it('mixes Projects and Timeline entries newest start first', () => {
 		const groups = history(
-			[project('p-old', '2020-01'), project('p-new', '2024-05')],
-			[entry('t-mid', '2022-03')],
+			[project('p-old', '2020'), project('p-new', '2024')],
+			[entry('t-mid', '2022')],
 			'chronological'
 		);
 		expect(groups[0].items.map((item) => item.type)).toEqual(['project', 'timeline', 'project']);
@@ -72,6 +72,21 @@ describe('history chronological', () => {
 	it('puts a Project before a Timeline entry with the same start', () => {
 		const groups = history([project('p')], [entry('t')], 'chronological');
 		expect(groups[0].items.map((item) => item.type)).toEqual(['project', 'timeline']);
+	});
+
+	it('keeps Project first and file order for items in the same year', () => {
+		const groups = history(
+			[project('p1', '2023'), project('p2', '2023')],
+			[entry('t1', '2023'), entry('t2', '2023'), entry('t0', '2024')],
+			'chronological'
+		);
+		expect(groups[0].items.map((item) => (item.type === 'project' ? item.slug : item.id))).toEqual([
+			't0',
+			'p1',
+			'p2',
+			't1',
+			't2'
+		]);
 	});
 
 	it('has a single group with no heading', () => {

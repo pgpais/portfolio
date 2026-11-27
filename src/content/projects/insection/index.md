@@ -3,8 +3,8 @@ title: "INSECT!ON"
 pitch: "Global Game Jam 2018 entry. In this jam we made a typing game projected on the back of the mosquito nanobot. It was my first time contacting with FMod and rendering camera views on textures."
 status: jam
 period:
-  start: '2018-01'
-  end: '2018-01'
+  start: '2018'
+  end: '2018'
 skills:
   - unity
   - csharp

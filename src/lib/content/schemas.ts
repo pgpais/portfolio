@@ -1,6 +1,7 @@
 import * as v from 'valibot';
 import { EXTERNAL, KEBAB } from './paths';
 
+const YEAR = /^\d{4}$/;
 const MONTH = /^\d{4}-(0[1-9]|1[0-2])$/;
 const DAY = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
 const HEX = /^#[0-9a-fA-F]{6}$/;
@@ -11,9 +12,18 @@ export const MonthSchema = v.pipe(v.string(), v.regex(MONTH, 'must be a YYYY-MM 
 export const DaySchema = v.pipe(v.string(), v.regex(DAY, 'must be a YYYY-MM-DD date'));
 export const KebabIdSchema = v.pipe(v.string(), v.regex(KEBAB, 'must be a kebab-case id'));
 
+export const YearSchema = v.pipe(v.string(), v.regex(YEAR, 'must be a YYYY year'));
+const EndSchema = v.pipe(
+	v.string(),
+	v.regex(/^(\d{4}|current)$/, "must be a YYYY year or 'current'")
+);
+
 export const PeriodSchema = v.pipe(
-	v.strictObject({ start: MonthSchema, end: v.optional(MonthSchema) }),
-	v.check((period) => !period.end || period.end >= period.start, 'end must not be before start')
+	v.strictObject({ start: YearSchema, end: EndSchema }),
+	v.check(
+		(period) => period.end === 'current' || period.end >= period.start,
+		'end must not be before start'
+	)
 );
 
 export const LinkSchema = v.strictObject({
@@ -156,7 +166,7 @@ export const PublicationSchema = v.strictObject({
 	id: KebabIdSchema,
 	title: text,
 	venue: text,
-	published: MonthSchema,
+	year: YearSchema,
 	authors,
 	doi: v.pipe(v.string(), v.url('must be a URL'), v.startsWith('https:', 'must be an https: URL')),
 	pdf: v.optional(

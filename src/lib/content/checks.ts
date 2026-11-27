@@ -1,4 +1,5 @@
 import type { Content, Problem } from './load';
+import type { Project } from './schemas';
 import {
 	KEBAB,
 	PDF_EXTENSIONS,
@@ -151,6 +152,20 @@ export function checkFiles(content: Content): Problem[] {
 	return problems;
 }
 
+/**
+ * The reason a Project's `status` and `period.end` disagree, or `undefined` when they agree: an
+ * in-development Project must have `end: current`, a discontinued one a year; released may have either.
+ */
+export function statusProblem(status: Project['status'], end: string): string | undefined {
+	if (status === 'in-development' && end !== 'current') {
+		return 'an in-development Project must have end: current';
+	}
+	if (status === 'discontinued' && end === 'current') {
+		return 'a discontinued Project must have an end year, not current';
+	}
+	return undefined;
+}
+
 /** Checks the rules across files: a Featured project, unique ids and `order`, and no unused Skill tag. */
 export function checkInvariants(content: Content): Problem[] {
 	const problems: Problem[] = [];
@@ -159,6 +174,11 @@ export function checkInvariants(content: Content): Problem[] {
 		problems.push(
 			'src/content/projects: (featured): a Featured project is needed for the default preview picture'
 		);
+	}
+
+	for (const project of content.projects) {
+		const problem = statusProblem(project.status, project.period.end);
+		if (problem) problems.push(`${projectFile(project.slug)}: period.end: ${problem}`);
 	}
 
 	const orderOwners = new Map<number, string>();

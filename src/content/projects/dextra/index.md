@@ -9,7 +9,8 @@ role: "Gameplay Programmer"
 accent: '#00bfff'
 teamSize: 1  # DRAFT
 period:
-  start: '2025-01'
+  start: '2025'
+  end: '2025' # DRAFT: end year
 skills:
   - unity
   - csharp

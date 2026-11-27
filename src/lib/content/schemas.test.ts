@@ -59,17 +59,25 @@ describe('Project and Jam entry schemas', () => {
 		expect(text).toContain('cover.src: file media/missing.jpg does not exist');
 	});
 
-	it('refuses malformed and out-of-range dates', () => {
-		expect(problemText(projectData({ period: { start: '2024-1' } }))).toContain(
-			'period.start: must be a YYYY-MM date'
+	it('refuses a month as a year', () => {
+		expect(problemText(projectData({ period: { start: '2025-03', end: '2025' } }))).toContain(
+			'period.start: must be a YYYY year'
 		);
-		expect(problemText(projectData({ period: { start: '2024-13' } }))).toContain(
-			'period.start: must be a YYYY-MM date'
+		expect(problemText(projectData({ period: { start: '2025', end: '2025-03' } }))).toContain(
+			"period.end: must be a YYYY year or 'current'"
 		);
 	});
 
+	it('refuses a missing end', () => {
+		expect(problemText(projectData({ period: { start: '2025' } }))).toContain('period.end:');
+	});
+
+	it('accepts end: current', () => {
+		expect(parse(projectData({ period: { start: '2025', end: 'current' } })).problems).toEqual([]);
+	});
+
 	it('refuses an end before start', () => {
-		const text = problemText(projectData({ period: { start: '2024-06', end: '2024-01' } }));
+		const text = problemText(projectData({ period: { start: '2024', end: '2023' } }));
 		expect(text).toContain('end must not be before start');
 	});
 
@@ -158,10 +166,8 @@ describe('Publication schema', () => {
 		]);
 	});
 
-	it('refuses a bad published date', () => {
-		expect(problems(publicationData({ published: '2024-13' }))).toEqual([
-			'published: must be a YYYY-MM date'
-		]);
+	it('refuses a month as a year', () => {
+		expect(problems(publicationData({ year: '2024-03' }))).toEqual(['year: must be a YYYY year']);
 	});
 
 	it('refuses empty authors', () => {
@@ -193,7 +199,7 @@ describe('Timeline entry schema', () => {
 	});
 
 	it('refuses end before start', () => {
-		expect(problems(timelineData({ period: { start: '2024-05', end: '2024-01' } }))).toEqual([
+		expect(problems(timelineData({ period: { start: '2024', end: '2023' } }))).toEqual([
 			'period: end must not be before start'
 		]);
 	});
@@ -322,9 +328,9 @@ describe('strict schemas', () => {
 	});
 
 	it('refuses an unknown key in a nested object', () => {
-		expect(
-			problemText(projectData({ period: { start: '2024-01', end: '2024-06', x: 1 } }))
-		).toContain('period.x:');
+		expect(problemText(projectData({ period: { start: '2024', end: '2024', x: 1 } }))).toContain(
+			'period.x:'
+		);
 	});
 
 	it('accepts an unknown key in a Jam entry', () => {
