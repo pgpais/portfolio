@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { pageLabel } from '$lib/pages';
+	import { workSkillHref } from '$lib/query';
 	import Seo from '$lib/components/Seo.svelte';
 	import { freelanceStatus, startingFromText } from './freelance';
 	import type { PageProps } from './$types';
@@ -38,7 +39,7 @@
 			</ul>
 			{#if service.skill}
 				<p>
-					<a href="/work/?skill={service.skill.id}"
+					<a href={workSkillHref(service.skill.id)}
 						>See the Contributions<span class="visually-hidden">: {service.title}</span> →</a
 					>
 				</p>

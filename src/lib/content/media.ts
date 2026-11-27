@@ -48,6 +48,24 @@ export function getCover(slug: string, src: string): Picture {
 	return lookup(images, contentKey(slug, src));
 }
 
+/** Adds each Project's cover Picture; a Picture can't come from a server load. */
+export function withCoverPictures<T extends { slug: string; cover: { src: string } }>(
+	projects: T[]
+): (T & { picture: Picture })[] {
+	return projects.map((project) => ({
+		...project,
+		picture: getCover(project.slug, project.cover.src)
+	}));
+}
+
+/** The Open Graph picture of a cover: its image URL and alt text. */
+export function getOpenGraphImage(cover: { slug: string; src: string; alt: string }): {
+	src: string;
+	alt: string;
+} {
+	return { src: getCover(cover.slug, cover.src).img.src, alt: cover.alt };
+}
+
 /** An image or a video item by the file extension of `item.src`, found by `key` in the matching map. */
 export function pickMedia(
 	key: string,

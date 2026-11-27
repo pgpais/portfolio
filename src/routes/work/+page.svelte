@@ -1,7 +1,6 @@
 <script lang="ts">
-	import { goto } from '$app/navigation';
-	import { page } from '$app/state';
 	import { pageLabel } from '$lib/pages';
+	import { readParam, setParam } from '$lib/query';
 	import Seo from '$lib/components/Seo.svelte';
 	import ProjectCard, { cardRows } from '$lib/components/ProjectCard.svelte';
 	import JamList from '$lib/components/JamList.svelte';
@@ -15,7 +14,7 @@
 	// `?skill=` is read in an effect: prerendering has no search params, so the built HTML is unfiltered.
 	let skillParam: string | null = $state(null);
 	$effect(() => {
-		skillParam = page.url.searchParams.get('skill');
+		skillParam = readParam('skill');
 	});
 
 	const groups = $derived(tagsInUse(data.projects, data.jamEntries, data.skills));
@@ -29,13 +28,13 @@
 	);
 
 	function choose(id: string) {
-		goto(`?skill=${encodeURIComponent(id)}`, { keepFocus: true, noScroll: true });
+		setParam('skill', id);
 	}
 	let heading: HTMLHeadingElement | undefined = $state();
 
 	// The Clear button disappears with the filter, so focus moves to the page heading.
 	async function clear() {
-		await goto(page.url.pathname, { keepFocus: true, noScroll: true });
+		await setParam('skill', null);
 		heading?.focus();
 	}
 </script>

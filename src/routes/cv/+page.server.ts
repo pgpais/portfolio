@@ -3,7 +3,8 @@ import {
 	getProjects,
 	getPublications,
 	getSite,
-	getTimeline
+	getTimeline,
+	toJamRow
 } from '$lib/content/load';
 import type { PageServerLoad } from './$types';
 
@@ -30,14 +31,7 @@ export const load: PageServerLoad = () => {
 			period: entry.period,
 			summary: entry.summary
 		})),
-		jamEntries: getJamEntries().map((jam) => ({
-			slug: jam.slug,
-			title: jam.title,
-			pitch: jam.pitch,
-			period: jam.period,
-			skills: jam.skills,
-			links: jam.links
-		})),
+		jamEntries: getJamEntries().map(toJamRow),
 		publications: getPublications().map((publication) => ({
 			id: publication.id,
 			title: publication.title,

@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { workSkillHref } from '$lib/query';
+
 	let {
 		tags,
 		linked = false,
@@ -14,7 +16,7 @@
 <ul class="tags" aria-label={label}>
 	{#each tags as tag (tag.id)}
 		<li>
-			{#if linked}<a href="/work/?skill={tag.id}">{tag.label}</a>{:else}{tag.label}{/if}
+			{#if linked}<a href={workSkillHref(tag.id)}>{tag.label}</a>{:else}{tag.label}{/if}
 		</li>
 	{/each}
 </ul>

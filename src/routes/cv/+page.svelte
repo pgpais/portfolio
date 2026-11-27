@@ -1,8 +1,7 @@
 <script lang="ts">
 	import { CV_PATH, pageLabel } from '$lib/pages';
 	import Seo from '$lib/components/Seo.svelte';
-	import { goto } from '$app/navigation';
-	import { page } from '$app/state';
+	import { readParam, setParam } from '$lib/query';
 	import AvailabilityBanner from '$lib/components/AvailabilityBanner.svelte';
 	import CvViewer from '$lib/components/CvViewer.svelte';
 	import JamList, { type JamListEntry } from '$lib/components/JamList.svelte';
@@ -20,17 +19,14 @@
 	// `?order=` is read in an effect: prerendering has no search params, so the built HTML is Highlights.
 	let orderParam: string | null = $state(null);
 	$effect(() => {
-		orderParam = page.url.searchParams.get('order');
+		orderParam = readParam('order');
 	});
 	const order = $derived(parseOrder(orderParam));
 
 	const groups = $derived(history(data.projects, data.timeline, order));
 
 	function choose(next: HistoryOrder) {
-		goto(next === 'chronological' ? '?order=chronological' : page.url.pathname, {
-			keepFocus: true,
-			noScroll: true
-		});
+		setParam('order', next === 'chronological' ? next : null);
 	}
 	const jamEntries: JamListEntry[] = $derived(data.jamEntries);
 </script>

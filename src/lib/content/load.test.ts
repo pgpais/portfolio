@@ -17,6 +17,8 @@ import {
 	getProjectTitle,
 	getSkillLabel,
 	newestFirst,
+	toCard,
+	toJamRow,
 	tryGetDeepDive
 } from './load';
 import type { JamEntry, Project, Publication, TimelineEntry } from './schemas';
@@ -270,5 +272,36 @@ describe('newestFirst', () => {
 		];
 		items.sort(newestFirst((item) => item.date));
 		expect(items.map((item) => item.id)).toEqual(['b', 'd', 'a', 'c']);
+	});
+});
+
+describe('projections', () => {
+	it('toCard returns exactly the card fields', () => {
+		const card = toCard(project('fixture-game'));
+		expect(Object.keys(card).sort()).toEqual(
+			[
+				'accent',
+				'contributions',
+				'cover',
+				'links',
+				'period',
+				'pitch',
+				'role',
+				'skills',
+				'slug',
+				'status',
+				'title',
+				'type'
+			].sort()
+		);
+		for (const contribution of card.contributions) {
+			expect(Object.keys(contribution).sort()).toEqual(['skills', 'text']);
+		}
+	});
+
+	it('toJamRow returns exactly the row fields', () => {
+		expect(Object.keys(toJamRow(jam('jam-game', '2020'))).sort()).toEqual(
+			['links', 'period', 'pitch', 'skills', 'slug', 'title'].sort()
+		);
 	});
 });

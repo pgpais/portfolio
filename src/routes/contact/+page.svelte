@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { pageLabel } from '$lib/pages';
 	import Seo from '$lib/components/Seo.svelte';
-	import { page } from '$app/state';
+	import { readParam } from '$lib/query';
 	import { tick } from 'svelte';
 	import AvailabilityBanner from '$lib/components/AvailabilityBanner.svelte';
 	import {
@@ -25,7 +25,7 @@
 	// `?reason=` is read in an effect: prerendering has no search params, so the built HTML has none chosen.
 	let reason: Reason | '' = $state('');
 	$effect(() => {
-		reason = parseReason(page.url.searchParams.get('reason'));
+		reason = parseReason(readParam('reason'));
 	});
 
 	let progress: 'idle' | 'sending' | 'sent' | 'error' | 'captcha' = $state('idle');

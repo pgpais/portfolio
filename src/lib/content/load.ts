@@ -257,6 +257,36 @@ export function getDefaultCover(): { slug: string; src: string; alt: string } {
 	return { slug: first.slug, src: first.cover.src, alt: first.cover.alt };
 }
 
+/** The Project fields a card and the Work filter need, as plain data a server load can return. */
+export function toCard(project: Project) {
+	return {
+		slug: project.slug,
+		title: project.title,
+		pitch: project.pitch,
+		role: project.role,
+		period: project.period,
+		status: project.status,
+		type: project.type,
+		accent: project.accent,
+		skills: project.skills,
+		links: project.links,
+		cover: project.cover,
+		contributions: project.contributions.map(({ text, skills }) => ({ text, skills }))
+	};
+}
+
+/** The Jam entry fields a row shows, as plain data a server load can return. */
+export function toJamRow(jam: JamEntry) {
+	return {
+		slug: jam.slug,
+		title: jam.title,
+		pitch: jam.pitch,
+		period: jam.period,
+		skills: jam.skills,
+		links: jam.links
+	};
+}
+
 export function getJamEntries(): JamEntry[] {
 	return loadContent().jamEntries;
 }

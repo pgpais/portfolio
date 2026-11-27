@@ -17,8 +17,8 @@
 	path="/work/{project.slug}/{deepDive.slug}/"
 	siteUrl={data.url}
 	siteName={data.name}
-	image={data.coverUrl}
-	imageAlt={data.coverAlt}
+	image={data.image.src}
+	imageAlt={data.image.alt}
 	type="article"
 />
 
