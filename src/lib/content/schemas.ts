@@ -212,8 +212,7 @@ export type Media = v.InferOutput<typeof MediaSchema>;
 export type Contribution = v.InferOutput<typeof ContributionSchema>;
 export type Availability = v.InferOutput<typeof AvailabilitySchema>;
 export type Site = v.InferOutput<typeof SiteSchema>;
-// `group` is widened to `string`: the schema has already checked it against `SKILL_GROUPS`.
-export type Skill = Omit<v.InferOutput<typeof SkillSchema>, 'group'> & { group: string };
+export type Skill = v.InferOutput<typeof SkillSchema>;
 export type Project = v.InferOutput<typeof ProjectSchema> & { slug: string };
 export type JamEntry = v.InferOutput<typeof JamEntrySchema> & { slug: string };
 export type DeepDive = v.InferOutput<typeof DeepDiveSchema> & { slug: string; projectSlug: string };

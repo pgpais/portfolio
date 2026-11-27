@@ -66,7 +66,7 @@ describe('filterWork', () => {
 describe('tagsInUse', () => {
 	it('lists only used tags, grouped in skills.yaml order', () => {
 		const skills: Skill[] = [
-			{ id: 'csharp', label: 'C#', group: 'Languages' },
+			{ id: 'csharp', label: 'C#', group: 'Programming Languages' },
 			{ id: 'godot', label: 'Godot', group: 'Game Development' },
 			{ id: 'unused', label: 'Unused', group: 'Game Development' },
 			{ id: 'unity', label: 'Unity', group: 'Game Development' },

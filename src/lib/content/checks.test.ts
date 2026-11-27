@@ -8,7 +8,15 @@ import {
 	uniqueIds
 } from './checks';
 import { buildContent, type Content } from './load';
-import type { DeepDive, JamEntry, Project, Publication, Service, Testimonial } from './schemas';
+import type {
+	DeepDive,
+	JamEntry,
+	Project,
+	Publication,
+	Service,
+	Skill,
+	Testimonial
+} from './schemas';
 import type { TimelineEntry } from './schemas';
 import {
 	contentFiles,
@@ -179,14 +187,17 @@ describe('checkInvariants', () => {
 	});
 
 	it('reports a Skill tag that nothing uses', () => {
-		const skills = [...content().skills, { id: 'test-tag', label: 'Test', group: 'Libraries' }];
+		const skills: Skill[] = [
+			...content().skills,
+			{ id: 'test-tag', label: 'Test', group: 'Libraries' }
+		];
 		expect(checkInvariants(content({ skills }))).toEqual([
 			'src/content/skills.yaml: 2.id: Skill tag "test-tag" is not used'
 		]);
 	});
 
 	it('counts a Service, Jam entry or Deep dive as using a Skill tag', () => {
-		const skills = [{ id: 'unity', label: 'Unity', group: 'Game Development' }];
+		const skills: Skill[] = [{ id: 'unity', label: 'Unity', group: 'Game Development' }];
 		const onlyProject = content({ skills, deepDives: {}, services: [] });
 		const base = {
 			...onlyProject,
@@ -207,7 +218,7 @@ describe('checkInvariants', () => {
 	});
 
 	it('reports a duplicate Skill tag id', () => {
-		const skills = [
+		const skills: Skill[] = [
 			{ id: 'godot', label: 'Godot', group: 'Game Development' },
 			{ id: 'godot', label: 'Godot again', group: 'Game Development' }
 		];
