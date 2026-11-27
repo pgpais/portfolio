@@ -32,9 +32,3 @@
 		<p>{page.error?.message}</p>
 	</section>
 {/if}
-
-<style>
-	section {
-		padding-block: var(--space-6);
-	}
-</style>

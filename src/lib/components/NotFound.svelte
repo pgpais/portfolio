@@ -36,9 +36,6 @@
 </section>
 
 <style>
-	section {
-		padding-block: var(--space-6);
-	}
 	ul {
 		display: flex;
 		flex-wrap: wrap;
