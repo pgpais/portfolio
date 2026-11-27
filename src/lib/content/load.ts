@@ -20,6 +20,23 @@ import {
 	type Testimonial,
 	type TimelineEntry
 } from './schemas';
+import { checkContent } from './checks';
+import {
+	KEBAB,
+	PUBLICATIONS_FILE,
+	SERVICES_FILE,
+	SITE_FILE,
+	SKILLS_FILE,
+	TESTIMONIALS_FILE,
+	TIMELINE_FILE,
+	deepDiveFile,
+	newestFirst,
+	projectFile
+} from './paths';
+import { readContentFiles, type ContentFiles } from './read';
+
+export { newestFirst } from './paths';
+export type { ContentFiles } from './read';
 
 /** One problem line: `<file>: <field>: <reason>`. */
 export type Problem = string;
@@ -40,17 +57,6 @@ export interface Content {
 	services: Service[];
 	testimonials: Testimonial[];
 }
-
-const KEBAB = /^[a-z0-9]+(-[a-z0-9]+)*$/;
-
-const PUBLICATIONS_FILE = 'src/content/publications.yaml';
-const TIMELINE_FILE = 'src/content/timeline.yaml';
-const SERVICES_FILE = 'src/content/services.yaml';
-const TESTIMONIALS_FILE = 'src/content/testimonials.yaml';
-
-const projectFile = (slug: string) => `src/content/projects/${slug}/index.md`;
-const deepDiveFile = (projectSlug: string, slug: string) =>
-	`src/content/projects/${projectSlug}/${slug}.md`;
 
 function toProblems(file: string, issues: v.BaseIssue<unknown>[]): Problem[] {
 	return issues.map((issue) => `${file}: ${v.getDotPath(issue) ?? '(root)'}: ${issue.message}`);
@@ -125,21 +131,11 @@ function parseYamlFile<T>(
 }
 
 export function parseSite(text: string): Parsed<Site> {
-	return parseYamlFile(SiteSchema, 'src/content/site.yaml', text);
+	return parseYamlFile(SiteSchema, SITE_FILE, text);
 }
 
 export function parseSkills(text: string): Parsed<Skill[]> {
-	const file = 'src/content/skills.yaml';
-	const parsed = parseYamlFile(SkillsSchema, file, text);
-	if (!parsed.value) return parsed;
-
-	const seen = new Set<string>();
-	const problems: Problem[] = [];
-	parsed.value.forEach((skill, i) => {
-		if (seen.has(skill.id)) problems.push(`${file}: ${i}.id: duplicate Skill tag id "${skill.id}"`);
-		seen.add(skill.id);
-	});
-	return problems.length ? { problems } : parsed;
+	return parseYamlFile(SkillsSchema, SKILLS_FILE, text);
 }
 
 export function parsePublications(text: string): Parsed<Publication[]> {
@@ -158,98 +154,6 @@ export function parseTestimonials(text: string): Parsed<Testimonial[]> {
 	return parseYamlFile(TestimonialsSchema, TESTIMONIALS_FILE, text);
 }
 
-/**
- * Checks that every Skill tag exists, every Contribution's Deep dive exists, Publication Project
- * slugs and PDFs exist (`researchFiles` = file names in `src/content/research/`), and ids are unique.
- */
-export function checkReferences(
-	content: Content,
-	researchFiles: ReadonlySet<string> = new Set()
-): Problem[] {
-	const known = new Set(content.skills.map((skill) => skill.id));
-	const problems: Problem[] = [];
-	const checkTags = (file: string, field: string, tags: string[]) =>
-		tags.forEach((tag, i) => {
-			if (!known.has(tag)) problems.push(`${file}: ${field}.${i}: unknown Skill tag "${tag}"`);
-		});
-
-	for (const project of content.projects) {
-		const file = projectFile(project.slug);
-		checkTags(file, 'skills', project.skills);
-		const deepDives = new Set((content.deepDives[project.slug] ?? []).map((d) => d.slug));
-		project.contributions.forEach((contribution, i) => {
-			checkTags(file, `contributions.${i}.skills`, contribution.skills);
-			if (contribution.deepDive && !deepDives.has(contribution.deepDive)) {
-				problems.push(
-					`${file}: contributions.${i}.deepDive: no Deep dive "${contribution.deepDive}.md" in this Project folder`
-				);
-			}
-		});
-	}
-	for (const jam of content.jamEntries) checkTags(projectFile(jam.slug), 'skills', jam.skills);
-	for (const deepDives of Object.values(content.deepDives)) {
-		for (const deepDive of deepDives) {
-			checkTags(deepDiveFile(deepDive.projectSlug, deepDive.slug), 'skills', deepDive.skills);
-		}
-	}
-
-	const projectSlugs = new Set(content.projects.map((project) => project.slug));
-	const seenPublications = new Set<string>();
-	content.publications.forEach((publication, i) => {
-		if (seenPublications.has(publication.id)) {
-			problems.push(`${PUBLICATIONS_FILE}: ${i}.id: duplicate Publication id "${publication.id}"`);
-		}
-		seenPublications.add(publication.id);
-		if (publication.project && !projectSlugs.has(publication.project)) {
-			problems.push(
-				`${PUBLICATIONS_FILE}: ${i}.project: unknown Project slug "${publication.project}"`
-			);
-		}
-		if (publication.pdf && !researchFiles.has(publication.pdf)) {
-			problems.push(
-				`${PUBLICATIONS_FILE}: ${i}.pdf: file ${publication.pdf} does not exist in src/content/research/`
-			);
-		}
-	});
-	const seenTimeline = new Set<string>();
-	content.timeline.forEach((entry, i) => {
-		if (seenTimeline.has(entry.id)) {
-			problems.push(`${TIMELINE_FILE}: ${i}.id: duplicate Timeline entry id "${entry.id}"`);
-		}
-		seenTimeline.add(entry.id);
-	});
-
-	const publicationIds = new Set(content.publications.map((publication) => publication.id));
-	const seenServices = new Set<string>();
-	content.services.forEach((service, i) => {
-		if (seenServices.has(service.id)) {
-			problems.push(`${SERVICES_FILE}: ${i}.id: duplicate Service id "${service.id}"`);
-		}
-		seenServices.add(service.id);
-		service.projects.forEach((slug, j) => {
-			if (!projectSlugs.has(slug)) {
-				problems.push(`${SERVICES_FILE}: ${i}.projects.${j}: unknown Project slug "${slug}"`);
-			}
-		});
-		(service.publications ?? []).forEach((id, j) => {
-			if (!publicationIds.has(id)) {
-				problems.push(`${SERVICES_FILE}: ${i}.publications.${j}: unknown Publication id "${id}"`);
-			}
-		});
-		if (service.skill && !known.has(service.skill)) {
-			problems.push(`${SERVICES_FILE}: ${i}.skill: unknown Skill tag "${service.skill}"`);
-		}
-	});
-	content.testimonials.forEach((testimonial, i) => {
-		if (testimonial.project && !projectSlugs.has(testimonial.project)) {
-			problems.push(
-				`${TESTIMONIALS_FILE}: ${i}.project: unknown Project slug "${testimonial.project}"`
-			);
-		}
-	});
-	return problems;
-}
-
 /** Featured projects first, then by `order`. */
 export function sortProjects(projects: Project[]): Project[] {
 	return [...projects].sort((a, b) => Number(b.featured) - Number(a.featured) || a.order - b.order);
@@ -257,34 +161,17 @@ export function sortProjects(projects: Project[]): Project[] {
 
 /** Newest `period.start` first. */
 export function sortJamEntries(jamEntries: JamEntry[]): JamEntry[] {
-	return [...jamEntries].sort((a, b) => b.period.start.localeCompare(a.period.start));
+	return [...jamEntries].sort(newestFirst((jam) => jam.period.start));
 }
 
 /** Newest `published` first. */
 export function sortPublications(publications: Publication[]): Publication[] {
-	return [...publications].sort((a, b) => b.published.localeCompare(a.published));
+	return [...publications].sort(newestFirst((publication) => publication.published));
 }
 
 /** Newest `period.start` first. */
 export function sortTimeline(timeline: TimelineEntry[]): TimelineEntry[] {
-	return [...timeline].sort((a, b) => b.period.start.localeCompare(a.period.start));
-}
-
-export interface ContentFiles {
-	/** Project slug → `index.md` frontmatter. */
-	projects: Record<string, unknown>;
-	/** Project slug → Deep dive slug → frontmatter. */
-	deepDives: Record<string, Record<string, unknown>>;
-	/** Project slug → media paths as `media/<file>`. */
-	media: Record<string, Set<string>>;
-	site: string;
-	skills: string;
-	publications: string;
-	timeline: string;
-	services: string;
-	testimonials: string;
-	/** File names in `src/content/research/`. */
-	research: Set<string>;
+	return [...timeline].sort(newestFirst((entry) => entry.period.start));
 }
 
 /** Parses and checks every content file, collecting all problems before throwing. */
@@ -328,7 +215,7 @@ export function buildContent(files: ContentFiles): Content {
 		testimonials: testimonials ?? []
 	};
 	// Skip only when skills.yaml failed to parse (already reported), not when it is empty.
-	if (skills) problems.push(...checkReferences(content, files.research));
+	if (skills) problems.push(...checkContent(content, files.research));
 
 	if (problems.length || !site) {
 		throw new Error(`Content has ${problems.length} problem(s):\n${problems.join('\n')}`);
@@ -336,52 +223,9 @@ export function buildContent(files: ContentFiles): Content {
 	return content;
 }
 
-const PROJECT_PATH = /^\/src\/content\/projects\/([^/]+)\/(?:media\/)?([^/]+)$/;
-
-function readContentFiles(): ContentFiles {
-	const markdown = import.meta.glob<Record<string, unknown> | undefined>(
-		'/src/content/projects/*/*.md',
-		{ query: '?metadata', import: 'metadata', eager: true }
-	);
-	const mediaFiles = import.meta.glob('/src/content/projects/*/media/*');
-	const researchFiles = import.meta.glob('/src/content/research/*');
-	const yamlFiles = import.meta.glob<string>('/src/content/*.yaml', {
-		query: '?raw',
-		import: 'default',
-		eager: true
-	});
-
-	const files: ContentFiles = {
-		projects: {},
-		deepDives: {},
-		media: {},
-		site: yamlFiles['/src/content/site.yaml'] ?? '',
-		skills: yamlFiles['/src/content/skills.yaml'] ?? '',
-		publications: yamlFiles['/src/content/publications.yaml'] ?? '',
-		timeline: yamlFiles['/src/content/timeline.yaml'] ?? '',
-		services: yamlFiles['/src/content/services.yaml'] ?? '',
-		testimonials: yamlFiles['/src/content/testimonials.yaml'] ?? '',
-		research: new Set()
-	};
-	for (const [path, metadata] of Object.entries(markdown)) {
-		const [, projectSlug, fileName] = path.match(PROJECT_PATH) ?? [];
-		const slug = fileName.replace(/\.md$/, '');
-		if (slug === 'index') files.projects[projectSlug] = metadata ?? {};
-		else (files.deepDives[projectSlug] ??= {})[slug] = metadata ?? {};
-	}
-	for (const path of Object.keys(researchFiles)) {
-		files.research.add(path.slice(path.lastIndexOf('/') + 1));
-	}
-	for (const path of Object.keys(mediaFiles)) {
-		const [, projectSlug, fileName] = path.match(PROJECT_PATH) ?? [];
-		(files.media[projectSlug] ??= new Set()).add(`media/${fileName}`);
-	}
-	return files;
-}
-
 let cache: Content | undefined;
 
-/** Loads and checks `src/content/` once per process. */
+/** Loads and checks `src/content/` once per process. Pages use the accessors; this is exported for tests. */
 export function loadContent(): Content {
 	cache ??= buildContent(readContentFiles());
 	return cache;
@@ -421,6 +265,31 @@ export function getTimeline(): TimelineEntry[] {
 
 export function getServices(): Service[] {
 	return loadContent().services;
+}
+
+export function getDeepDives(projectSlug?: string): DeepDive[] {
+	const { deepDives } = loadContent();
+	return projectSlug === undefined
+		? Object.values(deepDives).flat()
+		: (deepDives[projectSlug] ?? []);
+}
+
+export function tryGetDeepDive(projectSlug: string, slug: string): DeepDive | undefined {
+	return getDeepDives(projectSlug).find((deepDive) => deepDive.slug === slug);
+}
+
+/** The label of a Skill tag. Throws on an unknown id: the build's reference checks guarantee it resolves. */
+export function getSkillLabel(id: string): string {
+	const skill = getSkills().find((candidate) => candidate.id === id);
+	if (!skill) throw new Error(`Unknown Skill tag "${id}"`);
+	return skill.label;
+}
+
+/** The title of a Project. Throws on an unknown slug: the build's reference checks guarantee it resolves. */
+export function getProjectTitle(slug: string): string {
+	const project = tryGetProject(slug);
+	if (!project) throw new Error(`Unknown Project slug "${slug}"`);
+	return project.title;
 }
 
 export function getTestimonials(): Testimonial[] {

@@ -1,5 +1,11 @@
 import { error } from '@sveltejs/kit';
-import { getProjects, getPublications, getSite, getSkills, tryGetProject } from '$lib/content/load';
+import {
+	getProjects,
+	getPublications,
+	getSite,
+	getSkillLabel,
+	tryGetProject
+} from '$lib/content/load';
 import { neighbours, relatedResearch } from './project';
 import type { EntryGenerator, PageServerLoad } from './$types';
 
@@ -11,7 +17,6 @@ export const load: PageServerLoad = ({ params }) => {
 	if (!project) error(404, 'Project not found');
 
 	const { previous, next } = neighbours(getProjects(), project.slug);
-	const labels = new Map(getSkills().map((skill) => [skill.id, skill.label]));
 
 	return {
 		siteName: getSite().name,
@@ -30,7 +35,7 @@ export const load: PageServerLoad = ({ params }) => {
 			links: project.links,
 			contributions: project.contributions.map((contribution) => ({
 				text: contribution.text,
-				skills: contribution.skills.map((id) => ({ id, label: labels.get(id) ?? id })),
+				skills: contribution.skills.map((id) => ({ id, label: getSkillLabel(id) })),
 				deepDive: contribution.deepDive
 			}))
 		},

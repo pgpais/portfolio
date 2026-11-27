@@ -4,6 +4,7 @@ import { parse as parseYaml } from 'yaml';
 import { parseDeepDive, parseProject } from './load';
 import {
 	PublicationSchema,
+	SkillSchema,
 	ServiceSchema,
 	SiteSchema,
 	TestimonialSchema,
@@ -312,5 +313,38 @@ describe('Contact schema', () => {
 		expect(issues(SiteSchema, site({ timelines: [] }))).toEqual([
 			'contact.timelines: needs at least one timeline'
 		]);
+	});
+});
+
+describe('strict schemas', () => {
+	it('refuses an unknown key in a Project, naming it', () => {
+		expect(problemText(projectData({ deepdive: 'x' }))).toContain('index.md: deepdive:');
+	});
+
+	it('refuses an unknown key in a nested object', () => {
+		expect(
+			problemText(projectData({ period: { start: '2024-01', end: '2024-06', x: 1 } }))
+		).toContain('period.x:');
+	});
+
+	it('accepts an unknown key in a Jam entry', () => {
+		const result = parse({ ...jamData, note: 'anything' });
+		expect(result.problems).toEqual([]);
+	});
+});
+
+describe('Skill schema group', () => {
+	it('accepts a known group', () => {
+		expect(
+			v.safeParse(SkillSchema, { id: 'godot', label: 'Godot', group: 'Libraries' }).success
+		).toBe(true);
+	});
+
+	it('refuses an unknown group, listing the groups', () => {
+		const result = v.safeParse(SkillSchema, { id: 'godot', label: 'Godot', group: 'Engines' });
+		expect(result.success).toBe(false);
+		expect(result.issues?.[0].message).toBe(
+			'must be Game Development, Programming Languages, Libraries or Databases'
+		);
 	});
 });

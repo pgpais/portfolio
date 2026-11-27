@@ -1,9 +1,18 @@
-import type { ContentFiles } from '../load';
+import type { ContentFiles } from '../read';
+import type {
+	DeepDiveInput,
+	JamEntryInput,
+	ProjectInput,
+	PublicationInput,
+	ServiceInput,
+	TestimonialInput,
+	TimelineEntryInput
+} from '../schemas';
 
 export const mediaPaths = new Set(['media/cover.jpg', 'media/shot.png']);
 
-export function projectData(overrides: Record<string, unknown> = {}): Record<string, unknown> {
-	return {
+export function projectData(overrides: Record<string, unknown> = {}): ProjectInput {
+	const data: ProjectInput = {
 		title: 'Fixture Game',
 		pitch: 'A fixture.',
 		status: 'released',
@@ -19,12 +28,22 @@ export function projectData(overrides: Record<string, unknown> = {}): Record<str
 		media: [{ src: 'media/shot.png', alt: 'Shot', kind: 'image' }],
 		links: [{ label: 'Steam', url: 'https://store.steampowered.com/app/1' }],
 		outcome: 'Shipped.',
-		contributions: [{ text: 'Built it.', skills: ['godot'] }],
-		...overrides
+		contributions: [{ text: 'Built it.', skills: ['godot'] }]
 	};
+	return { ...data, ...overrides } as ProjectInput;
 }
 
-export const jamData = {
+export function deepDiveData(overrides: Record<string, unknown> = {}): DeepDiveInput {
+	const data: DeepDiveInput = {
+		title: 'Netcode',
+		summary: 'How sync works.',
+		published: '2026-10-05',
+		skills: ['unity']
+	};
+	return { ...data, ...overrides } as DeepDiveInput;
+}
+
+export const jamData: JamEntryInput = {
 	title: 'Jam Game',
 	pitch: 'Made in 48 hours.',
 	status: 'jam',
@@ -65,8 +84,8 @@ export const skillsYaml = `
 - { id: unity, label: Unity, group: Game Development }
 `;
 
-export function publicationData(overrides: Record<string, unknown> = {}): Record<string, unknown> {
-	return {
+export function publicationData(overrides: Record<string, unknown> = {}): PublicationInput {
+	const data: PublicationInput = {
 		id: 'fixture-paper',
 		title: 'A Fixture Paper',
 		venue: 'Fixture Conference',
@@ -75,43 +94,43 @@ export function publicationData(overrides: Record<string, unknown> = {}): Record
 		doi: 'https://doi.org/10.1000/fixture',
 		pdf: 'fixture-paper.pdf',
 		award: 'Best Paper',
-		project: 'fixture-game',
-		...overrides
+		project: 'fixture-game'
 	};
+	return { ...data, ...overrides } as PublicationInput;
 }
 
-export function timelineData(overrides: Record<string, unknown> = {}): Record<string, unknown> {
-	return {
+export function timelineData(overrides: Record<string, unknown> = {}): TimelineEntryInput {
+	const data: TimelineEntryInput = {
 		id: 'fixture-phd',
 		title: 'PhD Researcher',
 		organisation: 'Fixture University',
 		kind: 'phd',
 		period: { start: '2020-01', end: '2024-01' },
-		summary: 'Researched fixtures.',
-		...overrides
+		summary: 'Researched fixtures.'
 	};
+	return { ...data, ...overrides } as TimelineEntryInput;
 }
 
-export function serviceData(overrides: Record<string, unknown> = {}): Record<string, unknown> {
-	return {
+export function serviceData(overrides: Record<string, unknown> = {}): ServiceInput {
+	const data: ServiceInput = {
 		id: 'fixture-service',
 		title: 'Fixture Service',
 		summary: 'Does fixtures.',
 		projects: ['fixture-game'],
 		publications: ['fixture-paper'],
-		skill: 'godot',
-		...overrides
+		skill: 'godot'
 	};
+	return { ...data, ...overrides } as ServiceInput;
 }
 
-export function testimonialData(overrides: Record<string, unknown> = {}): Record<string, unknown> {
-	return {
+export function testimonialData(overrides: Record<string, unknown> = {}): TestimonialInput {
+	const data: TestimonialInput = {
 		quote: 'Great work.',
 		author: 'Some Client',
 		role: 'Producer',
-		project: 'fixture-game',
-		...overrides
+		project: 'fixture-game'
 	};
+	return { ...data, ...overrides } as TestimonialInput;
 }
 
 export const servicesYaml = `
@@ -124,8 +143,8 @@ export const servicesYaml = `
 
 export function contentFiles(overrides: Partial<ContentFiles> = {}): ContentFiles {
 	return {
-		projects: { 'fixture-game': projectData() },
-		deepDives: {},
+		projects: { 'fixture-game': projectData({ featured: true }) },
+		deepDives: { 'fixture-game': { netcode: deepDiveData() } },
 		media: { 'fixture-game': mediaPaths },
 		site: siteYaml,
 		skills: skillsYaml,

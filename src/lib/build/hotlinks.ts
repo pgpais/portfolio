@@ -1,6 +1,7 @@
+import { EXTERNAL } from '../content/paths';
+
 const MEDIA_TAGS = ['img', 'video', 'audio', 'source', 'track', 'picture', 'object'];
 const URL_ATTRIBUTES = ['src', 'srcset', 'poster', 'data'];
-const EXTERNAL = /^(?:https?:)?\/\//i;
 
 /** Returns every external (http, https or protocol-relative) URL used as media in `html`. */
 export function findExternalMedia(html: string): string[] {

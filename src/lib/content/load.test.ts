@@ -1,7 +1,6 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import {
 	buildContent,
-	checkReferences,
 	parseSite,
 	parsePublications,
 	parseServices,
@@ -12,110 +11,38 @@ import {
 	sortProjects,
 	sortPublications,
 	sortTimeline,
-	type Content
+	getDeepDives,
+	getProjectTitle,
+	getSkillLabel,
+	newestFirst,
+	tryGetDeepDive
 } from './load';
-import type {
-	JamEntry,
-	Project,
-	Publication,
-	Service,
-	Testimonial,
-	TimelineEntry
-} from './schemas';
+import type { JamEntry, Project, Publication, TimelineEntry } from './schemas';
 import {
 	contentFiles,
 	jamData,
 	mediaPaths,
 	projectData,
 	publicationData,
-	serviceData,
 	siteYaml,
-	testimonialData,
 	timelineData
 } from './test-fixtures/content';
+
+// The accessors read through `loadContent()`, which globs `src/content/`; tests use the fixtures instead.
+vi.mock('./read', async () => {
+	const { contentFiles } = await import('./test-fixtures/content');
+	return { readContentFiles: () => contentFiles() };
+});
 
 const project = (slug: string, overrides: Record<string, unknown> = {}) =>
 	({ ...projectData(overrides), slug }) as Project;
 const publication = (overrides: Record<string, unknown> = {}) =>
 	publicationData(overrides) as unknown as Publication;
-const service = (overrides: Record<string, unknown> = {}) =>
-	serviceData(overrides) as unknown as Service;
-const testimonial = (overrides: Record<string, unknown> = {}) =>
-	testimonialData(overrides) as unknown as Testimonial;
 const entry = (overrides: Record<string, unknown> = {}) =>
 	timelineData(overrides) as unknown as TimelineEntry;
 const jam = (slug: string, start: string) => ({ ...jamData, period: { start }, slug }) as JamEntry;
 
-function content(overrides: Partial<Content> = {}): Content {
-	return {
-		site: parseSite(siteYaml).value!,
-		skills: [{ id: 'godot', label: 'Godot', group: 'Game Development' }],
-		projects: [project('fixture-game')],
-		jamEntries: [],
-		deepDives: {},
-		publications: [],
-		timeline: [],
-		services: [],
-		testimonials: [],
-		...overrides
-	};
-}
-
 describe('content loading', () => {
-	it('checkReferences reports unknown Skill tags with file and field', () => {
-		const problems = checkReferences(
-			content({
-				projects: [
-					project('fixture-game', {
-						contributions: [{ text: 'Built it.', skills: ['godot', 'godto'] }]
-					})
-				]
-			})
-		);
-		expect(problems).toEqual([
-			'src/content/projects/fixture-game/index.md: contributions.0.skills.1: unknown Skill tag "godto"'
-		]);
-	});
-
-	it('checkReferences reports a missing Deep dive reference', () => {
-		const problems = checkReferences(
-			content({
-				projects: [
-					project('fixture-game', {
-						contributions: [{ text: 'Built it.', skills: ['godot'], deepDive: 'netcode' }]
-					})
-				]
-			})
-		);
-		expect(problems).toEqual([
-			'src/content/projects/fixture-game/index.md: contributions.0.deepDive: no Deep dive "netcode.md" in this Project folder'
-		]);
-	});
-
-	it('checkReferences reports unknown Skill tags in Jam entries and Deep dives', () => {
-		const problems = checkReferences(
-			content({
-				jamEntries: [jam('jam-game', '2023-04')],
-				deepDives: {
-					'fixture-game': [
-						{
-							title: 'Netcode',
-							summary: 'How sync works.',
-							published: '2026-10-05',
-							skills: ['netcode'],
-							slug: 'netcode',
-							projectSlug: 'fixture-game'
-						}
-					]
-				}
-			})
-		);
-		expect(problems).toEqual([
-			'src/content/projects/jam-game/index.md: skills.0: unknown Skill tag "unity"',
-			'src/content/projects/fixture-game/netcode.md: skills.0: unknown Skill tag "netcode"'
-		]);
-	});
-
 	it('returns sorted content when every file is valid', () => {
 		const result = buildContent(
 			contentFiles({
@@ -219,46 +146,6 @@ describe('content loading', () => {
 		expect(result.problems).toEqual(['src/content/skills.yaml: 0.id: must be a kebab-case id']);
 	});
 
-	it('parseSkills refuses duplicate ids', () => {
-		const result = parseSkills(`
-- { id: godot, label: Godot, group: Game Development }
-- { id: godot, label: Godot again, group: Game Development }
-`);
-		expect(result.problems).toEqual([
-			'src/content/skills.yaml: 1.id: duplicate Skill tag id "godot"'
-		]);
-	});
-
-	it('checkReferences reports an unknown Publication project slug', () => {
-		const problems = checkReferences(
-			content({ publications: [publication({ pdf: undefined, project: 'nope' })] })
-		);
-		expect(problems).toEqual([
-			'src/content/publications.yaml: 0.project: unknown Project slug "nope"'
-		]);
-	});
-
-	it('checkReferences reports a missing Publication PDF', () => {
-		const publications = [publication()];
-		expect(checkReferences(content({ publications }), new Set(['fixture-paper.pdf']))).toEqual([]);
-		expect(checkReferences(content({ publications }), new Set())).toEqual([
-			'src/content/publications.yaml: 0.pdf: file fixture-paper.pdf does not exist in src/content/research/'
-		]);
-	});
-
-	it('checkReferences reports duplicate Publication and Timeline entry ids', () => {
-		const problems = checkReferences(
-			content({
-				publications: [publication({ pdf: undefined }), publication({ pdf: undefined })],
-				timeline: [entry(), entry()]
-			})
-		);
-		expect(problems).toEqual([
-			'src/content/publications.yaml: 1.id: duplicate Publication id "fixture-paper"',
-			'src/content/timeline.yaml: 1.id: duplicate Timeline entry id "fixture-phd"'
-		]);
-	});
-
 	it('reports a missing publications.yaml and timeline.yaml', () => {
 		expect(() => buildContent(contentFiles({ publications: '' }))).toThrow(
 			'src/content/publications.yaml: (root)'
@@ -323,40 +210,6 @@ describe('content loading', () => {
 		);
 	});
 
-	it('checkReferences reports a duplicate Service id', () => {
-		expect(checkReferences(content({ services: [service(), service()] }))).toContain(
-			'src/content/services.yaml: 1.id: duplicate Service id "fixture-service"'
-		);
-	});
-
-	it('checkReferences reports an unknown Project slug in a Service', () => {
-		const problems = checkReferences(
-			content({ services: [service({ projects: ['fixture-game', 'nope'], publications: [] })] })
-		);
-		expect(problems).toEqual([
-			'src/content/services.yaml: 0.projects.1: unknown Project slug "nope"'
-		]);
-	});
-
-	it('checkReferences reports an unknown Publication id in a Service', () => {
-		expect(checkReferences(content({ services: [service()] }))).toEqual([
-			'src/content/services.yaml: 0.publications.0: unknown Publication id "fixture-paper"'
-		]);
-	});
-
-	it('checkReferences reports an unknown Skill tag in a Service', () => {
-		const problems = checkReferences(
-			content({ services: [service({ publications: [], skill: 'nope' })] })
-		);
-		expect(problems).toEqual(['src/content/services.yaml: 0.skill: unknown Skill tag "nope"']);
-	});
-
-	it('checkReferences reports an unknown Project slug in a Testimonial', () => {
-		expect(checkReferences(content({ testimonials: [testimonial({ project: 'nope' })] }))).toEqual([
-			'src/content/testimonials.yaml: 0.project: unknown Project slug "nope"'
-		]);
-	});
-
 	it('refuses an empty services list and a missing testimonials file, accepts testimonials []', () => {
 		expect(() => buildContent(contentFiles({ services: '[]' }))).toThrow(
 			'src/content/services.yaml: (root): needs at least one Service'
@@ -365,5 +218,44 @@ describe('content loading', () => {
 			'src/content/testimonials.yaml: (root)'
 		);
 		expect(buildContent(contentFiles({ testimonials: '[]' })).testimonials).toEqual([]);
+	});
+});
+
+describe('accessors', () => {
+	it('getDeepDives lists every Deep dive, or those of one Project', () => {
+		expect(getDeepDives().map((d) => `${d.projectSlug}/${d.slug}`)).toEqual([
+			'fixture-game/netcode'
+		]);
+		expect(getDeepDives('fixture-game').map((d) => d.slug)).toEqual(['netcode']);
+		expect(getDeepDives('no-such-project')).toEqual([]);
+	});
+
+	it('tryGetDeepDive finds a Deep dive by Project and slug, else undefined', () => {
+		expect(tryGetDeepDive('fixture-game', 'netcode')?.title).toBe('Netcode');
+		expect(tryGetDeepDive('fixture-game', 'nope')).toBeUndefined();
+		expect(tryGetDeepDive('nope', 'netcode')).toBeUndefined();
+	});
+
+	it('getSkillLabel returns the label and throws on an unknown Skill tag', () => {
+		expect(getSkillLabel('godot')).toBe('Godot');
+		expect(() => getSkillLabel('nope')).toThrow('Unknown Skill tag "nope"');
+	});
+
+	it('getProjectTitle returns the title and throws on an unknown Project slug', () => {
+		expect(getProjectTitle('fixture-game')).toBe('Fixture Game');
+		expect(() => getProjectTitle('nope')).toThrow('Unknown Project slug "nope"');
+	});
+});
+
+describe('newestFirst', () => {
+	it('sorts by the given date, newest first, and keeps file order on a tie', () => {
+		const items = [
+			{ id: 'a', date: '2021' },
+			{ id: 'b', date: '2023' },
+			{ id: 'c', date: '2021' },
+			{ id: 'd', date: '2023' }
+		];
+		items.sort(newestFirst((item) => item.date));
+		expect(items.map((item) => item.id)).toEqual(['b', 'd', 'a', 'c']);
 	});
 });

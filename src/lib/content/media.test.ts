@@ -1,13 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { getCover, getMediaItem, mediaKey, researchKey } from './media';
+import { getCover, getMediaItem, researchKey } from './media';
 
 describe('media', () => {
-	it('mediaKey builds the glob key from slug and src', () => {
-		expect(mediaKey('my-game', 'media/cover.jpg')).toBe(
-			'/src/content/projects/my-game/media/cover.jpg'
-		);
-	});
-
 	it('researchKey builds the glob key from the file name', () => {
 		expect(researchKey('paper.pdf')).toBe('/src/content/research/paper.pdf');
 	});

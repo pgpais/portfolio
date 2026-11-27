@@ -1,21 +1,21 @@
 import { error } from '@sveltejs/kit';
-import { getSite, getSkills, loadContent, tryGetProject } from '$lib/content/load';
+import {
+	getDeepDives,
+	getSite,
+	getSkillLabel,
+	tryGetDeepDive,
+	tryGetProject
+} from '$lib/content/load';
 import { findContributionIndex } from './deep-dive';
 import type { EntryGenerator, PageServerLoad } from './$types';
 
 export const entries: EntryGenerator = () =>
-	Object.entries(loadContent().deepDives).flatMap(([project, deepDives]) =>
-		deepDives.map((deepDive) => ({ project, deep_dive: deepDive.slug }))
-	);
+	getDeepDives().map((deepDive) => ({ project: deepDive.projectSlug, deep_dive: deepDive.slug }));
 
 export const load: PageServerLoad = ({ params }) => {
 	const project = tryGetProject(params.project);
-	const deepDive = loadContent().deepDives[params.project]?.find(
-		(candidate) => candidate.slug === params.deep_dive
-	);
+	const deepDive = tryGetDeepDive(params.project, params.deep_dive);
 	if (!project || !deepDive) error(404, 'Deep dive not found');
-
-	const labels = new Map(getSkills().map((skill) => [skill.id, skill.label]));
 
 	return {
 		siteName: getSite().name,
@@ -26,7 +26,7 @@ export const load: PageServerLoad = ({ params }) => {
 			summary: deepDive.summary,
 			published: deepDive.published,
 			updated: deepDive.updated,
-			skills: deepDive.skills.map((id) => ({ id, label: labels.get(id) ?? id }))
+			skills: deepDive.skills.map((id) => ({ id, label: getSkillLabel(id) }))
 		},
 		cover: { slug: project.slug, src: project.cover.src, alt: project.cover.alt },
 		contributionIndex: findContributionIndex(project, deepDive.slug)

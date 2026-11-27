@@ -1,5 +1,6 @@
 import type { Component } from 'svelte';
 import type { Picture } from '@sveltejs/enhanced-img';
+import { contentKey } from './paths';
 import type { Media } from './schemas';
 
 // Pages read content only through the loading module (M5 plan, decision P7). The globs live here because a
@@ -32,11 +33,6 @@ const deepDiveBodies = import.meta.glob<{ default: Component }>([
 export type MediaItem =
 	{ kind: 'image'; picture: Picture; alt: string } | { kind: 'video'; url: string; alt: string };
 
-/** The glob key of a file in a Project folder; `src` is relative, e.g. `media/cover.jpg`. */
-export function mediaKey(slug: string, src: string): string {
-	return `/src/content/projects/${slug}/${src}`;
-}
-
 /** The glob key of an author PDF in `src/content/research/`. */
 export function researchKey(file: string): string {
 	return `/src/content/research/${file}`;
@@ -49,11 +45,11 @@ function lookup<T>(map: Record<string, T>, key: string): T {
 
 /** The enhanced Picture for a Project's cover (what `<enhanced:img src={...}>` accepts). */
 export function getCover(slug: string, src: string): Picture {
-	return lookup(images, mediaKey(slug, src));
+	return lookup(images, contentKey(slug, src));
 }
 
 export function getMediaItem(slug: string, item: Pick<Media, 'src' | 'alt' | 'kind'>): MediaItem {
-	const key = mediaKey(slug, item.src);
+	const key = contentKey(slug, item.src);
 	return item.kind === 'image'
 		? { kind: 'image', picture: lookup(images, key), alt: item.alt }
 		: { kind: 'video', url: lookup(videos, key), alt: item.alt };
@@ -61,13 +57,13 @@ export function getMediaItem(slug: string, item: Pick<Media, 'src' | 'alt' | 'ki
 
 /** The Project's description body (the mdsvex component of `index.md`). */
 export async function getProjectBody(slug: string): Promise<Component> {
-	const load = lookup(projectBodies, mediaKey(slug, 'index.md'));
+	const load = lookup(projectBodies, contentKey(slug, 'index.md'));
 	return (await load()).default;
 }
 
 /** A Deep dive's body component. */
 export async function getDeepDiveBody(projectSlug: string, slug: string): Promise<Component> {
-	const load = lookup(deepDiveBodies, mediaKey(projectSlug, `${slug}.md`));
+	const load = lookup(deepDiveBodies, contentKey(projectSlug, `${slug}.md`));
 	return (await load()).default;
 }
 

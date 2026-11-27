@@ -1,3 +1,4 @@
+import { newestFirst } from '$lib/content/paths';
 import type { Project, TimelineEntry } from '$lib/content/schemas';
 
 export type HistoryProject = Pick<Project, 'slug' | 'title' | 'pitch' | 'role' | 'period' | 'kind'>;
@@ -35,7 +36,7 @@ export function history(
 			...timeline.map((entry) => ({ type: 'timeline' as const, ...entry }))
 		];
 		// Array.prototype.sort is stable; the concatenation puts Projects first, so ties resolve to them.
-		items.sort((a, b) => b.period.start.localeCompare(a.period.start));
+		items.sort(newestFirst((item) => item.period.start));
 		return items.length > 0 ? [{ items }] : [];
 	}
 	const groups: HistoryGroup[] = [
