@@ -109,9 +109,6 @@
 {/if}
 
 <style>
-	h1 {
-		margin-top: var(--space-5);
-	}
 	.filter {
 		display: flex;
 		gap: var(--space-4);
@@ -181,6 +178,6 @@
 		color: var(--color-text-muted);
 	}
 	.jams {
-		padding-block: var(--space-5);
+		padding-top: var(--space-5);
 	}
 </style>

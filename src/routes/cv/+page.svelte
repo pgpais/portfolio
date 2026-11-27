@@ -119,9 +119,6 @@
 </section>
 
 <style>
-	h1 {
-		margin-top: var(--space-5);
-	}
 	.bio {
 		max-width: var(--project-prose-width);
 	}
@@ -189,8 +186,5 @@
 	.meta {
 		font-size: var(--step--1);
 		color: var(--color-text-muted);
-	}
-	.viewer {
-		padding-bottom: var(--space-6);
 	}
 </style>

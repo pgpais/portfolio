@@ -181,15 +181,11 @@
 </div>
 
 <style>
-	h1 {
-		margin-top: var(--space-5);
-	}
 	.layout {
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-4);
 		margin-top: var(--space-4);
-		padding-bottom: var(--space-6);
 	}
 	aside {
 		order: -1;

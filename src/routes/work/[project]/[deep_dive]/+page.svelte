@@ -60,7 +60,6 @@
 
 <style>
 	article {
-		padding-block: var(--space-4) var(--space-6);
 		max-width: var(--project-prose-width);
 	}
 	header {

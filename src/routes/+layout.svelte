@@ -35,6 +35,15 @@
 <Footer name={data.name} email={data.email} links={data.links} />
 
 <style>
+	/* The one place for page spacing: every page gets the same gap under the Header and above the
+	   Footer. Pages set only the space between their own parts. */
+	main {
+		padding-block: var(--space-5) var(--space-6);
+	}
+	/* The page title sits on main's padding; the browser's default h1 margin would add to it. */
+	main > :global(h1) {
+		margin-top: 0;
+	}
 	:global(::view-transition-group(site-name)) {
 		animation-duration: var(--duration-slide);
 	}

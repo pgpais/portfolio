@@ -23,69 +23,72 @@
 <p class="intro">{data.intro}</p>
 <p class="status">{freelanceStatus(data.availability)}</p>
 
-<h2>Services</h2>
-<ul class="services">
-	{#each data.services as service (service.id)}
-		<li>
-			<h3>{service.title}</h3>
-			<p>{service.summary}</p>
-			<ul class="proof">
-				{#each service.projects as project (project.slug)}
-					<li><a href="/work/{project.slug}/">{project.title}</a></li>
-				{/each}
-				{#each service.publications as publication (publication.id)}
-					<li><a href="/research/#{publication.id}">{publication.title}</a></li>
-				{/each}
-			</ul>
-			{#if service.skill}
-				<p>
-					<a href={workSkillHref(service.skill.id)}
-						>See the Contributions<span class="visually-hidden">: {service.title}</span> →</a
-					>
-				</p>
-			{/if}
-		</li>
-	{/each}
-</ul>
+<section aria-labelledby="services-heading">
+	<h2 id="services-heading">Services</h2>
+	<ul class="services">
+		{#each data.services as service (service.id)}
+			<li>
+				<h3>{service.title}</h3>
+				<p>{service.summary}</p>
+				<ul class="proof">
+					{#each service.projects as project (project.slug)}
+						<li><a href="/work/{project.slug}/">{project.title}</a></li>
+					{/each}
+					{#each service.publications as publication (publication.id)}
+						<li><a href="/research/#{publication.id}">{publication.title}</a></li>
+					{/each}
+				</ul>
+				{#if service.skill}
+					<p>
+						<a href={workSkillHref(service.skill.id)}
+							>See the Contributions<span class="visually-hidden">: {service.title}</span> →</a
+						>
+					</p>
+				{/if}
+			</li>
+		{/each}
+	</ul>
+</section>
 
-<h2>Ways to work together</h2>
-<ul class="engagements">
-	{#each data.engagements as engagement (engagement.title)}
-		<li>
-			<h3>{engagement.title}</h3>
-			<p>{engagement.summary}</p>
-		</li>
-	{/each}
-</ul>
+<section aria-labelledby="engagements-heading">
+	<h2 id="engagements-heading">Ways to work together</h2>
+	<ul class="engagements">
+		{#each data.engagements as engagement (engagement.title)}
+			<li>
+				<h3>{engagement.title}</h3>
+				<p>{engagement.summary}</p>
+			</li>
+		{/each}
+	</ul>
 
-<p class="starting">{startingFromText(data.startingFromText, data.startingFrom)}</p>
-<p>
-	<a href="/contact/?reason=freelance">{data.contactLine}</a>
-</p>
+	<p class="starting">{startingFromText(data.startingFromText, data.startingFrom)}</p>
+	<p>
+		<a href="/contact/?reason=freelance">{data.contactLine}</a>
+	</p>
+</section>
 
 {#if data.testimonials.length > 0}
-	<h2>What people say</h2>
-	<div class="testimonials">
-		{#each data.testimonials as testimonial, index (index)}
-			<figure>
-				<blockquote><p>{testimonial.quote}</p></blockquote>
-				<figcaption>
-					{testimonial.author},
-					{#if testimonial.project}
-						<a href="/work/{testimonial.project}/">{testimonial.authorRole}</a>
-					{:else}
-						{testimonial.authorRole}
-					{/if}
-				</figcaption>
-			</figure>
-		{/each}
-	</div>
+	<section aria-labelledby="testimonials-heading">
+		<h2 id="testimonials-heading">What people say</h2>
+		<div class="testimonials">
+			{#each data.testimonials as testimonial, index (index)}
+				<figure>
+					<blockquote><p>{testimonial.quote}</p></blockquote>
+					<figcaption>
+						{testimonial.author},
+						{#if testimonial.project}
+							<a href="/work/{testimonial.project}/">{testimonial.authorRole}</a>
+						{:else}
+							{testimonial.authorRole}
+						{/if}
+					</figcaption>
+				</figure>
+			{/each}
+		</div>
+	</section>
 {/if}
 
 <style>
-	h1 {
-		margin-top: var(--space-5);
-	}
 	.intro {
 		max-width: var(--project-prose-width);
 		margin-bottom: var(--space-2);
@@ -138,8 +141,5 @@
 	}
 	figcaption {
 		color: var(--color-text-muted);
-	}
-	.testimonials {
-		padding-bottom: var(--space-6);
 	}
 </style>

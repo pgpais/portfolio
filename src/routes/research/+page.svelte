@@ -26,36 +26,35 @@
 <ol class="publications">
 	{#each data.publications as publication (publication.id)}
 		<li id={publication.id}>
-			<h2>{publication.title}</h2>
-			<p class="meta">{publication.venue} · {publication.year}</p>
-			{#if publication.award}
-				<p class="award">{publication.award}</p>
-			{/if}
-			<p class="authors">
-				{#each authorList(publication.authors, data.name) as author, index (index)}
-					{#if index > 0}{', '}{/if}{#if author.isSite}<strong>{author.name}</strong
-						>{:else}{author.name}{/if}
-				{/each}
-			</p>
-			<p class="actions">
-				<a class="button" href={publication.doi} rel="noopener">DOI</a>
-				{#if publication.pdfUrl}
-					<a class="button" href={publication.pdfUrl}>PDF</a>
+			<section aria-labelledby="{publication.id}-heading">
+				<h2 id="{publication.id}-heading">{publication.title}</h2>
+				<p class="meta">{publication.venue} · {publication.year}</p>
+				{#if publication.award}
+					<p class="award">{publication.award}</p>
 				{/if}
-				{#if publication.project}
-					<a href="/work/{publication.project}/"
-						>Related project<span class="visually-hidden">: {publication.projectTitle}</span> →</a
-					>
-				{/if}
-			</p>
+				<p class="authors">
+					{#each authorList(publication.authors, data.name) as author, index (index)}
+						{#if index > 0}{', '}{/if}{#if author.isSite}<strong>{author.name}</strong
+							>{:else}{author.name}{/if}
+					{/each}
+				</p>
+				<p class="actions">
+					<a class="button" href={publication.doi} rel="noopener">DOI</a>
+					{#if publication.pdfUrl}
+						<a class="button" href={publication.pdfUrl}>PDF</a>
+					{/if}
+					{#if publication.project}
+						<a href="/work/{publication.project}/"
+							>Related project<span class="visually-hidden">: {publication.projectTitle}</span> →</a
+						>
+					{/if}
+				</p>
+			</section>
 		</li>
 	{/each}
 </ol>
 
 <style>
-	h1 {
-		margin-top: var(--space-5);
-	}
 	.intro {
 		max-width: var(--project-prose-width);
 		margin-bottom: var(--space-4);
@@ -63,7 +62,7 @@
 	.publications {
 		list-style: none;
 		margin: 0;
-		padding: 0 0 var(--space-6);
+		padding: 0;
 		display: grid;
 		gap: var(--space-4);
 	}

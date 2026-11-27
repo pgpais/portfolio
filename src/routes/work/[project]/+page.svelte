@@ -109,9 +109,6 @@
 </article>
 
 <style>
-	article {
-		padding-block: var(--space-4) var(--space-6);
-	}
 	ul {
 		list-style: none;
 		margin: 0;

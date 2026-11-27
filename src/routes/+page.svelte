@@ -61,8 +61,9 @@
 </section>
 
 <style>
+	/* main gives the page its top and bottom space (+layout.svelte). */
 	.intro {
-		padding-block: var(--home-intro-padding);
+		padding-bottom: var(--home-intro-padding);
 	}
 	h1 {
 		font-size: var(--home-title-size);
@@ -95,7 +96,7 @@
 		color: var(--color-text-muted);
 	}
 	.featured {
-		padding-block: var(--space-5);
+		padding-top: var(--space-5);
 	}
 	.grid {
 		list-style: none;
