@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { PAGES } from '$lib/pages';
 	import Seo from '$lib/components/Seo.svelte';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
@@ -36,7 +37,7 @@
 </script>
 
 <Seo
-	title="CV · {data.siteName}"
+	page={PAGES.find((entry) => entry.path === '/cv/')?.label}
 	description={data.description}
 	path="/cv/"
 	siteUrl={data.url}
@@ -54,7 +55,7 @@
 </p>
 
 <AvailabilityBanner availability={data.availability} />
-<p><a href="/contact/?reason=job">Hiring? Get in touch →</a></p>
+<p><a href="/contact/?reason=job">{data.hiringLine}</a></p>
 
 <section aria-labelledby="history-heading">
 	<h2 id="history-heading">History</h2>
@@ -119,7 +120,7 @@
 
 <section class="viewer" aria-labelledby="viewer-heading">
 	<h2 id="viewer-heading">Read the CV</h2>
-	<CvViewer url={CV_PATH} title="CV of {data.siteName}" />
+	<CvViewer url={CV_PATH} title="CV of {data.name}" />
 </section>
 
 <style>

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { PAGES } from '$lib/pages';
 	import Seo from '$lib/components/Seo.svelte';
 	import { authorList } from './research';
 	import type { PageProps } from './$types';
@@ -7,7 +8,7 @@
 </script>
 
 <Seo
-	title="Research · {data.siteName}"
+	page={PAGES.find((entry) => entry.path === '/research/')?.label}
 	description={data.description}
 	path="/research/"
 	siteUrl={data.url}
@@ -31,7 +32,7 @@
 				<p class="award">{publication.award}</p>
 			{/if}
 			<p class="authors">
-				{#each authorList(publication.authors, data.siteName) as author, index (index)}
+				{#each authorList(publication.authors, data.name) as author, index (index)}
 					{#if index > 0}{', '}{/if}{#if author.isSite}<strong>{author.name}</strong
 						>{:else}{author.name}{/if}
 				{/each}

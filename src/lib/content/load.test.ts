@@ -124,7 +124,12 @@ describe('content loading', () => {
 	});
 
 	it('parseSite accepts a research intro', () => {
-		const result = parseSite(siteYaml.replace('research: {}', 'research:\n  intro: An intro.'));
+		const result = parseSite(
+			siteYaml.replace(
+				'  description: Research description.',
+				'  description: Research description.\n  intro: An intro.'
+			)
+		);
 		expect(result.problems).toEqual([]);
 		expect(result.value?.research.intro).toBe('An intro.');
 	});

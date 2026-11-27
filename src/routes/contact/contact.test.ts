@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { emailSubject, formPayload, isCaptchaUnsolved, parseReason, submitResult } from './contact';
+import {
+	emailSubject,
+	findLinkedIn,
+	fromName,
+	formPayload,
+	isCaptchaUnsolved,
+	parseReason,
+	submitResult
+} from './contact';
 
 describe('parseReason', () => {
 	it.each(['freelance', 'job', 'other'])('maps %s through', (value) => {
@@ -20,20 +28,20 @@ describe('formPayload', () => {
 	const base = { name: 'Ana', email: 'a@b.c', message: 'Hi', budget: 'B', timeline: 'T' };
 
 	it('keeps budget and timeline for freelance', () => {
-		const payload = formPayload({ ...base, reason: 'freelance' }, 'key');
+		const payload = formPayload({ ...base, reason: 'freelance' }, 'key', 'x.com');
 		expect(payload.budget).toBe('B');
 		expect(payload.timeline).toBe('T');
 	});
 	it.each(['job', 'other'])('drops budget and timeline for %s', (reason) => {
-		const payload = formPayload({ ...base, reason }, 'key');
+		const payload = formPayload({ ...base, reason }, 'key', 'x.com');
 		expect(payload).not.toHaveProperty('budget');
 		expect(payload).not.toHaveProperty('timeline');
 	});
 	it('adds the access key, subject and sender name', () => {
-		expect(formPayload({ ...base, reason: 'job' }, 'key')).toMatchObject({
+		expect(formPayload({ ...base, reason: 'job' }, 'key', 'www.x.com')).toMatchObject({
 			access_key: 'key',
 			subject: 'Portfolio: Job opportunity from Ana',
-			from_name: 'pgpais.com',
+			from_name: 'www.x.com',
 			name: 'Ana'
 		});
 	});
@@ -63,5 +71,25 @@ describe('isCaptchaUnsolved', () => {
 	});
 	it('is false when there is no widget field', () => {
 		expect(isCaptchaUnsolved({ name: 'Ana' })).toBe(false);
+	});
+});
+
+describe('fromName', () => {
+	it('is the host of the site URL', () => {
+		expect(fromName('https://www.example.com')).toBe('www.example.com');
+	});
+});
+
+describe('findLinkedIn', () => {
+	const github = { label: 'GitHub', url: 'https://github.com/a' };
+
+	it('finds the link by its host, whatever the label', () => {
+		const linkedIn = { label: 'Profile', url: 'https://www.linkedin.com/in/a/' };
+		expect(findLinkedIn([github, linkedIn])).toBe(linkedIn);
+	});
+	it('ignores a LinkedIn label on another host', () => {
+		expect(
+			findLinkedIn([{ label: 'LinkedIn', url: 'https://example.com/linkedin.com' }])
+		).toBeUndefined();
 	});
 });

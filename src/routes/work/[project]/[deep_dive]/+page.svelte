@@ -12,7 +12,7 @@
 </script>
 
 <Seo
-	title="{deepDive.title} · {data.siteName}"
+	page={deepDive.title}
 	description={deepDive.summary}
 	path="/work/{project.slug}/{deepDive.slug}/"
 	siteUrl={data.url}

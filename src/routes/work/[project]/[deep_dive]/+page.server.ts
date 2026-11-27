@@ -1,11 +1,5 @@
 import { error } from '@sveltejs/kit';
-import {
-	getDeepDives,
-	getSite,
-	getSkillLabel,
-	tryGetDeepDive,
-	tryGetProject
-} from '$lib/content/load';
+import { getDeepDives, getSkillLabel, tryGetDeepDive, tryGetProject } from '$lib/content/load';
 import { findContributionIndex } from './deep-dive';
 import type { EntryGenerator, PageServerLoad } from './$types';
 
@@ -18,7 +12,6 @@ export const load: PageServerLoad = ({ params }) => {
 	if (!project || !deepDive) error(404, 'Deep dive not found');
 
 	return {
-		siteName: getSite().name,
 		project: { slug: project.slug, title: project.title, accent: project.accent },
 		deepDive: {
 			slug: deepDive.slug,

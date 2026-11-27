@@ -4,7 +4,7 @@ import type { PageServerLoad } from './$types';
 export const load: PageServerLoad = () => {
 	const skills = getSkills();
 	return {
-		description: getSite().home.positioning,
+		description: getSite().work.description,
 		projects: getProjects().map((project) => ({
 			slug: project.slug,
 			title: project.title,

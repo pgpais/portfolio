@@ -1,14 +1,29 @@
 <script lang="ts">
+	import { page } from '$app/state';
 	import { PAGES } from '$lib/pages';
+	import Seo from './Seo.svelte';
+
+	let {
+		siteName,
+		siteUrl,
+		image,
+		imageAlt
+	}: { siteName: string; siteUrl: string; image: string; imageAlt: string } = $props();
 
 	/** The pages the 404 page links to. */
 	const LINKED = ['/', '/work/', '/contact/', '/freelance/'];
 	const links = PAGES.filter((page) => LINKED.includes(page.path));
 </script>
 
-<svelte:head>
-	<title>Page not found · Pedro Pais</title>
-</svelte:head>
+<Seo
+	page="Not found"
+	description="This page does not exist."
+	path={page.url.pathname}
+	{siteUrl}
+	{siteName}
+	{image}
+	{imageAlt}
+/>
 
 <section>
 	<h1>Page not found</h1>

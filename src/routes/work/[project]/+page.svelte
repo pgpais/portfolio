@@ -20,7 +20,7 @@
 </script>
 
 <Seo
-	title="{project.title} · {data.siteName}"
+	page={project.title}
 	description={project.pitch}
 	path="/work/{project.slug}/"
 	siteUrl={data.url}

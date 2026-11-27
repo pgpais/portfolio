@@ -23,12 +23,14 @@ describe('freelanceStatus', () => {
 	});
 });
 
+const TEMPLATE = 'Projects usually start from €{amount}.';
+
 describe('startingFromText', () => {
 	it('groups thousands', () => {
-		expect(startingFromText(2000)).toBe('Projects usually start from €2,000.');
+		expect(startingFromText(TEMPLATE, 2000)).toBe('Projects usually start from €2,000.');
 	});
 
 	it('has no separator under a thousand', () => {
-		expect(startingFromText(500)).toBe('Projects usually start from €500.');
+		expect(startingFromText(TEMPLATE, 500)).toBe('Projects usually start from €500.');
 	});
 });

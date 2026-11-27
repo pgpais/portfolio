@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { PAGES } from '$lib/pages';
 	import Seo from '$lib/components/Seo.svelte';
 	import { freelanceStatus, startingFromText } from './freelance';
 	import type { PageProps } from './$types';
@@ -7,7 +8,7 @@
 </script>
 
 <Seo
-	title="Freelance · {data.siteName}"
+	page={PAGES.find((entry) => entry.path === '/freelance/')?.label}
 	description={data.description}
 	path="/freelance/"
 	siteUrl={data.url}
@@ -56,9 +57,9 @@
 	{/each}
 </ul>
 
-<p class="starting">{startingFromText(data.startingFrom)}</p>
+<p class="starting">{startingFromText(data.startingFromText, data.startingFrom)}</p>
 <p>
-	<a href="/contact/?reason=freelance">Get in touch →</a>
+	<a href="/contact/?reason=freelance">{data.contactLine}</a>
 </p>
 
 {#if data.testimonials.length > 0}

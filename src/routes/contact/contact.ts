@@ -9,7 +9,18 @@ export type Reason = keyof typeof REASONS;
 /** The Web3Forms endpoint (Decision 0004). */
 export const SUBMIT_URL = 'https://api.web3forms.com/submit';
 
-const FROM_NAME = 'pgpais.com';
+/** The sender name on the emails: the host of the site URL. */
+export function fromName(siteUrl: string): string {
+	return new URL(siteUrl).host;
+}
+
+/** The LinkedIn link, found by its URL host rather than its label. */
+export function findLinkedIn<T extends { url: string }>(links: T[]): T | undefined {
+	return links.find((link) => {
+		const host = new URL(link.url).hostname;
+		return host === 'linkedin.com' || host.endsWith('.linkedin.com');
+	});
+}
 
 /** `?reason=` value to a Reason; anything else is no reason. */
 export function parseReason(value: string | null): Reason | '' {
@@ -23,7 +34,8 @@ export function emailSubject(reason: Reason, name: string): string {
 /** The fields to post: Budget and Timeline only for freelance, plus the key, subject and sender name. */
 export function formPayload(
 	fields: Record<string, string>,
-	accessKey: string
+	accessKey: string,
+	sender: string
 ): Record<string, string> {
 	const payload: Record<string, string> = { ...fields };
 	const reason = parseReason(fields.reason ?? null);
@@ -33,7 +45,7 @@ export function formPayload(
 	}
 	payload.access_key = accessKey;
 	payload.subject = emailSubject(reason === '' ? 'other' : reason, fields.name ?? '');
-	payload.from_name = FROM_NAME;
+	payload.from_name = sender;
 	return payload;
 }
 

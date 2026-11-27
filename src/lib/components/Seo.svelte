@@ -3,11 +3,16 @@
 	export function absoluteUrl(siteUrl: string, path: string): string {
 		return /^https?:\/\//.test(path) ? path : `${siteUrl}${path}`;
 	}
+
+	/** The tab title: "{page} · {name}", or the name alone when there is no page (home). */
+	export function pageTitle(name: string, page?: string): string {
+		return page ? `${page} · ${name}` : name;
+	}
 </script>
 
 <script lang="ts">
 	let {
-		title,
+		page,
 		description,
 		path,
 		siteUrl,
@@ -16,7 +21,7 @@
 		imageAlt,
 		type = 'website'
 	}: {
-		title: string;
+		page?: string;
 		description: string;
 		path: string;
 		siteUrl: string;
@@ -26,6 +31,7 @@
 		type?: 'website' | 'article';
 	} = $props();
 
+	const title = $derived(pageTitle(siteName, page));
 	const url = $derived(absoluteUrl(siteUrl, path));
 </script>
 

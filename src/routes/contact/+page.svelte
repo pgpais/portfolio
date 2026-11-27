@@ -1,10 +1,12 @@
 <script lang="ts">
+	import { PAGES } from '$lib/pages';
 	import Seo from '$lib/components/Seo.svelte';
 	import { page } from '$app/state';
 	import { tick } from 'svelte';
 	import AvailabilityBanner from '$lib/components/AvailabilityBanner.svelte';
 	import {
 		formPayload,
+		fromName,
 		isCaptchaUnsolved,
 		parseReason,
 		REASONS,
@@ -17,7 +19,6 @@
 	const SEND_LABEL = 'Send message';
 	const SENDING_LABEL = 'Sending…';
 	const CAPTCHA_MESSAGE = 'Please complete the captcha, then send again.';
-	const FREELANCE_LINE = 'Hiring for freelance work? See what I offer →';
 
 	let { data }: PageProps = $props();
 
@@ -56,7 +57,7 @@
 			const response = await fetch(SUBMIT_URL, {
 				method: 'POST',
 				headers: { Accept: 'application/json' },
-				body: new URLSearchParams(formPayload(fields, data.contact.formKey))
+				body: new URLSearchParams(formPayload(fields, data.contact.formKey, fromName(data.url)))
 			});
 			result = submitResult(response.status, await response.json().catch(() => null));
 		} catch {
@@ -70,7 +71,7 @@
 </script>
 
 <Seo
-	title="Contact · {data.siteName}"
+	page={PAGES.find((entry) => entry.path === '/contact/')?.label}
 	description={data.description}
 	path="/contact/"
 	siteUrl={data.url}
@@ -174,7 +175,7 @@
 			{#if data.linkedIn}
 				<li><a href={data.linkedIn.url}>{data.linkedIn.label}</a></li>
 			{/if}
-			<li><a href="/freelance/">{FREELANCE_LINE}</a></li>
+			<li><a href="/freelance/">{data.freelanceLine}</a></li>
 		</ul>
 	</aside>
 </div>

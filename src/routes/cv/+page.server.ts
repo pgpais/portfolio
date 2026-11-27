@@ -10,10 +10,10 @@ import type { PageServerLoad } from './$types';
 export const load: PageServerLoad = () => {
 	const site = getSite();
 	return {
-		siteName: site.name,
+		hiringLine: site.cv.hiringLine,
 		bio: site.bio,
 		availability: site.availability,
-		description: site.home.positioning,
+		description: site.cv.description,
 		projects: getProjects().map((project) => ({
 			slug: project.slug,
 			title: project.title,

@@ -65,16 +65,28 @@ availability:
   relocation: true
 bio: A bio.
 home:
+  description: Home description.
   positioning: Programmer
   engines: Godot
   research: Papers
-research: {}
+work:
+  description: Work description.
+research:
+  description: Research description.
+cv:
+  description: CV description.
+  hiringLine: Hiring? Get in touch.
 freelance:
+  description: Freelance description.
   intro: Remote work.
   engagements:
     - { title: Milestones, summary: Fixed scope. }
   startingFrom: 2000
+  startingFromText: Projects start from €{amount}.
+  contactLine: Get in touch.
 contact:
+  description: Contact description.
+  freelanceLine: See what I offer.
   formKey: 11111111-1111-4111-8111-111111111111
   budgets:
     - Under 2000

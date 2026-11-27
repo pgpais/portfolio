@@ -1,11 +1,5 @@
 import { error } from '@sveltejs/kit';
-import {
-	getProjects,
-	getPublications,
-	getSite,
-	getSkillLabel,
-	tryGetProject
-} from '$lib/content/load';
+import { getProjects, getPublications, getSkillLabel, tryGetProject } from '$lib/content/load';
 import { neighbours, relatedResearch } from './project';
 import type { EntryGenerator, PageServerLoad } from './$types';
 
@@ -19,7 +13,6 @@ export const load: PageServerLoad = ({ params }) => {
 	const { previous, next } = neighbours(getProjects(), project.slug);
 
 	return {
-		siteName: getSite().name,
 		project: {
 			slug: project.slug,
 			title: project.title,

@@ -4,6 +4,7 @@ import type { PageServerLoad } from './$types';
 export const load: PageServerLoad = () => {
 	const site = getSite();
 	return {
+		description: site.home.description,
 		lines: {
 			positioning: site.home.positioning,
 			bio: site.bio,

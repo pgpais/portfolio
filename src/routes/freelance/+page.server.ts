@@ -17,10 +17,11 @@ export const load: PageServerLoad = () => {
 	return {
 		intro: site.freelance.intro,
 		availability: site.availability,
-		siteName: site.name,
-		description: site.home.positioning,
+		description: site.freelance.description,
+		contactLine: site.freelance.contactLine,
 		engagements: site.freelance.engagements,
 		startingFrom: site.freelance.startingFrom,
+		startingFromText: site.freelance.startingFromText,
 		services: getServices().map((service) => ({
 			id: service.id,
 			title: service.title,

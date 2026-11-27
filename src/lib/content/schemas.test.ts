@@ -294,6 +294,27 @@ describe('Site schema freelance fields', () => {
 	});
 });
 
+describe('Site page blocks', () => {
+	const base = () => parseYaml(siteYaml) as Record<string, Record<string, unknown>>;
+
+	it.each(['home', 'work', 'research', 'cv', 'freelance', 'contact'])(
+		'refuses a %s block without a description',
+		(block) => {
+			const site = base();
+			delete site[block].description;
+			expect(issues(SiteSchema, site)).toEqual([
+				`${block}.description: Invalid key: Expected "description" but received undefined`
+			]);
+		}
+	);
+
+	it('refuses a startingFromText without {amount}', () => {
+		const site = base();
+		site.freelance.startingFromText = 'Projects start soon.';
+		expect(issues(SiteSchema, site)).toEqual(['freelance.startingFromText: must contain {amount}']);
+	});
+});
+
 describe('Site url', () => {
 	const site = (url?: string) => {
 		const { url: _url, ...rest } = parseYaml(siteYaml) as Record<string, unknown>;

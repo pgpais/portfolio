@@ -112,17 +112,32 @@ const textList = (name: string) =>
 	v.pipe(v.array(text), v.minLength(1, `needs at least one ${name}`));
 
 export const ContactSchema = v.strictObject({
+	description: text,
+	freelanceLine: text,
 	formKey: v.pipe(v.string(), v.uuid('must be a UUID')),
 	budgets: textList('budget'),
 	timelines: textList('timeline')
 });
 
-const HomeSchema = v.strictObject({ positioning: text, engines: text, research: text });
-const ResearchPageSchema = v.strictObject({ intro: v.optional(text) });
+const HomeSchema = v.strictObject({
+	description: text,
+	positioning: text,
+	engines: text,
+	research: text
+});
+const WorkPageSchema = v.strictObject({ description: text });
+const ResearchPageSchema = v.strictObject({ description: text, intro: v.optional(text) });
+const CvPageSchema = v.strictObject({ description: text, hiringLine: text });
 const FreelancePageSchema = v.strictObject({
+	description: text,
 	intro: text,
 	engagements: v.pipe(v.array(EngagementSchema), v.minLength(1, 'needs at least one Engagement')),
-	startingFrom: v.pipe(v.number(), v.integer(), v.minValue(1, 'must be a positive integer'))
+	startingFrom: v.pipe(v.number(), v.integer(), v.minValue(1, 'must be a positive integer')),
+	startingFromText: v.pipe(
+		text,
+		v.check((value) => value.includes('{amount}'), 'must contain {amount}')
+	),
+	contactLine: text
 });
 
 export const SiteSchema = v.strictObject({
@@ -138,7 +153,9 @@ export const SiteSchema = v.strictObject({
 	availability: AvailabilitySchema,
 	bio: text,
 	home: HomeSchema,
+	work: WorkPageSchema,
 	research: ResearchPageSchema,
+	cv: CvPageSchema,
 	freelance: FreelancePageSchema,
 	contact: ContactSchema
 });

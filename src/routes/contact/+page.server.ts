@@ -1,14 +1,16 @@
 import { getSite } from '$lib/content/load';
+import { findLinkedIn } from './contact';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = () => {
 	const site = getSite();
+	const { formKey, budgets, timelines } = site.contact;
 	return {
 		email: site.email,
-		linkedIn: site.links.find((link) => link.label === 'LinkedIn'),
+		linkedIn: findLinkedIn(site.links),
 		availability: site.availability,
-		contact: site.contact,
-		siteName: site.name,
-		description: site.home.positioning
+		contact: { formKey, budgets, timelines },
+		description: site.contact.description,
+		freelanceLine: site.contact.freelanceLine
 	};
 };

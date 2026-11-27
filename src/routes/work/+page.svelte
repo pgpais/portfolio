@@ -1,15 +1,16 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
+	import { PAGES } from '$lib/pages';
 	import Seo from '$lib/components/Seo.svelte';
 	import ProjectCard, { cardRows } from '$lib/components/ProjectCard.svelte';
 	import JamList from '$lib/components/JamList.svelte';
 	import ContributionList from '$lib/components/ContributionList.svelte';
-	import { formatPeriod, TYPE_LABELS } from '$lib/components/labels';
+	import { TYPE_LABELS } from '$lib/components/labels';
 	import { filterWork, tagsInUse } from './filter';
-	import type { PageData } from './$types';
+	import type { PageProps } from './$types';
 
-	let { data }: { data: PageData } = $props();
+	let { data }: PageProps = $props();
 
 	// `?skill=` is read in an effect: prerendering has no search params, so the built HTML is unfiltered.
 	let skillParam: string | null = $state(null);
@@ -40,7 +41,7 @@
 </script>
 
 <Seo
-	title="Work · Pedro Pais"
+	page={PAGES.find((entry) => entry.path === '/work/')?.label}
 	description={data.description}
 	path="/work/"
 	siteUrl={data.url}

@@ -7,8 +7,7 @@ export const load: PageServerLoad = () => {
 	const titles = new Map(getProjects().map((project) => [project.slug, project.title]));
 	return {
 		intro: site.research.intro,
-		siteName: site.name,
-		description: site.home.positioning,
+		description: site.research.description,
 		publications: getPublications().map((publication) => ({
 			id: publication.id,
 			title: publication.title,

@@ -4,9 +4,9 @@
 	import ProjectCard, { cardRows } from '$lib/components/ProjectCard.svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import { jsonLdScript, personJsonLd } from './home';
-	import type { PageData } from './$types';
+	import type { PageProps } from './$types';
 
-	let { data }: { data: PageData } = $props();
+	let { data }: PageProps = $props();
 	const jsonLd = $derived(
 		jsonLdScript(
 			personJsonLd({
@@ -21,8 +21,7 @@
 </script>
 
 <Seo
-	title="Pedro Pais"
-	description={data.lines.positioning}
+	description={data.description}
 	path="/"
 	siteUrl={data.url}
 	siteName={data.name}
