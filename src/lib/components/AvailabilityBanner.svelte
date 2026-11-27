@@ -41,9 +41,9 @@
 <style>
 	.banner {
 		background: var(--color-surface-raised);
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius-card);
-		padding: var(--space-3) var(--card-padding);
+		border: var(--border-width) solid var(--color-border);
+		border-radius: var(--radius);
+		padding: var(--space-3) var(--panel-padding);
 	}
 	p {
 		margin: 0;

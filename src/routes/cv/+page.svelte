@@ -120,13 +120,13 @@
 
 <style>
 	.bio {
-		max-width: var(--project-prose-width);
+		max-width: var(--prose-width);
 	}
 	.button {
 		display: inline-block;
 		color: var(--color-text);
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius-card);
+		border: var(--border-width) solid var(--color-border);
+		border-radius: var(--radius);
 		padding: var(--space-1) var(--space-2);
 		text-decoration: none;
 	}
@@ -146,16 +146,16 @@
 		font-size: var(--step--1);
 		color: var(--color-text);
 		background: transparent;
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius-card);
+		border: var(--border-width) solid var(--color-border);
+		border-radius: var(--radius);
 		padding: var(--space-1) var(--space-2);
 		cursor: pointer;
 		white-space: nowrap;
 	}
 	button[aria-pressed='true'] {
-		background: var(--color-accent);
-		color: var(--color-on-accent);
-		border-color: var(--color-accent);
+		background: var(--color-link);
+		color: var(--color-on-link);
+		border-color: var(--color-link);
 	}
 	h3 {
 		font-size: var(--step-1);
@@ -169,12 +169,12 @@
 		gap: var(--space-3);
 	}
 	.rows li {
-		border-left: var(--project-accent-bar) solid var(--color-border);
+		border-left: var(--bar-width) solid var(--color-border);
 		padding-left: var(--space-3);
 	}
 	/* Projects carry the accent bar, Timeline entries the neutral one. */
 	.rows li.project {
-		border-left-color: var(--color-accent);
+		border-left-color: var(--color-link);
 	}
 	.row-title {
 		font-size: var(--step-0);

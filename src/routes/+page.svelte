@@ -64,7 +64,7 @@
 	}
 	.positioning {
 		margin: 0 0 var(--space-3);
-		font-size: var(--home-tagline-size);
+		font-size: var(--home-positioning-size);
 	}
 	.bio {
 		margin: 0 0 var(--space-3);

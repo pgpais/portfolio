@@ -31,7 +31,7 @@
 <style>
 	.footer {
 		margin-top: var(--space-6);
-		border-top: 1px solid var(--color-border);
+		border-top: var(--border-width) solid var(--color-border);
 		padding-block: var(--space-4);
 		font-size: var(--step--1);
 	}

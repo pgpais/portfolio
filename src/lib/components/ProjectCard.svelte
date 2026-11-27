@@ -101,9 +101,9 @@
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: 0;
 		background: var(--color-surface);
-		border: 1px solid var(--color-border);
-		border-top: var(--card-accent-width) solid var(--project-accent);
-		border-radius: var(--radius-card);
+		border: var(--border-width) solid var(--color-border);
+		border-top: var(--bar-width) solid var(--project-accent);
+		border-radius: var(--radius);
 		overflow: hidden;
 		transition: background var(--duration-fade);
 	}
@@ -135,9 +135,9 @@
 		grid-template-rows: subgrid;
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: 0;
-		margin-inline: var(--card-padding);
-		padding: var(--space-2) 0 var(--card-padding);
-		border-top: 1px solid var(--color-border);
+		margin-inline: var(--panel-padding);
+		padding: var(--space-2) 0 var(--panel-padding);
+		border-top: var(--border-width) solid var(--color-border);
 	}
 	.cover {
 		grid-row: 1;
@@ -154,7 +154,7 @@
 	/* The summary is row 2; its height is the tallest card's in the row. Longer text is clamped. */
 	.body {
 		grid-row: 2;
-		padding: var(--card-padding);
+		padding: var(--panel-padding);
 	}
 	/* The title and the status label share a line; the label keeps its width and the title takes the rest. */
 	.heading {

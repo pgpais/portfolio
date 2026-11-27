@@ -60,10 +60,10 @@
 
 <style>
 	article {
-		max-width: var(--project-prose-width);
+		max-width: var(--prose-width);
 	}
 	header {
-		border-left: var(--project-accent-bar) solid var(--project-accent);
+		border-left: var(--bar-width) solid var(--project-accent);
 		padding-left: var(--space-3);
 		margin-bottom: var(--space-5);
 	}
@@ -81,7 +81,7 @@
 		margin: 0 0 var(--space-2);
 	}
 	.back {
-		border-top: 1px solid var(--color-border);
+		border-top: var(--border-width) solid var(--color-border);
 		padding-top: var(--space-4);
 		margin-top: var(--space-5);
 	}

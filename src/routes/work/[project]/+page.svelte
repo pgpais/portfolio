@@ -105,8 +105,8 @@
 	}
 	.hero {
 		aspect-ratio: var(--hero-ratio);
-		border-radius: var(--radius-card);
-		border-bottom: var(--project-accent-bar) solid var(--project-accent);
+		border-radius: var(--radius);
+		border-bottom: var(--bar-width) solid var(--project-accent);
 		overflow: hidden;
 		background: var(--color-surface);
 		view-transition-name: var(--cover-name);
@@ -153,7 +153,7 @@
 		margin-bottom: var(--space-5);
 	}
 	.description {
-		max-width: var(--project-prose-width);
+		max-width: var(--prose-width);
 	}
 	.research {
 		display: grid;
@@ -163,7 +163,7 @@
 		display: flex;
 		justify-content: space-between;
 		gap: var(--space-3);
-		border-top: 1px solid var(--color-border);
+		border-top: var(--border-width) solid var(--color-border);
 		padding-top: var(--space-4);
 	}
 	.pager a {

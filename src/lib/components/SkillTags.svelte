@@ -42,8 +42,8 @@
 		color: var(--color-text-muted);
 	}
 	li {
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius-card);
+		border: var(--border-width) solid var(--color-border);
+		border-radius: var(--radius);
 		padding: 0 var(--space-2);
 	}
 	a {

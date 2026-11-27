@@ -1,5 +1,5 @@
 /*
- * Design tokens (Decision 0015). Every colour, size and duration is a custom property here.
+ * Design tokens (Decisions 0024 and 0028). Every colour, size and duration is a custom property here.
  * Dark neutral is the default on :root, whatever the OS setting. Light neutral applies only
  * under [data-theme='light'], when the visitor picks it.
  */
@@ -16,6 +16,12 @@
 :root {
 	color-scheme: dark;
 
+	/*
+	 * Shared tokens
+	 * The one breakpoint is 40rem: narrow is (width < 40rem), wide is (width >= 40rem).
+	 * Media queries cannot read custom properties, so each one writes the value out.
+	 */
+
 	/* Spacing steps (4, 8, 16, 24, 40, 64 px) */
 	--space-1: 4px;
 	--space-2: 8px;
@@ -31,7 +37,6 @@
 	--step-2: 1.5625rem;
 	--step-3: 1.953rem;
 	--step-4: 2.441rem;
-	--step-5: 3.052rem;
 
 	/* Fonts: body is the system stack; headings use --font-display */
 	--font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
@@ -40,9 +45,15 @@
 	--line-height-heading: 1.2;
 
 	/* Shape and layout */
-	--radius-card: 8px;
+	--radius: 8px; /* corner radius of cards, panels, inputs and buttons */
 	--max-width: 80rem;
 	--page-gutter: var(--space-3);
+	--prose-width: 44rem; /* line length of running text and forms */
+	--panel-padding: var(--space-3); /* inline padding of cards, the Availability banner and status panels */
+
+	/* Borders */
+	--border-width: 1px; /* every hairline border */
+	--bar-width: 4px; /* coloured bars: a card's top bar, a left-bar entry, the Project hero's bottom bar */
 
 	/* Motion */
 	--duration-fade: 150ms;
@@ -52,32 +63,37 @@
 	--focus-ring-width: 3px;
 	--focus-ring-offset: 2px;
 
-	/* Cards */
-	--card-cover-ratio: 16 / 9;
-	--card-gap: var(--space-4);
-	--card-padding: var(--space-3);
-	--card-accent-width: 4px; /* Project accent bar on top of a card */
-	/* Narrowest a project card column gets before the grid drops a column, so the meta line fits.*/
-	--card-min-width: 22rem;
+	/* Disabled controls */
+	--disabled-opacity: 0.7;
 
 	/* Skip link: offset from the top-left corner when focused, and its padding */
 	--skip-link-offset: var(--space-2);
 	--skip-link-padding: var(--space-2);
 
-	/* Page tokens: hero and gallery (project page) */
-	--hero-ratio: 21 / 9; /* project hero image aspect ratio */
-	--gallery-thumb-size: 12rem; /* gallery thumbnail size */
+	/* Viewer: the Gallery's dialog */
+	--viewer-max-width: 90vw; /* widest the dialog gets, capped by --max-width */
+	--viewer-max-height: 90vh; /* tallest the dialog gets */
+	--viewer-caption-room: 6rem; /* height kept free in the dialog for the close button and padding */
 
-	/* Page tokens: project page */
-	--facts-gap: var(--space-3); /* spacing between facts in the facts row */
-	--project-accent-bar: 4px; /* thickness of the accent colour bar */
-	--project-prose-width: 44rem; /* line length of the description */
+	/* Cards */
+	--card-cover-ratio: 16 / 9;
+	--card-gap: var(--space-4);
+	/* Narrowest a project card column gets before the grid drops a column, so the meta line fits.*/
+	--card-min-width: 22rem;
 
 	/* Page tokens: home */
 	--home-title-size: var(--step-4); /* the name (h1) */
-	--home-tagline-size: var(--step-2); /* positioning tagline under the name */
+	--home-positioning-size: var(--step-2); /* positioning line under the name */
 	--home-slide-distance: var(--space-3); /* first-load slide-up offset of the name */
 	--home-intro-padding: var(--space-5); /* space around the intro lines */
+
+	/* Page tokens: project page */
+	--hero-ratio: 21 / 9; /* project hero image aspect ratio */
+	--gallery-thumb-size: 12rem; /* gallery thumbnail size */
+	--facts-gap: var(--space-3); /* spacing between facts in the facts row */
+
+	/* Page tokens: contact */
+	--contact-aside-width: 16rem; /* width of the side column from the breakpoint up */
 
 	/* Page tokens: CV */
 	--cv-viewer-height: 90vh; /* height of the embedded CV PDF */
@@ -89,9 +105,8 @@
 	--color-text: #ececec;
 	--color-text-muted: #a3a3a3;
 	--color-border: #3a3a3a;
-	--color-link: #8ab4ff;
-	--color-accent: #8ab4ff;
-	--color-on-accent: #0b0b0b;
+	--color-link: #8ab4ff; /* links, buttons and pressed toggles */
+	--color-on-link: #0b0b0b; /* text on a --color-link fill */
 	--color-focus: #ffd24a;
 }
 
@@ -105,8 +120,7 @@
 	--color-text-muted: #595959;
 	--color-border: #d4d4d4;
 	--color-link: #0b57d0;
-	--color-accent: #0b57d0;
-	--color-on-accent: #ffffff;
+	--color-on-link: #ffffff;
 	--color-focus: #8a5a00;
 }
 
@@ -126,6 +140,18 @@ h3,
 h4 {
 	font-family: var(--font-display);
 	line-height: var(--line-height-heading);
+}
+
+h1 {
+	font-size: var(--step-4);
+}
+
+h2 {
+	font-size: var(--step-3);
+}
+
+h3 {
+	font-size: var(--step-2);
 }
 
 /* Global rules */

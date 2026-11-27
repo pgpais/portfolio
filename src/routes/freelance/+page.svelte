@@ -90,7 +90,7 @@
 
 <style>
 	.intro {
-		max-width: var(--project-prose-width);
+		max-width: var(--prose-width);
 		margin-bottom: var(--space-2);
 	}
 	.status {
@@ -119,7 +119,7 @@
 	.services > li,
 	.engagements > li,
 	figure {
-		border-left: var(--project-accent-bar) solid var(--color-border);
+		border-left: var(--bar-width) solid var(--color-border);
 		padding-left: var(--space-3);
 	}
 	.proof {

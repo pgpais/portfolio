@@ -91,8 +91,8 @@
 		width: 100%;
 		aspect-ratio: var(--card-cover-ratio);
 		padding: 0;
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius-card);
+		border: var(--border-width) solid var(--color-border);
+		border-radius: var(--radius);
 		background: var(--color-surface);
 		overflow: hidden;
 		cursor: zoom-in;
@@ -109,11 +109,11 @@
 	}
 	dialog {
 		cursor: pointer; /* the backdrop closes it; content resets the cursor below */
-		max-width: min(90vw, var(--max-width));
-		max-height: 90vh;
+		max-width: min(var(--viewer-max-width), var(--max-width));
+		max-height: var(--viewer-max-height);
 		padding: var(--space-3);
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius-card);
+		border: var(--border-width) solid var(--color-border);
+		border-radius: var(--radius);
 		background: var(--color-surface-raised);
 		color: var(--color-text);
 	}
@@ -123,7 +123,7 @@
 	dialog :global(img) {
 		display: block;
 		max-width: 100%;
-		max-height: calc(90vh - 6rem);
+		max-height: calc(var(--viewer-max-height) - var(--viewer-caption-room));
 		margin-inline: auto;
 	}
 	.close {
@@ -132,8 +132,8 @@
 		padding: var(--space-2) var(--space-3);
 		background: var(--color-surface);
 		color: var(--color-text);
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius-card);
+		border: var(--border-width) solid var(--color-border);
+		border-radius: var(--radius);
 		font: inherit;
 		cursor: pointer;
 	}

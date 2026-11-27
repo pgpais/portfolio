@@ -35,7 +35,7 @@
 		gap: var(--space-3);
 	}
 	.contributions > li {
-		border-left: var(--project-accent-bar) solid var(--project-accent);
+		border-left: var(--bar-width) solid var(--project-accent);
 		padding-left: var(--space-3);
 	}
 	.contributions p {

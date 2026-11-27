@@ -57,7 +57,7 @@
 
 <style>
 	.intro {
-		max-width: var(--project-prose-width);
+		max-width: var(--prose-width);
 		margin-bottom: var(--space-4);
 	}
 	.publications {
@@ -68,7 +68,7 @@
 		gap: var(--space-4);
 	}
 	li {
-		border-left: var(--project-accent-bar) solid var(--color-border);
+		border-left: var(--bar-width) solid var(--color-border);
 		padding-left: var(--space-3);
 	}
 	h2 {
@@ -84,9 +84,9 @@
 	.award {
 		display: inline-block;
 		font-size: var(--step--1);
-		background: var(--color-accent);
-		color: var(--color-on-accent);
-		border-radius: var(--radius-card);
+		background: var(--color-link);
+		color: var(--color-on-link);
+		border-radius: var(--radius);
 		padding: 0 var(--space-2);
 	}
 	.actions {
@@ -98,8 +98,8 @@
 	.actions :global(.button) {
 		font-size: var(--step--1);
 		color: var(--color-text);
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius-card);
+		border: var(--border-width) solid var(--color-border);
+		border-radius: var(--radius);
 		padding: var(--space-1) var(--space-2);
 		text-decoration: none;
 	}

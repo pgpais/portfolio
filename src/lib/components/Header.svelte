@@ -64,7 +64,7 @@
 
 <style>
 	.header {
-		border-bottom: 1px solid var(--color-border);
+		border-bottom: var(--border-width) solid var(--color-border);
 		padding-block: var(--space-3);
 	}
 	.row {
@@ -105,13 +105,13 @@
 		padding: var(--space-1) var(--space-2);
 		background: transparent;
 		color: var(--color-text);
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius-card);
+		border: var(--border-width) solid var(--color-border);
+		border-radius: var(--radius);
 		font: inherit;
 		font-size: var(--step--1);
 		cursor: pointer;
 	}
-	@media (max-width: 40rem) {
+	@media (width < 40rem) {
 		.row {
 			flex-wrap: wrap;
 		}

@@ -117,16 +117,16 @@
 		font-size: var(--step--1);
 		color: var(--color-text);
 		background: transparent;
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius-card);
+		border: var(--border-width) solid var(--color-border);
+		border-radius: var(--radius);
 		padding: var(--space-1) var(--space-2);
 		cursor: pointer;
 		white-space: nowrap;
 	}
 	button[aria-pressed='true'] {
-		background: var(--color-accent);
-		color: var(--color-on-accent);
-		border-color: var(--color-accent);
+		background: var(--color-link);
+		color: var(--color-on-link);
+		border-color: var(--color-link);
 	}
 	.clear {
 		border: none;

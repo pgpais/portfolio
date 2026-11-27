@@ -16,8 +16,8 @@
 	.open {
 		margin: 0;
 	}
-	/* From 40rem (the Header's breakpoint) the PDF is embedded, with its link inside as fallback; below, only the link. */
-	@media (min-width: 40rem) {
+	/* From the breakpoint (40rem, see tokens.css) the PDF is embedded, with its link inside as fallback; below, only the link. */
+	@media (width >= 40rem) {
 		object {
 			display: block;
 		}
