@@ -126,7 +126,7 @@ export function checkReferences(
 	return problems;
 }
 
-/** Checks that each file the content names has a type the site serves. */
+/** Checks that each file the content names has a type the site serves, and that `media` does not repeat the cover. */
 export function checkFiles(content: Content): Problem[] {
 	const problems: Problem[] = [];
 	for (const project of content.projects) {
@@ -137,10 +137,11 @@ export function checkFiles(content: Content): Problem[] {
 			);
 		}
 		project.media.forEach((media, i) => {
-			if (mediaType(media.src) !== media.kind) {
-				problems.push(
-					`${file}: media.${i}.src: .${extensionOf(media.src)} is not a served ${media.kind} type`
-				);
+			if (!mediaType(media.src)) {
+				problems.push(`${file}: media.${i}.src: .${extensionOf(media.src)} is not a served type`);
+			}
+			if (media.src === project.cover.src) {
+				problems.push(`${file}: media.${i}.src: the cover is added to the gallery automatically`);
 			}
 		});
 	}

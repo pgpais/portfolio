@@ -5,7 +5,7 @@
 	import ProjectCard, { cardRows } from '$lib/components/ProjectCard.svelte';
 	import JamList from '$lib/components/JamList.svelte';
 	import ContributionList from '$lib/components/ContributionList.svelte';
-	import { formatPeriod, KIND_LABELS } from '$lib/components/labels';
+	import { formatPeriod, TYPE_LABELS } from '$lib/components/labels';
 	import { filterWork, tagsInUse } from './filter';
 	import type { PageData } from './$types';
 
@@ -81,7 +81,7 @@
 	<ul class="grid" style:--card-rows={rows}>
 		{#each work.projects as { project, contributions } (project.slug)}
 			<li>
-				<p class="kind">{KIND_LABELS[project.kind]}</p>
+				<p class="type">{TYPE_LABELS[project.type]}</p>
 				{#snippet matching()}
 					<ContributionList
 						{contributions}
@@ -175,7 +175,7 @@
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: 0;
 	}
-	.kind {
+	.type {
 		margin: 0 0 var(--space-1);
 		font-size: var(--step--1);
 		color: var(--color-text-muted);

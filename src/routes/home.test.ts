@@ -4,7 +4,7 @@ import { jsonLdScript, personJsonLd } from './home';
 const site = {
 	name: 'Ada Lovelace',
 	url: 'https://ada.example',
-	positioning: 'Gameplay programmer',
+	home: { positioning: 'Gameplay programmer' },
 	links: [
 		{ label: 'GitHub', url: 'https://github.com/ada' },
 		{ label: 'LinkedIn', url: 'https://linkedin.com/in/ada' }

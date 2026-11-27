@@ -1,10 +1,5 @@
 name: Pedro Pais
 url: https://www.pgpais.com
-positioning: 'Gameplay & multiplayer programmer for co-op games'
-engines: Godot · C# · Unity
-research: "CHI '23 Best Paper · CHI & CSCW author"
-researchIntro: 'DRAFT: My research looks at cooperative and asymmetric game design, accessibility for blind and low-vision players, and how families play together.'
-bio: Game developer specialised in cooperative and asymmetric play. Experienced in Unity and Godot with published research on game design and accessibility at top-tier conferences. Skilled in bridging technical development and design to create engaging multiplayer experiences.
 email: pgpaisdev@gmail.com
 links:
   - label: GitHub
@@ -15,15 +10,23 @@ availability:
   jobs: open
   freelance: available
   relocation: true
-freelanceIntro: 'DRAFT: I take on freelance work remotely, in CET/WET time zones. If you need help with anything else, even outside these Services, get in touch.'
-engagements:
-  - title: 'DRAFT: Fixed-scope milestones'
-    summary: 'DRAFT: A defined piece of work, paid per milestone.'
-  - title: 'DRAFT: Day-rate contract'
-    summary: 'DRAFT: Full or part time, paid by the day.'
-  - title: 'DRAFT: Short paid consultation'
-    summary: 'DRAFT: A paid session to review your design or code. No equity-only or revenue-share deals.'
-startingFrom: 2000 # DRAFT
+bio: Game developer specialised in cooperative and asymmetric play. Experienced in Unity and Godot with published research on game design and accessibility at top-tier conferences. Skilled in bridging technical development and design to create engaging multiplayer experiences.
+home:
+  positioning: 'Gameplay & multiplayer programmer for co-op games'
+  engines: Godot · C# · Unity
+  research: "CHI '23 Best Paper · CHI & CSCW author"
+research:
+  intro: 'DRAFT: My research looks at cooperative and asymmetric game design, accessibility for blind and low-vision players, and how families play together.'
+freelance:
+  intro: 'DRAFT: I take on freelance work remotely, in CET/WET time zones. If you need help with anything else, even outside these Services, get in touch.'
+  engagements:
+    - title: 'DRAFT: Fixed-scope milestones'
+      summary: 'DRAFT: A defined piece of work, paid per milestone.'
+    - title: 'DRAFT: Day-rate contract'
+      summary: 'DRAFT: Full or part time, paid by the day.'
+    - title: 'DRAFT: Short paid consultation'
+      summary: 'DRAFT: A paid session to review your design or code. No equity-only or revenue-share deals.'
+  startingFrom: 2000 # DRAFT
 contact:
   formKey: 9278f314-08db-475f-a7f6-297c5d0bdeca
   budgets:

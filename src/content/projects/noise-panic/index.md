@@ -4,7 +4,7 @@ pitch: "A cooperative 3D roguelike built in Godot, featuring asymmetric gameplay
 status: discontinued
 featured: false
 order: 4
-kind: game
+type: game
 role: "Lead Programmer"
 accent: '#ff69b4'  # DRAFT
 teamSize: 1  # DRAFT
@@ -22,12 +22,8 @@ skills:
 cover:
   src: media/in-editor.png
   alt: "DRAFT: In Editor Screenshot"
-media:
-  - src: media/in-editor.png
-    alt: "DRAFT: In Editor Screenshot"
-    kind: image
+media: []
 links: []
-outcome: 'DRAFT: outcome not written yet.'
 contributions:
   - text: "Designing interlinked asymmetric roles: ship crew and surface explorers"
     skills: [game-design, gameplay-programming]  # DRAFT

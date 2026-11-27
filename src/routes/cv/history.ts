@@ -1,10 +1,13 @@
 import { newestFirst } from '$lib/content/paths';
 import type { Project, TimelineEntry } from '$lib/content/schemas';
 
-export type HistoryProject = Pick<Project, 'slug' | 'title' | 'pitch' | 'role' | 'period' | 'kind'>;
+/** The Project's `type` is `projectType` here, since `type` tells a Project from a Timeline entry. */
+export type HistoryProject = Pick<Project, 'slug' | 'title' | 'pitch' | 'role' | 'period'> & {
+	projectType: Project['type'];
+};
 export type HistoryTimelineEntry = Pick<
 	TimelineEntry,
-	'id' | 'title' | 'organisation' | 'kind' | 'period' | 'summary'
+	'id' | 'title' | 'organisation' | 'category' | 'period' | 'summary'
 >;
 
 export type HistoryItem =
@@ -21,8 +24,8 @@ export function parseOrder(value: string | null): HistoryOrder {
 
 /**
  * The History on `/cv` (Decision 0018). Highlights: Projects (in the given `/work` order), then
- * Timeline entries as Roles (in the given newest-first order); an empty group is left out.
- * Chronological: one group with no heading, both kinds mixed, newest `period.start` year first; on a
+ * Timeline entries as Experience (in the given newest-first order); an empty group is left out.
+ * Chronological: one group with no heading, both types mixed, newest `period.start` year first; on a
  * tie a Project comes before a Timeline entry, and each source keeps its given order.
  */
 export function history(
@@ -45,7 +48,7 @@ export function history(
 			items: projects.map((project) => ({ type: 'project' as const, ...project }))
 		},
 		{
-			heading: 'Roles',
+			heading: 'Experience',
 			items: timeline.map((entry) => ({ type: 'timeline' as const, ...entry }))
 		}
 	];

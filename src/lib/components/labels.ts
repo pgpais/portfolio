@@ -26,13 +26,13 @@ export const STATUS_LABELS: Record<Project['status'], string> = {
 	discontinued: 'Discontinued'
 };
 
-export const KIND_LABELS: Record<Project['kind'], string> = {
+export const TYPE_LABELS: Record<Project['type'], string> = {
 	game: 'Game',
 	tool: 'Tool',
 	'research-software': 'Research software'
 };
 
-export const TIMELINE_KIND_LABELS: Record<TimelineEntry['kind'], string> = {
+export const CATEGORY_LABELS: Record<TimelineEntry['category'], string> = {
 	phd: 'PhD',
 	scholarship: 'Scholarship',
 	teaching: 'Teaching',

@@ -262,23 +262,35 @@ describe('checkFiles', () => {
 		]);
 	});
 
-	it('reports a media extension that does not match its kind', () => {
+	it('reports a media extension the site does not serve', () => {
 		const projects = [
 			project('fixture-game', {
 				featured: true,
 				media: [
-					{ src: 'media/a.png', alt: 'A', kind: 'image' },
-					{ src: 'media/b.mp4', alt: 'B', kind: 'video' },
-					{ src: 'media/c.gif', alt: 'C', kind: 'image' },
-					{ src: 'media/d.mp4', alt: 'D', kind: 'image' },
-					{ src: 'media/e.png', alt: 'E', kind: 'video' }
+					{ src: 'media/a.png', alt: 'A' },
+					{ src: 'media/b.mp4', alt: 'B' },
+					{ src: 'media/c.gif', alt: 'C' }
 				]
 			})
 		];
 		expect(checkFiles(content({ projects }))).toEqual([
-			`${PROJECT_FILE}: media.2.src: .gif is not a served image type`,
-			`${PROJECT_FILE}: media.3.src: .mp4 is not a served image type`,
-			`${PROJECT_FILE}: media.4.src: .png is not a served video type`
+			`${PROJECT_FILE}: media.2.src: .gif is not a served type`
+		]);
+	});
+
+	it('reports a media entry equal to the cover', () => {
+		const projects = [
+			project('fixture-game', {
+				featured: true,
+				cover: { src: 'media/cover.jpg', alt: 'Cover' },
+				media: [
+					{ src: 'media/shot.png', alt: 'Shot' },
+					{ src: 'media/cover.jpg', alt: 'Cover' }
+				]
+			})
+		];
+		expect(checkFiles(content({ projects }))).toEqual([
+			`${PROJECT_FILE}: media.1.src: the cover is added to the gallery automatically`
 		]);
 	});
 

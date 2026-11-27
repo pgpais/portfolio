@@ -38,11 +38,7 @@ const mediaSrc = v.pipe(
 );
 
 export const CoverSchema = v.strictObject({ src: mediaSrc, alt: text });
-export const MediaSchema = v.strictObject({
-	src: mediaSrc,
-	alt: text,
-	kind: v.picklist(['image', 'video'], 'must be image or video')
-});
+export const MediaSchema = v.strictObject({ src: mediaSrc, alt: text });
 
 const skillList = v.pipe(v.array(KebabIdSchema), v.minLength(1, 'needs at least one Skill tag'));
 
@@ -61,7 +57,7 @@ export const ProjectSchema = v.strictObject({
 	),
 	featured: v.boolean(),
 	order: v.number(),
-	kind: v.picklist(
+	type: v.picklist(
 		['game', 'tool', 'research-software'],
 		'must be game, tool or research-software'
 	),
@@ -73,7 +69,7 @@ export const ProjectSchema = v.strictObject({
 	cover: CoverSchema,
 	media: v.array(MediaSchema),
 	links: v.array(LinkSchema),
-	outcome: text,
+	outcome: v.optional(text),
 	contributions: v.pipe(
 		v.array(ContributionSchema),
 		v.minLength(1, 'needs at least one Contribution')
@@ -121,6 +117,14 @@ export const ContactSchema = v.strictObject({
 	timelines: textList('timeline')
 });
 
+const HomeSchema = v.strictObject({ positioning: text, engines: text, research: text });
+const ResearchPageSchema = v.strictObject({ intro: v.optional(text) });
+const FreelancePageSchema = v.strictObject({
+	intro: text,
+	engagements: v.pipe(v.array(EngagementSchema), v.minLength(1, 'needs at least one Engagement')),
+	startingFrom: v.pipe(v.number(), v.integer(), v.minValue(1, 'must be a positive integer'))
+});
+
 export const SiteSchema = v.strictObject({
 	name: text,
 	url: v.pipe(
@@ -129,17 +133,13 @@ export const SiteSchema = v.strictObject({
 		v.startsWith('https:', 'must be an https: URL'),
 		v.check((value) => !value.endsWith('/'), 'must not end with /')
 	),
-	positioning: text,
-	engines: text,
-	research: text,
-	researchIntro: v.optional(text),
-	bio: text,
 	email: v.pipe(v.string(), v.email('must be an email address')),
 	links: v.array(LinkSchema),
 	availability: AvailabilitySchema,
-	freelanceIntro: text,
-	engagements: v.pipe(v.array(EngagementSchema), v.minLength(1, 'needs at least one Engagement')),
-	startingFrom: v.pipe(v.number(), v.integer(), v.minValue(1, 'must be a positive integer')),
+	bio: text,
+	home: HomeSchema,
+	research: ResearchPageSchema,
+	freelance: FreelancePageSchema,
 	contact: ContactSchema
 });
 
@@ -186,7 +186,7 @@ export const TimelineEntrySchema = v.strictObject({
 	id: KebabIdSchema,
 	title: text,
 	organisation: text,
-	kind: v.picklist(
+	category: v.picklist(
 		['phd', 'scholarship', 'teaching', 'student-group', 'education'],
 		'must be phd, scholarship, teaching, student-group or education'
 	),
@@ -211,7 +211,7 @@ export const ServicesSchema = v.pipe(
 export const TestimonialSchema = v.strictObject({
 	quote: text,
 	author: text,
-	role: text,
+	authorRole: text,
 	project: v.optional(KebabIdSchema)
 });
 export const TestimonialsSchema = v.array(TestimonialSchema);

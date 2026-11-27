@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatDate, formatMonth, formatPeriod, KIND_LABELS, STATUS_LABELS } from './labels';
+import { formatDate, formatMonth, formatPeriod, TYPE_LABELS, STATUS_LABELS } from './labels';
 
 describe('labels', () => {
 	it('formatMonth writes the short month and year', () => {
@@ -23,8 +23,8 @@ describe('labels', () => {
 		expect(formatDate('2026-03-04')).toBe('4 Mar 2026');
 	});
 
-	it('status and kind labels are readable', () => {
+	it('status and type labels are readable', () => {
 		expect(STATUS_LABELS['in-development']).toBe('In development');
-		expect(KIND_LABELS['research-software']).toBe('Research software');
+		expect(TYPE_LABELS['research-software']).toBe('Research software');
 	});
 });

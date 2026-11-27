@@ -4,7 +4,7 @@ pitch: Physics based co-op puzzle game with precision inputs and at times infuri
 status: in-development
 featured: true
 order: 1
-kind: game
+type: game
 role: Lead Programmer
 accent: '#7b68ee'
 teamSize: 5

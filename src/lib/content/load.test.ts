@@ -116,21 +116,21 @@ describe('content loading', () => {
 	});
 
 	it('parseSite requires bio, engines and research', () => {
-		const text = siteYaml.replace(/^(bio|engines|research):.*\n/gm, '');
+		const text = siteYaml.replace(/^(bio:.*\n|  (engines|research):.*\n)/gm, '');
 		const fields = parseSite(text).problems.map((problem) => problem.split(': ')[1]);
-		expect(fields).toEqual(expect.arrayContaining(['bio', 'engines', 'research']));
+		expect(fields).toEqual(expect.arrayContaining(['bio', 'home.engines', 'home.research']));
 	});
 
-	it('parseSite accepts a researchIntro', () => {
-		const result = parseSite(siteYaml.replace(/^(research:.*\n)/m, '$1researchIntro: An intro.\n'));
+	it('parseSite accepts a research intro', () => {
+		const result = parseSite(siteYaml.replace('research: {}', 'research:\n  intro: An intro.'));
 		expect(result.problems).toEqual([]);
-		expect(result.value?.researchIntro).toBe('An intro.');
+		expect(result.value?.research.intro).toBe('An intro.');
 	});
 
-	it('parseSite accepts a site without researchIntro', () => {
+	it('parseSite accepts a site without a research intro', () => {
 		const result = parseSite(siteYaml);
 		expect(result.problems).toEqual([]);
-		expect(result.value?.researchIntro).toBeUndefined();
+		expect(result.value?.research.intro).toBeUndefined();
 	});
 
 	it('parseSite refuses non-https links', () => {
@@ -156,8 +156,8 @@ describe('content loading', () => {
 		expect(parsePublications('- { id: Bad }').problems).toContain(
 			'src/content/publications.yaml: 0.id: must be a kebab-case id'
 		);
-		expect(parseTimeline('- { id: ok, kind: job }').problems).toContain(
-			'src/content/timeline.yaml: 0.kind: must be phd, scholarship, teaching, student-group or education'
+		expect(parseTimeline('- { id: ok, category: job }').problems).toContain(
+			'src/content/timeline.yaml: 0.category: must be phd, scholarship, teaching, student-group or education'
 		);
 	});
 
@@ -169,8 +169,8 @@ describe('content loading', () => {
 - { id: new, title: T, venue: V, year: "2024", authors: [A], doi: "https://doi.org/2" }
 `.replace('2020,', '"2020",'),
 				timeline: `
-- { id: a, title: T, organisation: O, kind: phd, period: { start: "2019", end: "2020" }, summary: S }
-- { id: b, title: T, organisation: O, kind: teaching, period: { start: "2022", end: current }, summary: S }
+- { id: a, title: T, organisation: O, category: phd, period: { start: "2019", end: "2020" }, summary: S }
+- { id: b, title: T, organisation: O, category: teaching, period: { start: "2022", end: current }, summary: S }
 `
 			})
 		);

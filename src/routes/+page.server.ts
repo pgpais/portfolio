@@ -5,10 +5,10 @@ export const load: PageServerLoad = () => {
 	const site = getSite();
 	return {
 		lines: {
-			positioning: site.positioning,
+			positioning: site.home.positioning,
 			bio: site.bio,
-			engines: site.engines,
-			research: site.research
+			engines: site.home.engines,
+			research: site.home.research
 		},
 		availability: site.availability,
 		projects: getFeaturedProjects().map((project) => ({

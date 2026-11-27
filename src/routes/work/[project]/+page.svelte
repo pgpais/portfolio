@@ -3,7 +3,7 @@
 	import Gallery from '$lib/components/Gallery.svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import SkillTags from '$lib/components/SkillTags.svelte';
-	import { formatPeriod, KIND_LABELS, STATUS_LABELS } from '$lib/components/labels';
+	import { formatPeriod, TYPE_LABELS, STATUS_LABELS } from '$lib/components/labels';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -15,7 +15,7 @@
 		`Team of ${project.teamSize}`,
 		formatPeriod(project.period),
 		STATUS_LABELS[project.status],
-		KIND_LABELS[project.kind]
+		TYPE_LABELS[project.type]
 	]);
 </script>
 
@@ -39,6 +39,9 @@
 	<header class="intro">
 		<h1>{project.title}</h1>
 		<p class="pitch">{project.pitch}</p>
+		{#if project.outcome}
+			<p class="pitch outcome">{project.outcome}</p>
+		{/if}
 	</header>
 
 	<ul class="facts" aria-label="Facts">
@@ -138,6 +141,9 @@
 		font-size: var(--step-1);
 		color: var(--color-text-muted);
 		margin: 0;
+	}
+	.outcome {
+		margin-top: var(--space-2);
 	}
 	.facts {
 		display: flex;

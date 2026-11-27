@@ -18,14 +18,14 @@ export function projectData(overrides: Record<string, unknown> = {}): ProjectInp
 		status: 'released',
 		featured: false,
 		order: 1,
-		kind: 'game',
+		type: 'game',
 		accent: '#123abc',
 		role: 'Programmer',
 		teamSize: 3,
 		period: { start: '2024', end: '2024' },
 		skills: ['godot'],
 		cover: { src: 'media/cover.jpg', alt: 'Cover' },
-		media: [{ src: 'media/shot.png', alt: 'Shot', kind: 'image' }],
+		media: [{ src: 'media/shot.png', alt: 'Shot' }],
 		links: [{ label: 'Steam', url: 'https://store.steampowered.com/app/1' }],
 		outcome: 'Shipped.',
 		contributions: [{ text: 'Built it.', skills: ['godot'] }]
@@ -55,10 +55,6 @@ export const jamData: JamEntryInput = {
 export const siteYaml = `
 name: Test Person
 url: https://example.com
-positioning: Programmer
-engines: Godot
-research: Papers
-bio: A bio.
 email: test@example.com
 links:
   - label: GitHub
@@ -67,10 +63,17 @@ availability:
   jobs: open
   freelance: available
   relocation: true
-freelanceIntro: Remote work.
-engagements:
-  - { title: Milestones, summary: Fixed scope. }
-startingFrom: 2000
+bio: A bio.
+home:
+  positioning: Programmer
+  engines: Godot
+  research: Papers
+research: {}
+freelance:
+  intro: Remote work.
+  engagements:
+    - { title: Milestones, summary: Fixed scope. }
+  startingFrom: 2000
 contact:
   formKey: 11111111-1111-4111-8111-111111111111
   budgets:
@@ -104,7 +107,7 @@ export function timelineData(overrides: Record<string, unknown> = {}): TimelineE
 		id: 'fixture-phd',
 		title: 'PhD Researcher',
 		organisation: 'Fixture University',
-		kind: 'phd',
+		category: 'phd',
 		period: { start: '2020', end: '2024' },
 		summary: 'Researched fixtures.'
 	};
@@ -127,7 +130,7 @@ export function testimonialData(overrides: Record<string, unknown> = {}): Testim
 	const data: TestimonialInput = {
 		quote: 'Great work.',
 		author: 'Some Client',
-		role: 'Producer',
+		authorRole: 'Producer',
 		project: 'fixture-game'
 	};
 	return { ...data, ...overrides } as TestimonialInput;

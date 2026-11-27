@@ -44,14 +44,26 @@ describe('Project and Jam entry schemas', () => {
 
 	it('refuses external media URLs', () => {
 		const text = problemText(
-			projectData({ media: [{ src: 'https://example.com/a.png', alt: 'A', kind: 'image' }] })
+			projectData({ media: [{ src: 'https://example.com/a.png', alt: 'A' }] })
 		);
 		expect(text).toContain('media.0.src: external media is not allowed (Decision 0007)');
 	});
 
 	it('refuses media missing alt', () => {
-		const text = problemText(projectData({ media: [{ src: 'media/shot.png', kind: 'image' }] }));
+		const text = problemText(projectData({ media: [{ src: 'media/shot.png' }] }));
 		expect(text).toMatch(/media\.0\.alt:/);
+	});
+
+	it('accepts a Project without outcome', () => {
+		const { outcome: _, ...data } = projectData();
+		expect(problemText(data)).toBe('');
+	});
+
+	it('refuses a media item with kind', () => {
+		const text = problemText(
+			projectData({ media: [{ src: 'media/shot.png', alt: 'Shot', kind: 'image' }] })
+		);
+		expect(text).toMatch(/media\.0\.kind:/);
 	});
 
 	it('refuses a cover file that does not exist', () => {
@@ -192,9 +204,9 @@ describe('Timeline entry schema', () => {
 		expect(problems(timelineData())).toEqual([]);
 	});
 
-	it('refuses an unknown kind', () => {
-		expect(problems(timelineData({ kind: 'job' }))).toEqual([
-			'kind: must be phd, scholarship, teaching, student-group or education'
+	it('refuses an unknown category', () => {
+		expect(problems(timelineData({ category: 'job' }))).toEqual([
+			'category: must be phd, scholarship, teaching, student-group or education'
 		]);
 	});
 
@@ -256,20 +268,29 @@ describe('Site schema freelance fields', () => {
 		expect(issues(SiteSchema, site({}))).toEqual([]);
 	});
 
+	const freelance = (overrides: Record<string, unknown>) => {
+		const base = parseYaml(siteYaml) as { freelance: Record<string, unknown> };
+		return site({ freelance: { ...base.freelance, ...overrides } });
+	};
+
 	it('refuses a missing startingFrom', () => {
-		expect(issues(SiteSchema, site({ startingFrom: undefined }))).toHaveLength(1);
+		expect(issues(SiteSchema, freelance({ startingFrom: undefined }))).toHaveLength(1);
 	});
 
 	it('refuses a non-positive startingFrom', () => {
-		expect(issues(SiteSchema, site({ startingFrom: 0 }))).toEqual([
-			'startingFrom: must be a positive integer'
+		expect(issues(SiteSchema, freelance({ startingFrom: 0 }))).toEqual([
+			'freelance.startingFrom: must be a positive integer'
 		]);
 	});
 
 	it('refuses empty engagements', () => {
-		expect(issues(SiteSchema, site({ engagements: [] }))).toEqual([
-			'engagements: needs at least one Engagement'
+		expect(issues(SiteSchema, freelance({ engagements: [] }))).toEqual([
+			'freelance.engagements: needs at least one Engagement'
 		]);
+	});
+
+	it('refuses the old flat researchIntro key', () => {
+		expect(issues(SiteSchema, site({ researchIntro: 'An intro.' }))).toHaveLength(1);
 	});
 });
 

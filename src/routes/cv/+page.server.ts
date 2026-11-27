@@ -13,20 +13,20 @@ export const load: PageServerLoad = () => {
 		siteName: site.name,
 		bio: site.bio,
 		availability: site.availability,
-		description: site.positioning,
+		description: site.home.positioning,
 		projects: getProjects().map((project) => ({
 			slug: project.slug,
 			title: project.title,
 			pitch: project.pitch,
 			role: project.role,
 			period: project.period,
-			kind: project.kind
+			projectType: project.type
 		})),
 		timeline: getTimeline().map((entry) => ({
 			id: entry.id,
 			title: entry.title,
 			organisation: entry.organisation,
-			kind: entry.kind,
+			category: entry.category,
 			period: entry.period,
 			summary: entry.summary
 		})),

@@ -4,7 +4,7 @@ pitch: "Arcade-style puzzle game developed in Unity where the player can only tu
 status: released
 featured: true
 order: 3
-kind: game
+type: game
 role: "Gameplay Programmer"
 accent: '#00bfff'
 teamSize: 1  # DRAFT
@@ -23,11 +23,9 @@ cover:
 media:
   - src: media/dextra-gameplay.webm
     alt: "DRAFT: Gameplay"
-    kind: video
 links:
   - label: "Itch.io"
     url: "https://kipset.itch.io/dextra"
-outcome: 'DRAFT: outcome not written yet.'
 contributions:
   - text: "Built the player controller and movement for the \"turn right only\" mechanic"
     skills: [unity, csharp, gameplay-programming]  # DRAFT

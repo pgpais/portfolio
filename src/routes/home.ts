@@ -1,13 +1,15 @@
 import type { Site } from '$lib/content/schemas';
 
 /** The schema.org `Person` for home (no email). */
-export function personJsonLd(site: Pick<Site, 'name' | 'url' | 'positioning' | 'links'>) {
+export function personJsonLd(
+	site: Pick<Site, 'name' | 'url' | 'links'> & { home: Pick<Site['home'], 'positioning'> }
+) {
 	return {
 		'@context': 'https://schema.org',
 		'@type': 'Person',
 		name: site.name,
 		url: site.url,
-		jobTitle: site.positioning,
+		jobTitle: site.home.positioning,
 		sameAs: site.links.map((link) => link.url)
 	};
 }

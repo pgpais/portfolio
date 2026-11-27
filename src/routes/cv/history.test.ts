@@ -7,13 +7,13 @@ const project = (slug: string, start = '2024'): HistoryProject => ({
 	pitch: 'Pitch.',
 	role: 'Programmer',
 	period: { start, end: start },
-	kind: 'game'
+	projectType: 'game'
 });
 const entry = (id: string, start = '2024'): HistoryTimelineEntry => ({
 	id,
 	title: id,
 	organisation: 'Org',
-	kind: 'phd',
+	category: 'phd',
 	period: { start, end: start },
 	summary: 'Summary.'
 });
@@ -26,16 +26,16 @@ describe('history', () => {
 		expect(groups[0].items.map((item) => (item as HistoryProject).slug)).toEqual(['b', 'a']);
 	});
 
-	it('highlights lists Timeline entries under Roles in the given order', () => {
+	it('highlights lists Timeline entries under Experience in the given order', () => {
 		const groups = history([project('a')], [entry('new'), entry('old')], 'highlights');
-		expect(groups[1].heading).toBe('Roles');
+		expect(groups[1].heading).toBe('Experience');
 		expect(groups[1].items.map((item) => item.type)).toEqual(['timeline', 'timeline']);
 		expect(groups[1].items.map((item) => (item as { id: string }).id)).toEqual(['new', 'old']);
 	});
 
 	it('highlights leaves out a group with no items', () => {
 		expect(history([], [entry('x')], 'highlights').map((group) => group.heading)).toEqual([
-			'Roles'
+			'Experience'
 		]);
 		expect(history([project('a')], [], 'highlights').map((group) => group.heading)).toEqual([
 			'Projects'

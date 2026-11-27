@@ -1,48 +1,48 @@
 - id: phd
   title: PhD in Computer Science (Interrupted)
   organisation: Fundação para a Ciência e Tecnologia
-  kind: phd
+  category: phd
   period: { start: '2022', end: '2025' } # DRAFT: the old education record says 2022-01 to 2025-01
   summary: Research on cooperative games, their design structures, how they affect players, and how they can be designed to promote positive social interactions.
 - id: playfam
   title: "PlayFam - Plug n' Play: Exploring Asymmetry and Modularity for Inclusive Game Design"
   organisation: Fundação para a Ciência e Tecnologia
-  kind: scholarship # DRAFT
+  category: scholarship # DRAFT
   period: { start: '2023', end: '2025' }
   summary: "In this project, we explored how to decouple the gameplay experience to cater to different sets of constraints simultaneously, while maintaining the benefits of shared play. PlayFam's ultimate goal was to enable any two or more people to play together. The project culminated in a comprehensive framework (LFCG) that has the potential to impact how inclusive game design is approached, informing the work of researchers (e.g., to explore wider benefits of shared play) and designers/developers in industry wishing to design games that bring different players together."
 - id: lemon-fct
   title: LEMON Scholarship
   organisation: Fundação para a Ciência e Tecnologia
-  kind: scholarship
+  category: scholarship
   period: { start: '2021', end: '2022' }
   summary: Developed Android app for handwriting analysis study; Integrated Firebase.
 - id: ddj-workshops
   title: Game Development Workshops
   organisation: University of Lisbon
-  kind: teaching
+  category: teaching
   period: { start: '2021', end: '2025' }
   summary: Organized and conducted yearly workshops on game development, focusing on Unity and Godot. The goal was to teach students the basics of game development and help them get started with their own projects.
 - id: nddv
   title: President of the University Game Development group
   organisation: Núcleo de Design e Desenvolvimento de Videojogos
-  kind: student-group
+  category: student-group
   period: { start: '2020', end: '2021' }
   summary: Creation and management of a Game Development group at the University. Worked on workshops and Game Jams.
 - id: happy-code-almada
   title: Happy Code (Almada)
   organisation: Happy Code
-  kind: teaching
+  category: teaching
   period: { start: '2019', end: '2020' }
   summary: Teaching children how to code in a fun and engaging way. Focused on game development with Unity.
 - id: happy-code-lumiar
   title: Happy Code (Lumiar)
   organisation: Happy Code
-  kind: teaching
+  category: teaching
   period: { start: '2017', end: '2018' }
   summary: Teaching children how to code in a fun and engaging way. Focused on game development with Unity and Fusion. Also taught android development.
 - id: masters
   title: Integrated Masters in Computer Science
   organisation: NOVA School of Science and Technology
-  kind: education
+  category: education
   period: { start: '2015', end: '2021' }
   summary: 'DRAFT: Integrated Masters in Computer Science'

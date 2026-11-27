@@ -27,7 +27,7 @@
 
 <section class="intro">
 	<h1>{data.site.name}</h1>
-	<p class="tagline">{data.lines.positioning}</p>
+	<p class="positioning">{data.lines.positioning}</p>
 	<p class="bio">{data.lines.bio}</p>
 	<p class="line">{data.lines.engines}</p>
 	<p class="line">{data.lines.research}</p>
@@ -62,7 +62,7 @@
 		width: fit-content;
 		view-transition-name: site-name;
 	}
-	.tagline {
+	.positioning {
 		margin: 0 0 var(--space-3);
 		font-size: var(--home-tagline-size);
 	}

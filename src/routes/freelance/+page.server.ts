@@ -15,12 +15,12 @@ export const load: PageServerLoad = () => {
 	);
 	// The build's reference checks guarantee every lookup below resolves.
 	return {
-		intro: site.freelanceIntro,
+		intro: site.freelance.intro,
 		availability: site.availability,
 		siteName: site.name,
-		description: site.positioning,
-		engagements: site.engagements,
-		startingFrom: site.startingFrom,
+		description: site.home.positioning,
+		engagements: site.freelance.engagements,
+		startingFrom: site.freelance.startingFrom,
 		services: getServices().map((service) => ({
 			id: service.id,
 			title: service.title,
@@ -35,7 +35,7 @@ export const load: PageServerLoad = () => {
 		testimonials: getTestimonials().map((testimonial) => ({
 			quote: testimonial.quote,
 			author: testimonial.author,
-			role: testimonial.role,
+			authorRole: testimonial.authorRole,
 			project: testimonial.project,
 			projectTitle: testimonial.project ? getProjectTitle(testimonial.project) : undefined
 		}))

@@ -1,6 +1,6 @@
 import type { Component } from 'svelte';
 import type { Picture } from '@sveltejs/enhanced-img';
-import { contentKey } from './paths';
+import { contentKey, mediaType } from './paths';
 import type { Media } from './schemas';
 
 // Pages read content only through the loading module (M5 plan, decision P7). The globs live here because a
@@ -48,11 +48,20 @@ export function getCover(slug: string, src: string): Picture {
 	return lookup(images, contentKey(slug, src));
 }
 
-export function getMediaItem(slug: string, item: Pick<Media, 'src' | 'alt' | 'kind'>): MediaItem {
-	const key = contentKey(slug, item.src);
-	return item.kind === 'image'
-		? { kind: 'image', picture: lookup(images, key), alt: item.alt }
-		: { kind: 'video', url: lookup(videos, key), alt: item.alt };
+/** An image or a video item by the file extension of `item.src`, found by `key` in the matching map. */
+export function pickMedia(
+	key: string,
+	item: Media,
+	pictures: Record<string, Picture>,
+	urls: Record<string, string>
+): MediaItem {
+	return mediaType(item.src) === 'image'
+		? { kind: 'image', picture: lookup(pictures, key), alt: item.alt }
+		: { kind: 'video', url: lookup(urls, key), alt: item.alt };
+}
+
+export function getMediaItem(slug: string, item: Media): MediaItem {
+	return pickMedia(contentKey(slug, item.src), item, images, videos);
 }
 
 /** The Project's description body (the mdsvex component of `index.md`). */

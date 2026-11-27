@@ -5,7 +5,7 @@
 	import AvailabilityBanner from '$lib/components/AvailabilityBanner.svelte';
 	import CvViewer from '$lib/components/CvViewer.svelte';
 	import JamList, { type JamListEntry } from '$lib/components/JamList.svelte';
-	import { formatPeriod, KIND_LABELS, TIMELINE_KIND_LABELS } from '$lib/components/labels';
+	import { formatPeriod, TYPE_LABELS, CATEGORY_LABELS } from '$lib/components/labels';
 	import { history, parseOrder, type HistoryOrder } from './history';
 	import type { PageProps } from './$types';
 
@@ -84,13 +84,13 @@
 							><a href="/work/{item.slug}/">{item.title}</a></svelte:element
 						>
 						<p class="meta">
-							{item.role} · {formatPeriod(item.period)} · {KIND_LABELS[item.kind]}
+							{item.role} · {formatPeriod(item.period)} · {TYPE_LABELS[item.projectType]}
 						</p>
 						<p>{item.pitch}</p>
 					{:else}
 						<svelte:element this={rowHeading} class="row-title">{item.title}</svelte:element>
 						<p class="meta">
-							{item.organisation} · {formatPeriod(item.period)} · {TIMELINE_KIND_LABELS[item.kind]}
+							{item.organisation} · {formatPeriod(item.period)} · {CATEGORY_LABELS[item.category]}
 						</p>
 						<p>{item.summary}</p>
 					{/if}

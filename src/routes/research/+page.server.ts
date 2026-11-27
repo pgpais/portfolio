@@ -6,9 +6,9 @@ export const load: PageServerLoad = () => {
 	// getPublications() is already newest first (Decision 0016).
 	const titles = new Map(getProjects().map((project) => [project.slug, project.title]));
 	return {
-		intro: site.researchIntro,
+		intro: site.research.intro,
 		siteName: site.name,
-		description: site.positioning,
+		description: site.home.positioning,
 		publications: getPublications().map((publication) => ({
 			id: publication.id,
 			title: publication.title,

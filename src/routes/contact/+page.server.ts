@@ -9,6 +9,6 @@ export const load: PageServerLoad = () => {
 		availability: site.availability,
 		contact: site.contact,
 		siteName: site.name,
-		description: site.positioning
+		description: site.home.positioning
 	};
 };

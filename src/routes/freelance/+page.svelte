@@ -70,9 +70,9 @@
 				<figcaption>
 					{testimonial.author},
 					{#if testimonial.project}
-						<a href="/work/{testimonial.project}/">{testimonial.role}</a>
+						<a href="/work/{testimonial.project}/">{testimonial.authorRole}</a>
 					{:else}
-						{testimonial.role}
+						{testimonial.authorRole}
 					{/if}
 				</figcaption>
 			</figure>
