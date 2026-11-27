@@ -3,10 +3,13 @@
 
 	let {
 		contributions,
-		label = 'Contributions'
+		label = 'Contributions',
+		highlight
 	}: {
 		contributions: { text: string; skills: { id: string; label: string }[] }[];
 		label?: string;
+		/** Skill tag id to mark as the active filter (`/work?skill=`). */
+		highlight?: string;
 	} = $props();
 </script>
 
@@ -15,7 +18,7 @@
 	{#each contributions as contribution, index (index)}
 		<li>
 			<p>{contribution.text}</p>
-			<SkillTags label="Contribution skills" tags={contribution.skills} />
+			<SkillTags label="Contribution skills" tags={contribution.skills} {highlight} />
 		</li>
 	{/each}
 </ul>

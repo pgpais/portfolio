@@ -84,7 +84,7 @@
 	</div>
 	{#if contributions && contributions.length > 0}
 		<div class="extra">
-			<CardContributions {contributions} label={contributionsLabel} />
+			<CardContributions {contributions} label={contributionsLabel} {highlight} />
 		</div>
 	{/if}
 </article>
