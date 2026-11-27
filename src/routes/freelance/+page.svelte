@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { pageLabel } from '$lib/pages';
 	import { workSkillHref } from '$lib/query';
+	import LeftBarEntry from '$lib/components/LeftBarEntry.svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import { freelanceStatus, startingFromText } from './freelance';
 	import type { PageProps } from './$types';
@@ -28,23 +29,25 @@
 	<ul class="services">
 		{#each data.services as service (service.id)}
 			<li>
-				<h3>{service.title}</h3>
-				<p>{service.summary}</p>
-				<ul class="proof">
-					{#each service.projects as project (project.slug)}
-						<li><a href="/work/{project.slug}/">{project.title}</a></li>
-					{/each}
-					{#each service.publications as publication (publication.id)}
-						<li><a href="/research/#{publication.id}">{publication.title}</a></li>
-					{/each}
-				</ul>
-				{#if service.skill}
-					<p>
-						<a href={workSkillHref(service.skill.id)}
-							>See the Contributions<span class="visually-hidden">: {service.title}</span> →</a
-						>
-					</p>
-				{/if}
+				<LeftBarEntry>
+					<h3>{service.title}</h3>
+					<p>{service.summary}</p>
+					<ul class="proof">
+						{#each service.projects as project (project.slug)}
+							<li><a href="/work/{project.slug}/">{project.title}</a></li>
+						{/each}
+						{#each service.publications as publication (publication.id)}
+							<li><a href="/research/#{publication.id}">{publication.title}</a></li>
+						{/each}
+					</ul>
+					{#if service.skill}
+						<p>
+							<a href={workSkillHref(service.skill.id)}
+								>See the Contributions<span class="visually-hidden">: {service.title}</span> →</a
+							>
+						</p>
+					{/if}
+				</LeftBarEntry>
 			</li>
 		{/each}
 	</ul>
@@ -55,8 +58,10 @@
 	<ul class="engagements">
 		{#each data.engagements as engagement (engagement.title)}
 			<li>
-				<h3>{engagement.title}</h3>
-				<p>{engagement.summary}</p>
+				<LeftBarEntry>
+					<h3>{engagement.title}</h3>
+					<p>{engagement.summary}</p>
+				</LeftBarEntry>
 			</li>
 		{/each}
 	</ul>
@@ -73,15 +78,17 @@
 		<div class="testimonials">
 			{#each data.testimonials as testimonial, index (index)}
 				<figure>
-					<blockquote><p>{testimonial.quote}</p></blockquote>
-					<figcaption>
-						{testimonial.author},
-						{#if testimonial.project}
-							<a href="/work/{testimonial.project}/">{testimonial.authorRole}</a>
-						{:else}
-							{testimonial.authorRole}
-						{/if}
-					</figcaption>
+					<LeftBarEntry>
+						<blockquote><p>{testimonial.quote}</p></blockquote>
+						<figcaption>
+							{testimonial.author},
+							{#if testimonial.project}
+								<a href="/work/{testimonial.project}/">{testimonial.authorRole}</a>
+							{:else}
+								{testimonial.authorRole}
+							{/if}
+						</figcaption>
+					</LeftBarEntry>
 				</figure>
 			{/each}
 		</div>
@@ -115,12 +122,6 @@
 		padding: 0;
 		display: grid;
 		gap: var(--space-4);
-	}
-	.services > li,
-	.engagements > li,
-	figure {
-		border-left: var(--bar-width) solid var(--color-border);
-		padding-left: var(--space-3);
 	}
 	.proof {
 		list-style: none;

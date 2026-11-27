@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Breadcrumb from '$lib/components/Breadcrumb.svelte';
+	import LeftBarEntry from '$lib/components/LeftBarEntry.svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import SkillTags from '$lib/components/SkillTags.svelte';
 	import { formatDate } from '$lib/components/labels';
@@ -32,15 +33,17 @@
 	/>
 
 	<header>
-		<h1>{deepDive.title}</h1>
-		<p class="summary">{deepDive.summary}</p>
-		<p class="dates">
-			<time datetime={deepDive.published}>{formatDate(deepDive.published)}</time>
-			{#if deepDive.updated}
-				· Updated <time datetime={deepDive.updated}>{formatDate(deepDive.updated)}</time>
-			{/if}
-		</p>
-		<SkillTags tags={deepDive.skills} linked />
+		<LeftBarEntry accent="var(--project-accent)">
+			<h1>{deepDive.title}</h1>
+			<p class="summary">{deepDive.summary}</p>
+			<p class="meta dates">
+				<time datetime={deepDive.published}>{formatDate(deepDive.published)}</time>
+				{#if deepDive.updated}
+					· Updated <time datetime={deepDive.updated}>{formatDate(deepDive.updated)}</time>
+				{/if}
+			</p>
+			<SkillTags tags={deepDive.skills} linked />
+		</LeftBarEntry>
 	</header>
 
 	<div class="body">
@@ -63,8 +66,6 @@
 		max-width: var(--prose-width);
 	}
 	header {
-		border-left: var(--bar-width) solid var(--project-accent);
-		padding-left: var(--space-3);
 		margin-bottom: var(--space-5);
 	}
 	h1 {
@@ -76,8 +77,6 @@
 		margin: 0 0 var(--space-2);
 	}
 	.dates {
-		font-size: var(--step--1);
-		color: var(--color-text-muted);
 		margin: 0 0 var(--space-2);
 	}
 	.back {

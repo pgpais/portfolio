@@ -4,6 +4,7 @@
 	import Seo from '$lib/components/Seo.svelte';
 	import ProjectCardGrid from '$lib/components/ProjectCardGrid.svelte';
 	import JamList from '$lib/components/JamList.svelte';
+	import ToggleGroup from '$lib/components/ToggleGroup.svelte';
 	import { TYPE_LABELS } from '$lib/components/labels';
 	import { filterWork, tagsInUse } from './filter';
 	import type { PageProps } from './$types';
@@ -52,17 +53,14 @@
 
 <nav class="filter" aria-label="Filter by Skill tag">
 	{#each groups as entry (entry.group)}
-		<div class="group" role="group" aria-label={entry.group}>
+		<div class="group">
 			<span class="group-name">{entry.group}</span>
-			{#each entry.tags as tag (tag.id)}
-				<button
-					type="button"
-					aria-pressed={tag.id === activeTag?.id}
-					onclick={() => choose(tag.id)}
-				>
-					{tag.label}
-				</button>
-			{/each}
+			<ToggleGroup
+				label={entry.group}
+				options={entry.tags.map((tag) => ({ value: tag.id, label: tag.label }))}
+				selected={activeTag?.id}
+				onselect={choose}
+			/>
 		</div>
 	{/each}
 </nav>
@@ -112,28 +110,15 @@
 		font-size: var(--step--1);
 		color: var(--color-text-muted);
 	}
-	button {
-		font: inherit;
-		font-size: var(--step--1);
-		color: var(--color-text);
-		background: transparent;
-		border: var(--border-width) solid var(--color-border);
-		border-radius: var(--radius);
-		padding: var(--space-1) var(--space-2);
-		cursor: pointer;
-		white-space: nowrap;
-	}
-	button[aria-pressed='true'] {
-		background: var(--color-link);
-		color: var(--color-on-link);
-		border-color: var(--color-link);
-	}
 	.clear {
+		font: inherit;
+		background: transparent;
 		border: none;
 		padding: 0;
+		cursor: pointer;
+		white-space: nowrap;
 		color: var(--color-link);
 		text-decoration: underline;
-		font-size: inherit;
 	}
 	.showing {
 		margin: 0 0 var(--space-4);

@@ -4,6 +4,9 @@
 	import { readParam, setParam } from '$lib/query';
 	import AvailabilityBanner from '$lib/components/AvailabilityBanner.svelte';
 	import CvViewer from '$lib/components/CvViewer.svelte';
+	import LeftBarEntry from '$lib/components/LeftBarEntry.svelte';
+	import PublicationLine from '$lib/components/PublicationLine.svelte';
+	import ToggleGroup from '$lib/components/ToggleGroup.svelte';
 	import JamList, { type JamListEntry } from '$lib/components/JamList.svelte';
 	import { formatPeriod, TYPE_LABELS, CATEGORY_LABELS } from '$lib/components/labels';
 	import { history, parseOrder, type HistoryOrder } from './history';
@@ -25,7 +28,9 @@
 
 	const groups = $derived(history(data.projects, data.timeline, order));
 
-	function choose(next: HistoryOrder) {
+	const orderOptions = Object.entries(ORDER_LABELS).map(([value, label]) => ({ value, label }));
+
+	function choose(next: string) {
 		setParam('order', next === 'chronological' ? next : null);
 	}
 	const jamEntries: JamListEntry[] = $derived(data.jamEntries);
@@ -46,7 +51,7 @@
 <p class="bio">{data.bio}</p>
 
 <p class="download">
-	<a class="button" href={CV_PATH} download>Download CV (PDF)</a>
+	<a class="button-outline" href={CV_PATH} download>Download CV (PDF)</a>
 </p>
 
 <AvailabilityBanner availability={data.availability} />
@@ -54,16 +59,8 @@
 
 <section aria-labelledby="history-heading">
 	<h2 id="history-heading">History</h2>
-	<div class="order" role="group" aria-label="History order">
-		{#each Object.entries(ORDER_LABELS) as [value, label] (value)}
-			<button
-				type="button"
-				aria-pressed={value === order}
-				onclick={() => choose(value as HistoryOrder)}
-			>
-				{label}
-			</button>
-		{/each}
+	<div class="order">
+		<ToggleGroup label="History order" options={orderOptions} selected={order} onselect={choose} />
 	</div>
 	{#each groups as group (group.heading ?? 'all')}
 		<!-- Rows sit one level below the group heading, or directly under "History" when there is none. -->
@@ -73,22 +70,25 @@
 		{/if}
 		<ul class="rows">
 			{#each group.items as item (item.type === 'project' ? `p-${item.slug}` : `t-${item.id}`)}
-				<li class={item.type}>
-					{#if item.type === 'project'}
-						<svelte:element this={rowHeading} class="row-title"
-							><a href="/work/{item.slug}/">{item.title}</a></svelte:element
-						>
-						<p class="meta">
-							{item.role} · {formatPeriod(item.period)} · {TYPE_LABELS[item.projectType]}
-						</p>
-						<p>{item.pitch}</p>
-					{:else}
-						<svelte:element this={rowHeading} class="row-title">{item.title}</svelte:element>
-						<p class="meta">
-							{item.organisation} · {formatPeriod(item.period)} · {CATEGORY_LABELS[item.category]}
-						</p>
-						<p>{item.summary}</p>
-					{/if}
+				<li>
+					<!-- Projects carry the accent bar, Timeline entries the neutral one. -->
+					<LeftBarEntry accent={item.type === 'project' ? 'var(--color-link)' : undefined}>
+						{#if item.type === 'project'}
+							<svelte:element this={rowHeading} class="row-title"
+								><a href="/work/{item.slug}/">{item.title}</a></svelte:element
+							>
+							<p class="meta">
+								{item.role} · {formatPeriod(item.period)} · {TYPE_LABELS[item.projectType]}
+							</p>
+							<p>{item.pitch}</p>
+						{:else}
+							<svelte:element this={rowHeading} class="row-title">{item.title}</svelte:element>
+							<p class="meta">
+								{item.organisation} · {formatPeriod(item.period)} · {CATEGORY_LABELS[item.category]}
+							</p>
+							<p>{item.summary}</p>
+						{/if}
+					</LeftBarEntry>
 				</li>
 			{/each}
 		</ul>
@@ -105,8 +105,12 @@
 	<ul class="publications">
 		{#each data.publications as publication (publication.id)}
 			<li>
-				{publication.title} · {publication.venue} · {publication.year}{#if publication.award}
-					· {publication.award}{/if}
+				<PublicationLine
+					title={publication.title}
+					venue={publication.venue}
+					year={publication.year}
+					award={publication.award}
+				/>
 			</li>
 		{/each}
 	</ul>
@@ -122,14 +126,6 @@
 	.bio {
 		max-width: var(--prose-width);
 	}
-	.button {
-		display: inline-block;
-		color: var(--color-text);
-		border: var(--border-width) solid var(--color-border);
-		border-radius: var(--radius);
-		padding: var(--space-1) var(--space-2);
-		text-decoration: none;
-	}
 	section {
 		margin-top: var(--space-5);
 	}
@@ -137,25 +133,7 @@
 		margin-bottom: var(--space-3);
 	}
 	.order {
-		display: flex;
-		gap: var(--space-2);
 		margin-bottom: var(--space-3);
-	}
-	button {
-		font: inherit;
-		font-size: var(--step--1);
-		color: var(--color-text);
-		background: transparent;
-		border: var(--border-width) solid var(--color-border);
-		border-radius: var(--radius);
-		padding: var(--space-1) var(--space-2);
-		cursor: pointer;
-		white-space: nowrap;
-	}
-	button[aria-pressed='true'] {
-		background: var(--color-link);
-		color: var(--color-on-link);
-		border-color: var(--color-link);
 	}
 	h3 {
 		font-size: var(--step-1);
@@ -168,23 +146,11 @@
 		display: grid;
 		gap: var(--space-3);
 	}
-	.rows li {
-		border-left: var(--bar-width) solid var(--color-border);
-		padding-left: var(--space-3);
-	}
-	/* Projects carry the accent bar, Timeline entries the neutral one. */
-	.rows li.project {
-		border-left-color: var(--color-link);
-	}
 	.row-title {
 		font-size: var(--step-0);
 		margin: 0 0 var(--space-1);
 	}
 	.rows p {
 		margin: 0 0 var(--space-1);
-	}
-	.meta {
-		font-size: var(--step--1);
-		color: var(--color-text-muted);
 	}
 </style>

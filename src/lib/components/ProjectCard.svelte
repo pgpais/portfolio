@@ -204,8 +204,6 @@
 	}
 	.meta {
 		margin: 0 0 var(--space-1);
-		font-size: var(--step--1);
-		color: var(--color-text-muted);
 		white-space: nowrap;
 		overflow: hidden;
 		text-overflow: ellipsis;

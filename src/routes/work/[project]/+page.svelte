@@ -3,6 +3,7 @@
 	import ContributionList from '$lib/components/ContributionList.svelte';
 	import ExternalLink from '$lib/components/ExternalLink.svelte';
 	import Gallery from '$lib/components/Gallery.svelte';
+	import PublicationLine from '$lib/components/PublicationLine.svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import { formatPeriod, TYPE_LABELS, STATUS_LABELS } from '$lib/components/labels';
 	import type { PageProps } from './$types';
@@ -82,9 +83,12 @@
 			<ul class="research">
 				{#each data.research as publication (publication.id)}
 					<li>
-						<a href="/research/#{publication.id}"
-							>{publication.title} · {publication.venue} · {publication.year}</a
-						>
+						<PublicationLine
+							title={publication.title}
+							venue={publication.venue}
+							year={publication.year}
+							href="/research/#{publication.id}"
+						/>
 					</li>
 				{/each}
 			</ul>
