@@ -6,10 +6,9 @@
 	import CvViewer from '$lib/components/CvViewer.svelte';
 	import JamList, { type JamListEntry } from '$lib/components/JamList.svelte';
 	import { formatPeriod, TYPE_LABELS, CATEGORY_LABELS } from '$lib/components/labels';
+	import { CV_PATH } from '$lib/pages';
 	import { history, parseOrder, type HistoryOrder } from './history';
 	import type { PageProps } from './$types';
-
-	const CV_URL = '/Pedro_Pais_CV.pdf';
 
 	let { data }: PageProps = $props();
 
@@ -40,8 +39,8 @@
 	title="CV · {data.siteName}"
 	description={data.description}
 	path="/cv/"
-	siteUrl={data.site.url}
-	siteName={data.site.name}
+	siteUrl={data.url}
+	siteName={data.name}
 	image={data.defaultImage}
 	imageAlt={data.defaultImageAlt}
 />
@@ -51,7 +50,7 @@
 <p class="bio">{data.bio}</p>
 
 <p class="download">
-	<a class="button" href={CV_URL} download>Download CV (PDF)</a>
+	<a class="button" href={CV_PATH} download>Download CV (PDF)</a>
 </p>
 
 <AvailabilityBanner availability={data.availability} />
@@ -120,7 +119,7 @@
 
 <section class="viewer" aria-labelledby="viewer-heading">
 	<h2 id="viewer-heading">Read the CV</h2>
-	<CvViewer url={CV_URL} title="CV of {data.siteName}" />
+	<CvViewer url={CV_PATH} title="CV of {data.siteName}" />
 </section>
 
 <style>

@@ -10,8 +10,8 @@
 	title="Freelance · {data.siteName}"
 	description={data.description}
 	path="/freelance/"
-	siteUrl={data.site.url}
-	siteName={data.site.name}
+	siteUrl={data.url}
+	siteName={data.name}
 	image={data.defaultImage}
 	imageAlt={data.defaultImageAlt}
 />

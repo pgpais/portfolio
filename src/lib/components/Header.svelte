@@ -1,4 +1,9 @@
 <script module lang="ts">
+	/** True when `pathname` is the page at `path` or below it. */
+	export function isCurrent(pathname: string, path: string): boolean {
+		return pathname.startsWith(path.replace(/\/$/, ''));
+	}
+
 	/** The Header shows the name on every page except home, where the intro's h1 holds it (Decision 0022). */
 	export function showsName(pathname: string): boolean {
 		return pathname !== '/';
@@ -8,15 +13,12 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
+	import { PAGES } from '$lib/pages';
 
 	let { name }: { name: string } = $props();
 
 	const hasName = $derived(showsName(page.url.pathname));
-	const isWork = $derived(page.url.pathname.startsWith('/work'));
-	const isResearch = $derived(page.url.pathname.startsWith('/research'));
-
-	const isCv = $derived(page.url.pathname.startsWith('/cv'));
-	const isContact = $derived(page.url.pathname.startsWith('/contact'));
+	const navPages = PAGES.filter((entry) => entry.nav);
 
 	let theme = $state<'dark' | 'light'>('dark');
 
@@ -37,23 +39,21 @@
 
 <header class="header">
 	<div class="container row">
+		<!-- The name slide: see the comment in routes/+layout.svelte. -->
 		{#if hasName}
 			<a class="name" href="/">{name}</a>
 		{/if}
 		<nav aria-label="Main">
 			<ul>
-				<li>
-					<a href="/work/" aria-current={isWork ? 'page' : undefined}>Work</a>
-				</li>
-				<li>
-					<a href="/research/" aria-current={isResearch ? 'page' : undefined}>Research</a>
-				</li>
-				<li>
-					<a href="/cv/" aria-current={isCv ? 'page' : undefined}>CV</a>
-				</li>
-				<li>
-					<a href="/contact/" aria-current={isContact ? 'page' : undefined}>Contact</a>
-				</li>
+				{#each navPages as entry (entry.path)}
+					<li>
+						<a
+							href={entry.path}
+							aria-current={isCurrent(page.url.pathname, entry.path) ? 'page' : undefined}
+							>{entry.label}</a
+						>
+					</li>
+				{/each}
 			</ul>
 		</nav>
 		<button type="button" class="theme" onclick={toggleTheme}>

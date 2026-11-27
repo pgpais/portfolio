@@ -10,8 +10,8 @@
 	title="Research · {data.siteName}"
 	description={data.description}
 	path="/research/"
-	siteUrl={data.site.url}
-	siteName={data.site.name}
+	siteUrl={data.url}
+	siteName={data.name}
 	image={data.defaultImage}
 	imageAlt={data.defaultImageAlt}
 />

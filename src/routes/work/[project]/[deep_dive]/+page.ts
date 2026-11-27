@@ -1,8 +1,6 @@
 import { getCover, getDeepDiveBody } from '$lib/content/media';
 import type { PageLoad } from './$types';
 
-export const trailingSlash = 'always';
-
 // A body component and a Picture can't come from a server load, so they are added here.
 export const load: PageLoad = async ({ data }) => {
 	const { cover, ...rest } = data;

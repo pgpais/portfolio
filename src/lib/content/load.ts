@@ -251,6 +251,12 @@ export function tryGetProject(slug: string): Project | undefined {
 	return getProjects().find((project) => project.slug === slug);
 }
 
+/** The default preview picture's source: the first Featured project's cover. The build checks that one exists. */
+export function getDefaultCover(): { slug: string; src: string; alt: string } {
+	const [first] = getFeaturedProjects();
+	return { slug: first.slug, src: first.cover.src, alt: first.cover.alt };
+}
+
 export function getJamEntries(): JamEntry[] {
 	return loadContent().jamEntries;
 }

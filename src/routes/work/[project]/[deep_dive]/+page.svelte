@@ -15,8 +15,8 @@
 	title="{deepDive.title} · {data.siteName}"
 	description={deepDive.summary}
 	path="/work/{project.slug}/{deepDive.slug}/"
-	siteUrl={data.site.url}
-	siteName={data.site.name}
+	siteUrl={data.url}
+	siteName={data.name}
 	image={data.coverUrl}
 	imageAlt={data.coverAlt}
 	type="article"

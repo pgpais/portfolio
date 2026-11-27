@@ -1,3 +1,11 @@
+<script lang="ts">
+	import { PAGES } from '$lib/pages';
+
+	/** The pages the 404 page links to. */
+	const LINKED = ['/', '/work/', '/contact/', '/freelance/'];
+	const links = PAGES.filter((page) => LINKED.includes(page.path));
+</script>
+
 <svelte:head>
 	<title>Page not found · Pedro Pais</title>
 </svelte:head>
@@ -6,10 +14,9 @@
 	<h1>Page not found</h1>
 	<p>This page moved in the redesign.</p>
 	<ul>
-		<li><a href="/">Home</a></li>
-		<li><a href="/work/">Work</a></li>
-		<li><a href="/contact/">Contact</a></li>
-		<li><a href="/freelance/">Freelance</a></li>
+		{#each links as link (link.path)}
+			<li><a href={link.path}>{link.label}</a></li>
+		{/each}
 	</ul>
 </section>
 

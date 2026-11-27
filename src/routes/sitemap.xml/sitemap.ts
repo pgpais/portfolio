@@ -1,3 +1,5 @@
+import { PAGES } from '$lib/pages';
+
 /** Every page URL, with trailing slashes and no duplicates. */
 export function sitemapUrls(
 	siteUrl: string,
@@ -5,16 +7,11 @@ export function sitemapUrls(
 	deepDives: Record<string, { slug: string }[]>
 ): string[] {
 	const paths = [
-		'/',
-		'/work/',
+		...PAGES.map((page) => page.path),
 		...projectSlugs.map((slug) => `/work/${slug}/`),
 		...Object.entries(deepDives).flatMap(([project, list]) =>
 			list.map((deepDive) => `/work/${project}/${deepDive.slug}/`)
-		),
-		'/research/',
-		'/cv/',
-		'/freelance/',
-		'/contact/'
+		)
 	];
 	return [...new Set(paths)].map((path) => `${siteUrl}${path}`);
 }

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { PAGES } from '$lib/pages';
 import { sitemapUrls, sitemapXml } from './sitemap';
 
 const base = 'https://x.com';
@@ -6,17 +7,12 @@ const base = 'https://x.com';
 describe('sitemapUrls', () => {
 	const urls = sitemapUrls(base, ['alpha', 'beta'], { alpha: [{ slug: 'netcode' }] });
 
-	it('lists the fixed pages, each Project and each Deep dive', () => {
+	it('lists the page list, each Project and each Deep dive', () => {
 		expect(urls).toEqual([
-			'https://x.com/',
-			'https://x.com/work/',
+			...PAGES.map((page) => `https://x.com${page.path}`),
 			'https://x.com/work/alpha/',
 			'https://x.com/work/beta/',
-			'https://x.com/work/alpha/netcode/',
-			'https://x.com/research/',
-			'https://x.com/cv/',
-			'https://x.com/freelance/',
-			'https://x.com/contact/'
+			'https://x.com/work/alpha/netcode/'
 		]);
 	});
 
@@ -26,7 +22,28 @@ describe('sitemapUrls', () => {
 	});
 
 	it('works with no Deep dives', () => {
-		expect(sitemapUrls(base, [], {})).toHaveLength(6);
+		expect(sitemapUrls(base, [], {})).toHaveLength(PAGES.length);
+	});
+});
+
+describe('page list', () => {
+	// Every static route folder as a path with a trailing slash; `/404` and dynamic `[param]` routes are left out.
+	const staticPaths = Object.keys(import.meta.glob('/src/routes/**/+page.svelte'))
+		.map((file) => file.replace('/src/routes', '').replace('+page.svelte', ''))
+		.filter((path) => path !== '/404/' && !path.includes('['));
+
+	it('finds the static route folders', () => {
+		expect(staticPaths).toContain('/');
+		expect(staticPaths).toContain('/work/');
+	});
+
+	it('has every static route folder in PAGES', () => {
+		const listed = PAGES.map((page) => page.path);
+		for (const path of staticPaths) expect(listed, path).toContain(path);
+	});
+
+	it('has a route folder for every entry in PAGES', () => {
+		for (const { path } of PAGES) expect(staticPaths, path).toContain(path);
 	});
 });
 

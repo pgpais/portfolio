@@ -23,8 +23,8 @@
 	title="{project.title} · {data.siteName}"
 	description={project.pitch}
 	path="/work/{project.slug}/"
-	siteUrl={data.site.url}
-	siteName={data.site.name}
+	siteUrl={data.url}
+	siteName={data.name}
 	image={data.picture.img.src}
 	imageAlt={project.cover.alt}
 />

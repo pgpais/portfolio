@@ -7,7 +7,16 @@
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
-	const jsonLd = $derived(jsonLdScript(personJsonLd(data.site)));
+	const jsonLd = $derived(
+		jsonLdScript(
+			personJsonLd({
+				name: data.name,
+				url: data.url,
+				links: data.links,
+				home: { positioning: data.lines.positioning }
+			})
+		)
+	);
 	const rows = $derived(cardRows(data.projects.map((p) => p.contributions.length)));
 </script>
 
@@ -15,8 +24,8 @@
 	title="Pedro Pais"
 	description={data.lines.positioning}
 	path="/"
-	siteUrl={data.site.url}
-	siteName={data.site.name}
+	siteUrl={data.url}
+	siteName={data.name}
 	image={data.defaultImage}
 	imageAlt={data.defaultImageAlt}
 />
@@ -26,7 +35,8 @@
 </svelte:head>
 
 <section class="intro">
-	<h1>{data.site.name}</h1>
+	<!-- The name slide: see the comment in +layout.svelte. -->
+	<h1>{data.name}</h1>
 	<p class="positioning">{data.lines.positioning}</p>
 	<p class="bio">{data.lines.bio}</p>
 	<p class="line">{data.lines.engines}</p>

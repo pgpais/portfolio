@@ -1,12 +1,9 @@
-import { getFeaturedProjects, getSite } from '$lib/content/load';
+import { getDefaultCover, getSite } from '$lib/content/load';
 import type { LayoutServerLoad } from './$types';
 
+// The shell every page needs: the name, URL, email and links, plus the default preview picture.
+// A page that shows more (Availability, its own lines) loads it in its own server load.
 export const load: LayoutServerLoad = () => {
-	// The default preview picture is the first Featured project's cover (plan P7); the loader checks
-	// that a Featured project exists.
-	const [first] = getFeaturedProjects();
-	return {
-		site: getSite(),
-		defaultCover: { slug: first.slug, src: first.cover.src, alt: first.cover.alt }
-	};
+	const { name, url, email, links } = getSite();
+	return { name, url, email, links, defaultCover: getDefaultCover() };
 };

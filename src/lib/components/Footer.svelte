@@ -1,26 +1,29 @@
 <script lang="ts">
 	import type { Site } from '$lib/content/schemas';
+	import { CV_PATH, PAGES } from '$lib/pages';
 
-	let { site }: { site: Site } = $props();
+	let { name, email, links }: Pick<Site, 'name' | 'email' | 'links'> = $props();
 
-	/** Social links shown in the footer, in this order, each only when `site.links` has one with that label. */
+	/** Social links shown in the footer, in this order, each only when `links` has one with that label. */
 	const SOCIAL_LABELS = ['LinkedIn', 'GitHub', 'itch.io'];
 	const socials = $derived(
-		SOCIAL_LABELS.flatMap((label) => site.links.filter((link) => link.label === label).slice(0, 1))
+		SOCIAL_LABELS.flatMap((label) => links.filter((link) => link.label === label).slice(0, 1))
 	);
+
+	const freelance = PAGES.find((page) => page.path === '/freelance/')!;
 </script>
 
 <footer class="footer">
 	<div class="container">
 		<ul>
-			<li><a href="mailto:{site.email}">{site.email}</a></li>
+			<li><a href="mailto:{email}">{email}</a></li>
 			{#each socials as link (link.label)}
 				<li><a href={link.url}>{link.label}</a></li>
 			{/each}
-			<li><a href="/Pedro_Pais_CV.pdf" download>Download CV</a></li>
-			<li><a href="/freelance/">Freelance</a></li>
+			<li><a href={CV_PATH} download>Download CV</a></li>
+			<li><a href={freelance.path}>{freelance.label}</a></li>
 		</ul>
-		<p class="legal">&copy; {site.name}. Code MIT, content all rights reserved.</p>
+		<p class="legal">&copy; {name}. Code MIT, content all rights reserved.</p>
 	</div>
 </footer>
 

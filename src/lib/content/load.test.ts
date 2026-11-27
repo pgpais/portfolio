@@ -12,6 +12,8 @@ import {
 	sortPublications,
 	sortTimeline,
 	getDeepDives,
+	getDefaultCover,
+	getFeaturedProjects,
 	getProjectTitle,
 	getSkillLabel,
 	newestFirst,
@@ -231,6 +233,15 @@ describe('accessors', () => {
 		expect(tryGetDeepDive('fixture-game', 'netcode')?.title).toBe('Netcode');
 		expect(tryGetDeepDive('fixture-game', 'nope')).toBeUndefined();
 		expect(tryGetDeepDive('nope', 'netcode')).toBeUndefined();
+	});
+
+	it('getDefaultCover returns the first Featured project cover with its slug', () => {
+		const featured = getFeaturedProjects()[0];
+		expect(getDefaultCover()).toEqual({
+			slug: featured.slug,
+			src: featured.cover.src,
+			alt: featured.cover.alt
+		});
 	});
 
 	it('getSkillLabel returns the label and throws on an unknown Skill tag', () => {
