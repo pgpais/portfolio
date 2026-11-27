@@ -1,9 +1,9 @@
 <script lang="ts">
 	import Breadcrumb from '$lib/components/Breadcrumb.svelte';
+	import ContributionList from '$lib/components/ContributionList.svelte';
 	import ExternalLink from '$lib/components/ExternalLink.svelte';
 	import Gallery from '$lib/components/Gallery.svelte';
 	import Seo from '$lib/components/Seo.svelte';
-	import SkillTags from '$lib/components/SkillTags.svelte';
 	import { formatPeriod, TYPE_LABELS, STATUS_LABELS } from '$lib/components/labels';
 	import type { PageProps } from './$types';
 
@@ -61,19 +61,7 @@
 
 	<section aria-labelledby="contributions">
 		<h2 id="contributions">Contributions</h2>
-		<ul class="contributions">
-			{#each project.contributions as contribution, index (index)}
-				<li id="contribution-{index + 1}">
-					<p>{contribution.text}</p>
-					<SkillTags tags={contribution.skills} linked />
-					{#if contribution.deepDive}
-						<p class="deep-dive">
-							<a href="/work/{project.slug}/{contribution.deepDive}/">Read the deep dive →</a>
-						</p>
-					{/if}
-				</li>
-			{/each}
-		</ul>
+		<ContributionList slug={project.slug} contributions={project.contributions} />
 	</section>
 
 	<section class="description" aria-labelledby="description">
@@ -163,17 +151,6 @@
 	}
 	section {
 		margin-bottom: var(--space-5);
-	}
-	.contributions {
-		display: grid;
-		gap: var(--space-3);
-	}
-	.contributions > li {
-		border-left: var(--project-accent-bar) solid var(--project-accent);
-		padding-left: var(--space-3);
-	}
-	.contributions p {
-		margin: 0 0 var(--space-2);
 	}
 	.description {
 		max-width: var(--project-prose-width);
