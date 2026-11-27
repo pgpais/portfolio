@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { pageLabel } from '$lib/pages';
+	import ExternalLink from '$lib/components/ExternalLink.svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import { authorList } from './research';
 	import type { PageProps } from './$types';
@@ -39,7 +40,7 @@
 					{/each}
 				</p>
 				<p class="actions">
-					<a class="button" href={publication.doi} rel="noopener">DOI</a>
+					<ExternalLink class="button" href={publication.doi}>DOI</ExternalLink>
 					{#if publication.pdfUrl}
 						<a class="button" href={publication.pdfUrl}>PDF</a>
 					{/if}
@@ -94,7 +95,7 @@
 		align-items: center;
 		gap: var(--space-2) var(--space-3);
 	}
-	.button {
+	.actions :global(.button) {
 		font-size: var(--step--1);
 		color: var(--color-text);
 		border: 1px solid var(--color-border);

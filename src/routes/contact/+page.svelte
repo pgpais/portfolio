@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { pageLabel } from '$lib/pages';
+	import ExternalLink from '$lib/components/ExternalLink.svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import { readParam } from '$lib/query';
 	import { tick } from 'svelte';
@@ -173,7 +174,7 @@
 		<ul>
 			<li><a href="mailto:{data.email}">{data.email}</a></li>
 			{#if data.linkedIn}
-				<li><a href={data.linkedIn.url}>{data.linkedIn.label}</a></li>
+				<li><ExternalLink href={data.linkedIn.url}>{data.linkedIn.label}</ExternalLink></li>
 			{/if}
 			<li><a href="/freelance/">{data.freelanceLine}</a></li>
 		</ul>

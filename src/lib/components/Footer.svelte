@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { Site } from '$lib/content/schemas';
+	import ExternalLink from './ExternalLink.svelte';
 	import { CV_PATH, PAGES } from '$lib/pages';
 
 	let { name, email, links }: Pick<Site, 'name' | 'email' | 'links'> = $props();
@@ -18,7 +19,7 @@
 		<ul>
 			<li><a href="mailto:{email}">{email}</a></li>
 			{#each socials as link (link.label)}
-				<li><a href={link.url}>{link.label}</a></li>
+				<li><ExternalLink href={link.url}>{link.label}</ExternalLink></li>
 			{/each}
 			<li><a href={CV_PATH} download>Download CV</a></li>
 			<li><a href={freelance.path}>{freelance.label}</a></li>

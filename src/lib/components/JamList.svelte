@@ -9,6 +9,7 @@
 </script>
 
 <script lang="ts">
+	import ExternalLink from './ExternalLink.svelte';
 	import { formatPeriod } from './labels';
 
 	let { jamEntries }: { jamEntries: JamListEntry[] } = $props();
@@ -19,7 +20,7 @@
 		<li>
 			<strong>{jam.title}</strong> · {jam.pitch} · {formatPeriod(jam.period)}
 			{#each jam.links as link (link.url)}
-				· <a href={link.url} rel="noopener">{link.label}</a>
+				· <ExternalLink href={link.url}>{link.label}</ExternalLink>
 			{/each}
 		</li>
 	{/each}

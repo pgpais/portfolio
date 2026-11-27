@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Breadcrumb from '$lib/components/Breadcrumb.svelte';
+	import ExternalLink from '$lib/components/ExternalLink.svelte';
 	import Gallery from '$lib/components/Gallery.svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import SkillTags from '$lib/components/SkillTags.svelte';
@@ -53,7 +54,7 @@
 	{#if project.links.length}
 		<ul class="links" aria-label="Links">
 			{#each project.links as link (link.url)}
-				<li><a href={link.url} rel="noopener" target="_blank">{link.label}</a></li>
+				<li><ExternalLink href={link.url}>{link.label}</ExternalLink></li>
 			{/each}
 		</ul>
 	{/if}
