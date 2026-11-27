@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import { PAGES } from '$lib/pages';
+	import { pageLabel } from '$lib/pages';
 	import Seo from '$lib/components/Seo.svelte';
 	import ProjectCard, { cardRows } from '$lib/components/ProjectCard.svelte';
 	import JamList from '$lib/components/JamList.svelte';
@@ -41,7 +41,7 @@
 </script>
 
 <Seo
-	page={PAGES.find((entry) => entry.path === '/work/')?.label}
+	page={pageLabel('/work/')}
 	description={data.description}
 	path="/work/"
 	siteUrl={data.url}

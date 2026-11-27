@@ -17,3 +17,10 @@ export const PAGES: PageEntry[] = [
 
 /** The CV file in `static/`. */
 export const CV_PATH = '/Pedro_Pais_CV.pdf';
+
+/** The label of a page in `PAGES`; throws for a path that is not in the list. */
+export function pageLabel(path: string): string {
+	const entry = PAGES.find((page) => page.path === path);
+	if (!entry) throw new Error(`No page ${path} in PAGES`);
+	return entry.label;
+}

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { PAGES } from '$lib/pages';
+	import { CV_PATH, pageLabel } from '$lib/pages';
 	import Seo from '$lib/components/Seo.svelte';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
@@ -7,7 +7,6 @@
 	import CvViewer from '$lib/components/CvViewer.svelte';
 	import JamList, { type JamListEntry } from '$lib/components/JamList.svelte';
 	import { formatPeriod, TYPE_LABELS, CATEGORY_LABELS } from '$lib/components/labels';
-	import { CV_PATH } from '$lib/pages';
 	import { history, parseOrder, type HistoryOrder } from './history';
 	import type { PageProps } from './$types';
 
@@ -37,7 +36,7 @@
 </script>
 
 <Seo
-	page={PAGES.find((entry) => entry.path === '/cv/')?.label}
+	page={pageLabel('/cv/')}
 	description={data.description}
 	path="/cv/"
 	siteUrl={data.url}

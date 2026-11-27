@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { PAGES } from '$lib/pages';
+	import { pageLabel } from '$lib/pages';
 	import Seo from '$lib/components/Seo.svelte';
 	import { page } from '$app/state';
 	import { tick } from 'svelte';
@@ -71,7 +71,7 @@
 </script>
 
 <Seo
-	page={PAGES.find((entry) => entry.path === '/contact/')?.label}
+	page={pageLabel('/contact/')}
 	description={data.description}
 	path="/contact/"
 	siteUrl={data.url}

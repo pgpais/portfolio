@@ -9,9 +9,9 @@ export type Reason = keyof typeof REASONS;
 /** The Web3Forms endpoint (Decision 0004). */
 export const SUBMIT_URL = 'https://api.web3forms.com/submit';
 
-/** The sender name on the emails: the host of the site URL. */
+/** The sender name on the emails: the host of the site URL, without `www.`. */
 export function fromName(siteUrl: string): string {
-	return new URL(siteUrl).host;
+	return new URL(siteUrl).host.replace(/^www\./, '');
 }
 
 /** The LinkedIn link, found by its URL host rather than its label. */

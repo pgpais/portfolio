@@ -75,8 +75,9 @@ describe('isCaptchaUnsolved', () => {
 });
 
 describe('fromName', () => {
-	it('is the host of the site URL', () => {
-		expect(fromName('https://www.example.com')).toBe('www.example.com');
+	it('is the host of the site URL without www.', () => {
+		expect(fromName('https://www.example.com')).toBe('example.com');
+		expect(fromName('https://example.com')).toBe('example.com');
 	});
 });
 
