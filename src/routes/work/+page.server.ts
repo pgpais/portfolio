@@ -14,7 +14,6 @@ export const load: PageServerLoad = () => {
 		description: getSite().work.description,
 		projects: getProjects().map(toCard),
 		jamEntries: getJamEntries().map(toJamRow),
-		skills,
-		skillLabels: Object.fromEntries(skills.map((skill) => [skill.id, skill.label]))
+		skills
 	};
 };

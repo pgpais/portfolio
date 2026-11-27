@@ -1,29 +1,25 @@
 import { describe, expect, it } from 'vitest';
-import { cardRows, cardTags, statusLink } from './ProjectCard.svelte';
+import { cardTags, statusLink } from './ProjectCard.svelte';
 
-const labels = { a: 'Alpha', b: 'Beta' };
+const tag = (id: string) => ({ id, label: id.toUpperCase() });
 
 describe('cardTags', () => {
-	it('shows the first four tags and counts the rest', () => {
-		const result = cardTags(['a', 'b', 'c', 'd', 'e', 'f'], labels);
-		expect(result.shown.map((tag) => tag.id)).toEqual(['a', 'b', 'c', 'd']);
+	it('shows the first four resolved tags and counts the rest', () => {
+		const result = cardTags(['a', 'b', 'c', 'd', 'e', 'f'].map(tag));
+		expect(result.shown.map((t) => t.id)).toEqual(['a', 'b', 'c', 'd']);
 		expect(result.extra).toBe(2);
 	});
-	it('uses the label, falling back to the id', () => {
-		expect(cardTags(['a', 'z'], labels).shown.map((tag) => tag.label)).toEqual(['Alpha', 'z']);
+	it('keeps each tag as given, with its label', () => {
+		expect(cardTags([tag('a'), tag('z')]).shown).toEqual([
+			{ id: 'a', label: 'A' },
+			{ id: 'z', label: 'Z' }
+		]);
 	});
 	it('has no extra when the tags fit', () => {
-		expect(cardTags(['a', 'b'], labels).extra).toBe(0);
+		expect(cardTags([tag('a'), tag('b')]).extra).toBe(0);
 	});
-});
-
-describe('cardRows', () => {
-	it('is 2 with no Contributions', () => {
-		expect(cardRows([])).toBe(2);
-		expect(cardRows([0, 0])).toBe(2);
-	});
-	it('is 2 plus the largest Contribution count', () => {
-		expect(cardRows([1, 3, 2])).toBe(5);
+	it('honours a custom limit', () => {
+		expect(cardTags([tag('a'), tag('b'), tag('c')], 1).extra).toBe(2);
 	});
 });
 

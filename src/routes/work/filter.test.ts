@@ -1,28 +1,29 @@
 import { describe, expect, it } from 'vitest';
-import type { JamEntry, Project, Skill } from '$lib/content/schemas';
-import { jamData, projectData } from '$lib/content/test-fixtures/content';
+import type { JamEntry, Skill } from '$lib/content/schemas';
+import { jamData } from '$lib/content/test-fixtures/content';
 import { filterWork, tagsInUse } from './filter';
 
-function project(slug: string, overrides: Record<string, unknown> = {}): Project {
-	return { ...projectData(overrides), slug } as unknown as Project;
+const tags = (ids: string[]) => ids.map((id) => ({ id, label: id }));
+
+/** A Project as `toCard` returns it: the Contributions' Skill tags are resolved. */
+function project(slug: string, contributions: { text: string; skills: string[] }[]) {
+	return {
+		slug,
+		contributions: contributions.map(({ text, skills }) => ({ text, skills: tags(skills) }))
+	};
 }
 
 const jam = (slug: string, skills: string[]): JamEntry =>
 	({ ...jamData, slug, skills }) as unknown as JamEntry;
 
-const godotOnly = project('godot-only'); // skills and Contribution: godot
-const mixed = project('mixed', {
-	skills: ['godot'],
-	contributions: [
-		{ text: 'Netcode.', skills: ['networking'] },
-		{ text: 'Menus.', skills: ['godot'] },
-		{ text: 'Sync.', skills: ['networking', 'godot'] }
-	]
-});
-const tagOnly = project('tag-only', {
-	skills: ['networking'],
-	contributions: [{ text: 'Menus.', skills: ['godot'] }]
-});
+const godotOnly = project('godot-only', [{ text: 'Built it.', skills: ['godot'] }]);
+const mixed = project('mixed', [
+	{ text: 'Netcode.', skills: ['networking'] },
+	{ text: 'Menus.', skills: ['godot'] },
+	{ text: 'Sync.', skills: ['networking', 'godot'] }
+]);
+// Its own skills would carry networking, but no Contribution does.
+const tagOnly = project('tag-only', [{ text: 'Menus.', skills: ['godot'] }]);
 const projects = [godotOnly, mixed, tagOnly];
 const jams = [jam('a-jam', ['unity']), jam('b-jam', ['networking'])];
 

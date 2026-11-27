@@ -257,8 +257,9 @@ export function getDefaultCover(): { slug: string; src: string; alt: string } {
 	return { slug: first.slug, src: first.cover.src, alt: first.cover.alt };
 }
 
-/** The Project fields a card and the Work filter need, as plain data a server load can return. */
+/** The Project fields a card and the Work filter need, as plain data a server load can return. Skill tags arrive resolved to `{ id, label }`. */
 export function toCard(project: Project) {
+	const resolve = (ids: string[]) => ids.map((id) => ({ id, label: getSkillLabel(id) }));
 	return {
 		slug: project.slug,
 		title: project.title,
@@ -268,10 +269,13 @@ export function toCard(project: Project) {
 		status: project.status,
 		type: project.type,
 		accent: project.accent,
-		skills: project.skills,
+		skills: resolve(project.skills),
 		links: project.links,
 		cover: project.cover,
-		contributions: project.contributions.map(({ text, skills }) => ({ text, skills }))
+		contributions: project.contributions.map(({ text, skills }) => ({
+			text,
+			skills: resolve(skills)
+		}))
 	};
 }
 

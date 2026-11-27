@@ -1,4 +1,4 @@
-import { getFeaturedProjects, getSite, getSkills, toCard } from '$lib/content/load';
+import { getFeaturedProjects, getSite, toCard } from '$lib/content/load';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = () => {
@@ -12,7 +12,6 @@ export const load: PageServerLoad = () => {
 			research: site.home.research
 		},
 		availability: site.availability,
-		projects: getFeaturedProjects().map(toCard),
-		skillLabels: Object.fromEntries(getSkills().map((skill) => [skill.id, skill.label]))
+		projects: getFeaturedProjects().map(toCard)
 	};
 };

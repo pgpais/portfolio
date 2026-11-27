@@ -2,9 +2,8 @@
 	import { pageLabel } from '$lib/pages';
 	import { readParam, setParam } from '$lib/query';
 	import Seo from '$lib/components/Seo.svelte';
-	import ProjectCard, { cardRows } from '$lib/components/ProjectCard.svelte';
+	import ProjectCardGrid from '$lib/components/ProjectCardGrid.svelte';
 	import JamList from '$lib/components/JamList.svelte';
-	import ContributionList from '$lib/components/ContributionList.svelte';
 	import { TYPE_LABELS } from '$lib/components/labels';
 	import { filterWork, tagsInUse } from './filter';
 	import type { PageProps } from './$types';
@@ -22,9 +21,9 @@
 		groups.flatMap((entry) => entry.tags).find((tag) => tag.id === skillParam)
 	);
 	const work = $derived(filterWork(data.projects, data.jamEntries, activeTag?.id));
-	// Contributions only show under a Skill tag filter; without one cards hug their summaries.
-	const rows = $derived(
-		activeTag ? cardRows(work.projects.map((p) => p.contributions.length)) : cardRows([])
+	// A card carries only the Contributions that match the filter.
+	const cards = $derived(
+		work.projects.map(({ project, contributions }) => ({ ...project, contributions }))
 	);
 
 	function choose(id: string) {
@@ -78,27 +77,14 @@
 
 <section aria-labelledby="projects-heading">
 	<h2 id="projects-heading" class="visually-hidden">Projects</h2>
-	<ul class="grid" style:--card-rows={rows}>
-		{#each work.projects as { project, contributions } (project.slug)}
-			<li>
-				<p class="type">{TYPE_LABELS[project.type]}</p>
-				{#snippet matching()}
-					<ContributionList
-						{contributions}
-						skillLabels={data.skillLabels}
-						label="Matching Contributions"
-					/>
-				{/snippet}
-				<ProjectCard
-					{project}
-					picture={project.picture}
-					skillLabels={data.skillLabels}
-					highlight={activeTag?.id}
-					children={activeTag ? matching : undefined}
-				/>
-			</li>
-		{/each}
-	</ul>
+	<!-- Contributions only show under a Skill tag filter; without one cards hug their summaries. -->
+	<ProjectCardGrid
+		{cards}
+		highlight={activeTag?.id}
+		showContributions={activeTag !== undefined}
+		contributionsLabel="Matching Contributions"
+		label={(card) => TYPE_LABELS[card.type]}
+	/>
 </section>
 
 {#if work.jamEntries.length > 0}
@@ -154,28 +140,6 @@
 	}
 	.showing:not(:has(*)) {
 		margin: 0;
-	}
-	.grid {
-		list-style: none;
-		margin: 0;
-		padding: 0;
-		display: grid;
-		gap: var(--card-gap);
-		grid-template-columns: repeat(auto-fill, minmax(min(var(--card-min-width), 100%), 1fr));
-	}
-	/* Each item's Kind label and card share rows across the grid row, so labels line up, cards in a
-	   row share one height and the Nth Contributions line up. */
-	.grid > li {
-		display: grid;
-		grid-row: span calc(var(--card-rows) + 1);
-		grid-template-rows: subgrid;
-		grid-template-columns: minmax(0, 1fr);
-		row-gap: 0;
-	}
-	.type {
-		margin: 0 0 var(--space-1);
-		font-size: var(--step--1);
-		color: var(--color-text-muted);
 	}
 	.jams {
 		padding-top: var(--space-5);

@@ -299,6 +299,12 @@ describe('projections', () => {
 		}
 	});
 
+	it('toCard returns resolved Skill tags for the card and each Contribution', () => {
+		const card = toCard(project('fixture-game'));
+		expect(card.skills).toEqual([{ id: 'godot', label: 'Godot' }]);
+		expect(card.contributions[0].skills).toEqual([{ id: 'godot', label: 'Godot' }]);
+	});
+
 	it('toJamRow returns exactly the row fields', () => {
 		expect(Object.keys(toJamRow(jam('jam-game', '2020'))).sort()).toEqual(
 			['links', 'period', 'pitch', 'skills', 'slug', 'title'].sort()

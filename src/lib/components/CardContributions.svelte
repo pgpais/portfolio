@@ -3,11 +3,9 @@
 
 	let {
 		contributions,
-		skillLabels,
 		label = 'Contributions'
 	}: {
-		contributions: { text: string; skills: string[] }[];
-		skillLabels: Record<string, string>;
+		contributions: { text: string; skills: { id: string; label: string }[] }[];
 		label?: string;
 	} = $props();
 </script>
@@ -17,10 +15,7 @@
 	{#each contributions as contribution, index (index)}
 		<li>
 			<p>{contribution.text}</p>
-			<SkillTags
-				label="Contribution skills"
-				tags={contribution.skills.map((id) => ({ id, label: skillLabels[id] ?? id }))}
-			/>
+			<SkillTags label="Contribution skills" tags={contribution.skills} />
 		</li>
 	{/each}
 </ul>

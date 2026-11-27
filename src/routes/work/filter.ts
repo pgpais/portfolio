@@ -2,12 +2,17 @@ import type { Skill } from '$lib/content/schemas';
 
 /** The Project fields the filter reads. */
 interface FilterableProject {
-	contributions: { skills: string[] }[];
+	contributions: { skills: { id: string }[] }[];
 }
 
 /** The Jam entry fields the filter reads. */
 interface FilterableJamEntry {
 	skills: string[];
+}
+
+/** Whether a Contribution carries the Skill tag. */
+function hasSkill(contribution: { skills: { id: string }[] }, skill: string): boolean {
+	return contribution.skills.some((tag) => tag.id === skill);
 }
 
 /** A Skill tag is known when a Contribution or a Jam entry carries it. */
@@ -18,7 +23,7 @@ function isInUse(
 ): boolean {
 	return (
 		projects.some((project) =>
-			project.contributions.some((contribution) => contribution.skills.includes(skill))
+			project.contributions.some((contribution) => hasSkill(contribution, skill))
 		) || jamEntries.some((jamEntry) => jamEntry.skills.includes(skill))
 	);
 }
@@ -43,9 +48,7 @@ export function filterWork<P extends FilterableProject, J extends FilterableJamE
 		projects: projects
 			.map((project) => ({
 				project,
-				contributions: project.contributions.filter((contribution) =>
-					contribution.skills.includes(skill)
-				)
+				contributions: project.contributions.filter((contribution) => hasSkill(contribution, skill))
 			}))
 			.filter((entry) => entry.contributions.length > 0),
 		jamEntries: jamEntries.filter((jamEntry) => jamEntry.skills.includes(skill))
