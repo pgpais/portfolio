@@ -5,12 +5,6 @@
 
 	let { name, email, links }: Pick<Site, 'name' | 'email' | 'links'> = $props();
 
-	/** Social links shown in the footer, in this order, each only when `links` has one with that label. */
-	const SOCIAL_LABELS = ['LinkedIn', 'GitHub', 'itch.io'];
-	const socials = $derived(
-		SOCIAL_LABELS.flatMap((label) => links.filter((link) => link.label === label).slice(0, 1))
-	);
-
 	const freelance = PAGES.find((page) => page.path === '/freelance/')!;
 </script>
 
@@ -18,7 +12,7 @@
 	<div class="container">
 		<ul>
 			<li><a href="mailto:{email}">{email}</a></li>
-			{#each socials as link (link.label)}
+			{#each links as link (link.url)}
 				<li><ExternalLink href={link.url}>{link.label}</ExternalLink></li>
 			{/each}
 			<li><a href={CV_PATH} download>Download CV</a></li>

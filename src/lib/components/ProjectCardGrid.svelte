@@ -17,7 +17,8 @@
 		highlight,
 		showContributions = false,
 		contributionsLabel,
-		label
+		label,
+		headingLevel = 3
 	}: {
 		/** Cards as `toCard` returns them, with their cover Picture. Each shows its own `contributions`. */
 		cards: (CardData & { picture: Picture })[];
@@ -28,6 +29,8 @@
 		contributionsLabel?: string;
 		/** A line above each card, e.g. its Type. */
 		label?: (card: CardData) => string;
+		/** Level of each card's title heading. */
+		headingLevel?: 2 | 3 | 4;
 	} = $props();
 
 	const counts = $derived(showContributions ? cards.map((card) => card.contributions.length) : []);
@@ -45,6 +48,7 @@
 				{highlight}
 				contributions={showContributions ? card.contributions : undefined}
 				{contributionsLabel}
+				{headingLevel}
 			/>
 		</li>
 	{/each}

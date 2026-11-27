@@ -68,14 +68,16 @@
 	</ul>
 {/if}
 
-<!-- Esc (native, with a keydown fallback), a backdrop click and the Close button all close it -->
-<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-<dialog bind:this={dialog} onclose={closed} onkeydown={keydown} aria-label={open?.alt ?? 'Image'}>
-	{#if open}
-		<enhanced:img src={open.picture} alt={open.alt} />
-	{/if}
-	<button type="button" class="close" bind:this={closeButton} onclick={close}>Close</button>
-</dialog>
+{#if items.length}
+	<!-- Esc (native, with a keydown fallback), a backdrop click and the Close button all close it -->
+	<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+	<dialog bind:this={dialog} onclose={closed} onkeydown={keydown} aria-label={open?.alt ?? 'Image'}>
+		{#if open}
+			<enhanced:img src={open.picture} alt={open.alt} />
+		{/if}
+		<button type="button" class="close" bind:this={closeButton} onclick={close}>Close</button>
+	</dialog>
+{/if}
 
 <style>
 	.gallery {

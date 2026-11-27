@@ -38,7 +38,8 @@
 		picture,
 		highlight,
 		contributions,
-		contributionsLabel
+		contributionsLabel,
+		headingLevel = 3
 	}: {
 		project: CardProject;
 		picture: Picture;
@@ -47,6 +48,8 @@
 		/** Shown below the summary, outside the title link. */
 		contributions?: CardData['contributions'];
 		contributionsLabel?: string;
+		/** Level of the title heading: 2 where the cards sit directly under the page's h1, else 3. */
+		headingLevel?: 2 | 3 | 4;
 	} = $props();
 
 	const tags = $derived(cardTags(project.skills));
@@ -65,7 +68,9 @@
 	<div class="body">
 		<div class="heading">
 			<!-- The title link's ::after covers the whole card, so a click anywhere opens the Project. -->
-			<h3><a class="title-link" href="/work/{project.slug}/">{project.title}</a></h3>
+			<svelte:element this={`h${headingLevel}`} class="title">
+				<a class="title-link" href="/work/{project.slug}/">{project.title}</a>
+			</svelte:element>
 			<span class="status">
 				{#if link}
 					<ExternalLink href={link.url} label="{status}, open on {link.label}"
@@ -183,13 +188,13 @@
 	.status:not(:has(a)) {
 		pointer-events: none;
 	}
-	h3,
+	.title,
 	.pitch {
 		display: -webkit-box;
 		-webkit-box-orient: vertical;
 		overflow: hidden;
 	}
-	h3 {
+	.title {
 		flex: 1;
 		min-width: 0;
 		font-size: var(--step-2);
