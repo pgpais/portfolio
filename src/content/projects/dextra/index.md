@@ -1,16 +1,16 @@
 ---
-title: "Dextra"
-pitch: "Arcade-style puzzle game developed in Unity where the player can only turn right."
+title: 'Dextra'
+pitch: 'Arcade-style puzzle game developed in Unity where the player can only turn right.'
 status: released
 featured: true
 order: 3
 type: game
-role: "Gameplay Programmer"
+role: 'Gameplay Programmer'
 accent: '#00bfff'
-teamSize: 1  # DRAFT
+teamSize: 5
 period:
-  start: '2025'
-  end: '2025' # DRAFT: end year
+  start: '2023'
+  end: '2025'
 skills:
   - unity
   - csharp
@@ -19,22 +19,22 @@ skills:
   - tool-development
 cover:
   src: media/dextra-gameplay.png
-  alt: "DRAFT: Gameplay"
+  alt: 'Gameplay'
 media:
   - src: media/dextra-gameplay.webm
-    alt: "DRAFT: Gameplay"
+    alt: 'Gameplay'
 links:
-  - label: "Itch.io"
-    url: "https://kipset.itch.io/dextra"
+  - label: 'Itch.io'
+    url: 'https://kipset.itch.io/dextra'
 contributions:
-  - text: "Built the player controller and movement for the \"turn right only\" mechanic"
-    skills: [unity, csharp, gameplay-programming]  # DRAFT
-  - text: "Designed modular Unity components for hazards, collectibles and interactables"
-    skills: [unity, csharp, gameplay-programming]  # DRAFT
-  - text: "Built editor tools that cut level-creation time for designers"
-    skills: [unity, tool-development]  # DRAFT
-  - text: "Prototyped and refined puzzle mechanics and game feel with designers"
-    skills: [game-design, gameplay-programming]  # DRAFT
+  - text: 'Built the player controller and movement for the "turn right only" mechanic'
+    skills: [unity, csharp, gameplay-programming]
+  - text: 'Designed modular Unity components for hazards, collectibles and interactables'
+    skills: [unity, csharp, gameplay-programming]
+  - text: 'Built tools and improved designers workflow'
+    skills: [unity, tool-development]
+  - text: 'Prototyped and refined puzzle mechanics and game feel with designers'
+    skills: [game-design, gameplay-programming]
 ---
 
 An arcade-style puzzle game developed in Unity where the player can only rotate to the right. The game challenges players to master timing, dexterity and spatial awareness through increasingly complex levels. I contributed to the core gameplay implementation, including player movement, gameplay systems, interactive objects and level design tooling, helping create a smooth iteration workflow during development.
