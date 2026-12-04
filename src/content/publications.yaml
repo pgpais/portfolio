@@ -1,34 +1,56 @@
 - id: interplay-family-gaming
   title: The Interplay of Family Life and Digital Gaming
   venue: 'Games: Research and Practice'
-  year: '2022' # DRAFT
-  authors: ['DRAFT: Pedro Pais']
+  year: '2025'
+  authors: ['Pedro Pais', 'David Gonçalves', 'João Guerreiro', 'André Rodrigues']
   doi: https://doi.org/10.1145/3760426
   pdf: interplay-family-gaming.pdf
 - id: family-play
   title: Promoting Family Play through Asymmetric Game Design
   venue: "Computer-Supported Cooperative Work '24"
-  year: '2023' # DRAFT
-  authors: ['DRAFT: Pedro Pais']
+  year: '2024'
+  authors:
+    [
+      'Pedro Pais',
+      'David Gonçalves',
+      'Kathrin Gerling',
+      'Teresa Romão',
+      'Tiago Guerreiro',
+      'André Rodrigues'
+    ]
   doi: https://doi.org/10.1145/3637392
   project: koala-boutique
 - id: lfcg
   title: Living Framework for Understanding Cooperative Games
   venue: "CHI '24"
-  year: '2024' # DRAFT
-  authors: ['DRAFT: Pedro Pais']
+  year: '2024'
+  authors:
+    [
+      'Pedro Pais',
+      'David Gonçalves',
+      'Daniel Reis',
+      'João Godinho',
+      'João Morais',
+      'Manuel Piçarra',
+      'Pedro Trindade',
+      'Dmitry Alexandrovsky',
+      'Kathrin Gerling',
+      'João Guerreiro',
+      'André Rodrigues'
+    ]
   doi: https://doi.org/10.1145/3613904.3641953
   project: lfcg
 - id: zelda-cane
   title: '"My Zelda Cane": Strategies Used by Blind Players to Play Visual-Centric Digital Games'
   venue: "CHI '23"
-  year: '2022' # DRAFT
-  authors: ['DRAFT: Pedro Pais']
+  year: '2023'
+  authors: ['David Gonçalves', 'Manuel Piçarra', 'Pedro Pais', 'João Guerreiro', 'André Rodrigues']
   doi: https://doi.org/10.1145/3544548.3580702
   award: "CHI '23 Best Paper Award"
 - id: social-gaming
   title: 'Social gaming: A systematic review'
   venue: 'Computers in Human Behavior, Volume 147, 2023'
-  year: '2022' # DRAFT
-  authors: ['DRAFT: Pedro Pais']
+  year: '2023'
+  authors:
+    ['David Gonçalves', 'Pedro Pais', 'Kathrin Gerling', 'Tiago Guerreiro', 'André Rodrigues']
   doi: https://doi.org/10.1016/j.chb.2023.107851
