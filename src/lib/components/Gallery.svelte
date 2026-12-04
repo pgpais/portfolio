@@ -124,6 +124,10 @@
 	}
 	dialog :global(img) {
 		display: block;
+		/* enhanced:img sets width/height attributes; with both auto the max-* limits scale it
+		   without breaking its aspect ratio */
+		width: auto;
+		height: auto;
 		max-width: 100%;
 		max-height: calc(var(--viewer-max-height) - var(--viewer-caption-room));
 		margin-inline: auto;
