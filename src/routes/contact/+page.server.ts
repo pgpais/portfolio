@@ -4,12 +4,12 @@ import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = () => {
 	const site = getSite();
-	const { formKey, budgets, timelines } = site.contact;
+	const { formKey, timelines } = site.contact;
 	return {
 		email: site.email,
 		linkedIn: findLinkedIn(site.links),
 		availability: site.availability,
-		contact: { formKey, budgets, timelines },
+		contact: { formKey, timelines },
 		description: site.contact.description,
 		freelanceLine: site.contact.freelanceLine
 	};

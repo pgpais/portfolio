@@ -6,6 +6,7 @@ import {
 	getSkillLabel,
 	getTestimonials
 } from '$lib/content/load';
+import { startingFromText } from './freelance';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = () => {
@@ -20,8 +21,7 @@ export const load: PageServerLoad = () => {
 		description: site.freelance.description,
 		contactLine: site.freelance.contactLine,
 		engagements: site.freelance.engagements,
-		startingFrom: site.freelance.startingFrom,
-		startingFromText: site.freelance.startingFromText,
+		startingLine: startingFromText(site.freelance.startingFromText, site.freelance.startingFrom),
 		services: getServices().map((service) => ({
 			id: service.id,
 			title: service.title,

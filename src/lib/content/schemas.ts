@@ -115,7 +115,6 @@ export const ContactSchema = v.strictObject({
 	description: text,
 	freelanceLine: text,
 	formKey: v.pipe(v.string(), v.uuid('must be a UUID')),
-	budgets: textList('budget'),
 	timelines: textList('timeline')
 });
 
@@ -132,7 +131,9 @@ const FreelancePageSchema = v.strictObject({
 	description: text,
 	intro: text,
 	engagements: v.pipe(v.array(EngagementSchema), v.minLength(1, 'needs at least one Engagement')),
-	startingFrom: v.pipe(v.number(), v.integer(), v.minValue(1, 'must be a positive integer')),
+	startingFrom: v.optional(
+		v.pipe(v.number(), v.integer(), v.minValue(1, 'must be a positive integer'))
+	),
 	startingFromText: v.pipe(
 		text,
 		v.check((value) => value.includes('{amount}'), 'must contain {amount}')

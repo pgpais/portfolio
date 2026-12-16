@@ -270,11 +270,12 @@ describe('Site schema freelance fields', () => {
 
 	const freelance = (overrides: Record<string, unknown>) => {
 		const base = parseYaml(siteYaml) as { freelance: Record<string, unknown> };
-		return site({ freelance: { ...base.freelance, ...overrides } });
+		return { ...site({}), freelance: { ...base.freelance, ...overrides } };
 	};
 
-	it('refuses a missing startingFrom', () => {
-		expect(issues(SiteSchema, freelance({ startingFrom: undefined }))).toHaveLength(1);
+	it('accepts a missing startingFrom', () => {
+		const { startingFrom: _startingFrom, ...rest } = freelance({}).freelance;
+		expect(issues(SiteSchema, site({ freelance: rest }))).toEqual([]);
 	});
 
 	it('refuses a non-positive startingFrom', () => {
@@ -351,10 +352,8 @@ describe('Contact schema', () => {
 		]);
 	});
 
-	it('refuses empty budgets', () => {
-		expect(issues(SiteSchema, site({ budgets: [] }))).toEqual([
-			'contact.budgets: needs at least one budget'
-		]);
+	it('refuses the old budgets key', () => {
+		expect(issues(SiteSchema, site({ budgets: ['Under 2000'] }))).toHaveLength(1);
 	});
 
 	it('refuses empty timelines', () => {

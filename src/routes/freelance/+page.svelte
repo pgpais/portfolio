@@ -3,7 +3,7 @@
 	import { workSkillHref } from '$lib/query';
 	import LeftBarEntry from '$lib/components/LeftBarEntry.svelte';
 	import Seo from '$lib/components/Seo.svelte';
-	import { freelanceStatus, startingFromText } from './freelance';
+	import { freelanceStatus } from './freelance';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -66,7 +66,9 @@
 		{/each}
 	</ul>
 
-	<p class="starting">{startingFromText(data.startingFromText, data.startingFrom)}</p>
+	{#if data.startingLine}
+		<p>{data.startingLine}</p>
+	{/if}
 	<p>
 		<a href="/contact/?reason=freelance">{data.contactLine}</a>
 	</p>
@@ -131,8 +133,8 @@
 		flex-wrap: wrap;
 		gap: var(--space-1) var(--space-3);
 	}
-	.starting {
-		margin-top: var(--space-4);
+	.engagements {
+		margin-bottom: var(--space-4);
 	}
 	figure {
 		margin: 0;

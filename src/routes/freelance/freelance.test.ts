@@ -33,4 +33,8 @@ describe('startingFromText', () => {
 	it('has no separator under a thousand', () => {
 		expect(startingFromText(TEMPLATE, 500)).toBe('Projects usually start from €500.');
 	});
+
+	it('gives no line without an amount', () => {
+		expect(startingFromText(TEMPLATE, undefined)).toBeUndefined();
+	});
 });

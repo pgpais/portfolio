@@ -34,19 +34,13 @@ freelance:
       summary: 'DRAFT: Full or part time, paid by the day.'
     - title: 'DRAFT: Short paid consultation'
       summary: 'DRAFT: A paid session to review your design or code. No equity-only or revenue-share deals.'
-  startingFrom: 2000 # DRAFT
+  # startingFrom: 2000 (euros; the line below shows only when this is set)
   startingFromText: Projects usually start from €{amount}.
   contactLine: Get in touch →
 contact:
   description: 'Gameplay & multiplayer programmer for co-op games' # DRAFT: description
   freelanceLine: Hiring for freelance work? See what I offer →
   formKey: 9278f314-08db-475f-a7f6-297c5d0bdeca
-  budgets:
-    - 'DRAFT: Under €2,000'
-    - 'DRAFT: €2,000–5,000'
-    - 'DRAFT: €5,000–15,000'
-    - 'DRAFT: Over €15,000'
-    - 'DRAFT: Not sure yet'
   timelines:
     - 'DRAFT: As soon as possible'
     - 'DRAFT: Within a month'

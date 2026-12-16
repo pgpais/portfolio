@@ -88,8 +88,6 @@ contact:
   description: Contact description.
   freelanceLine: See what I offer.
   formKey: 11111111-1111-4111-8111-111111111111
-  budgets:
-    - Under 2000
   timelines:
     - Flexible
 `;

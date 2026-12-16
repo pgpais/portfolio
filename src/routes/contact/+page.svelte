@@ -126,12 +126,7 @@
 				{#if reason === 'freelance'}
 					<div class="field">
 						<label for="budget">Budget</label>
-						<select id="budget" name="budget">
-							<option value=""></option>
-							{#each data.contact.budgets as budget (budget)}
-								<option value={budget}>{budget}</option>
-							{/each}
-						</select>
+						<input id="budget" name="budget" type="text" autocomplete="off" />
 					</div>
 					<div class="field">
 						<label for="timeline">Timeline</label>

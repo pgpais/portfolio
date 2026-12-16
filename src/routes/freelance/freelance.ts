@@ -12,7 +12,8 @@ export function freelanceStatus(availability: Availability): string {
 	return STATUS_LINES[availability.freelance];
 }
 
-/** The `startingFromText` template with `{amount}` filled in: "Projects usually start from €2,000." (en grouping, no decimals). */
-export function startingFromText(template: string, euros: number): string {
+/** The `startingFromText` template with `{amount}` filled in: "Projects usually start from €2,000." (en grouping, no decimals). No line without an amount. */
+export function startingFromText(template: string, euros: number | undefined): string | undefined {
+	if (euros === undefined) return undefined;
 	return template.replace('{amount}', euros.toLocaleString('en-GB', { maximumFractionDigits: 0 }));
 }
