@@ -21,7 +21,14 @@
 
 <h1>Freelance</h1>
 
-<p class="intro">{data.intro}</p>
+<div class="intro">
+	{#each data.intro as paragraph, index (index)}
+		<p>{paragraph}</p>
+	{/each}
+	{#if data.introNote}
+		<p class="note">{data.introNote}</p>
+	{/if}
+</div>
 <p class="status">{freelanceStatus(data.availability)}</p>
 
 <section aria-labelledby="services-heading">
@@ -101,6 +108,9 @@
 	.intro {
 		max-width: var(--prose-width);
 		margin-bottom: var(--space-2);
+	}
+	.note {
+		color: var(--color-text-muted);
 	}
 	.status {
 		color: var(--color-text-muted);

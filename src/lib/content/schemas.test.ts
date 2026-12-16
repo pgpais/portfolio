@@ -290,6 +290,22 @@ describe('Site schema freelance fields', () => {
 		]);
 	});
 
+	it('accepts an intro of several paragraphs and an introNote', () => {
+		expect(
+			issues(SiteSchema, freelance({ intro: ['First.', 'Second.'], introNote: 'A note.' }))
+		).toEqual([]);
+	});
+
+	it('refuses a single-string intro', () => {
+		expect(issues(SiteSchema, freelance({ intro: 'One paragraph.' }))).toHaveLength(1);
+	});
+
+	it('refuses an empty intro', () => {
+		expect(issues(SiteSchema, freelance({ intro: [] }))).toEqual([
+			'freelance.intro: needs at least one paragraph'
+		]);
+	});
+
 	it('refuses the old flat researchIntro key', () => {
 		expect(issues(SiteSchema, site({ researchIntro: 'An intro.' }))).toHaveLength(1);
 	});

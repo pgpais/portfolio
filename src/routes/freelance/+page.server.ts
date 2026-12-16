@@ -17,6 +17,7 @@ export const load: PageServerLoad = () => {
 	// The build's reference checks guarantee every lookup below resolves.
 	return {
 		intro: site.freelance.intro,
+		introNote: site.freelance.introNote,
 		availability: site.availability,
 		description: site.freelance.description,
 		contactLine: site.freelance.contactLine,

@@ -1,6 +1,6 @@
 ---
 title: Boioshies
-pitch: Physics based co-op puzzle game with precision inputs and at times infuriating challenges.
+pitch: 'A physics co-op puzzle game for two, on the couch or online, where you line up your shots and play them out together.'
 status: in-development
 featured: true
 order: 1
@@ -26,14 +26,16 @@ media: []
 links:
   - label: Steam
     url: https://store.steampowered.com/app/5320020
-outcome: 'In development; Steam page live.'
+outcome: 'Steam page live, with release planned for 2027.'
 contributions:
-  - text: "Built core gameplay objects: TargetBalls and Pockets"
+  - text: "Designed the online co-op networking on Godot's multiplayer API over Steam with GodotSteam. Each player simulates their own ball for instant control, while the host owns the shared state."
+    skills: [networking, multiplayer, steamworks, godot, csharp]
+  - text: 'Removed input lag for the joining player by replacing host correction with owner authority and host-validated claims. Tested at a 100 ms round trip with simulated latency, jitter and packet loss.'
+    skills: [networking, multiplayer, gameplay-programming]
+  - text: 'Built the core physics-based gameplay interactions, including target balls and pockets.'
     skills: [gameplay-programming, godot, csharp]
-  - text: "Integrated the game with Steamworks"
-    skills: [steamworks]
-  - text: "Implementing networking with the GodotSteam plugin"
-    skills: [networking, multiplayer, godot]
 ---
 
-In this two player co-op campaign, puzzle game with precision inputs and at times infuriating challenges you and your play partner will take control of Boio and Oshie. Together Boio and Oshi will face the 10 trials of each of the 20 Boishie Gods to earn their place as rightful by their side.
+Boioshies is a co-op game for two, played on the couch or online with Steam friends. As Boio and Oshi, you face the trials of the Boioshie Gods. You line up your moves in sequence, then set them off together and try to pocket every ball before time runs out. If you don't finish in time, you start the trial again.
+
+I'm the lead programmer in a team of five at Angry Scientist, working in Godot with C#.

@@ -129,7 +129,8 @@ const ResearchPageSchema = v.strictObject({ description: text, intro: v.optional
 const CvPageSchema = v.strictObject({ description: text, hiringLine: text });
 const FreelancePageSchema = v.strictObject({
 	description: text,
-	intro: text,
+	intro: v.pipe(v.array(text), v.minLength(1, 'needs at least one paragraph')),
+	introNote: v.optional(text),
 	engagements: v.pipe(v.array(EngagementSchema), v.minLength(1, 'needs at least one Engagement')),
 	startingFrom: v.optional(
 		v.pipe(v.number(), v.integer(), v.minValue(1, 'must be a positive integer'))

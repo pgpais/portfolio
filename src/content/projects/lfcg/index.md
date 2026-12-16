@@ -29,7 +29,7 @@ links:
     url: 'https://github.com/pgpais/live-framework-for-cooperative-games'
 contributions:
   - text: 'Designed data structure for framework'
-    skills: [svelte, ts, tailwind, supabase] # DRAFT
+    skills: [game-design, svelte, ts, tailwind, supabase]
   - text: 'Implemented report creation system'
     skills: [svelte, ts, tailwind, supabase]
   - text: 'Implemented authentication with Github'

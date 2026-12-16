@@ -78,7 +78,8 @@ cv:
   hiringLine: Hiring? Get in touch.
 freelance:
   description: Freelance description.
-  intro: Remote work.
+  intro:
+    - Remote work.
   engagements:
     - { title: Milestones, summary: Fixed scope. }
   startingFrom: 2000
