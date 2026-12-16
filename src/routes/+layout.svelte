@@ -6,7 +6,7 @@
 
 	let { children, data } = $props();
 
-	// The name slide contract (Decision 0023 point 8). Three parts work together:
+	// The name slide contract. Three parts work together:
 	// - `data-navigated`, set on <html> below at the first client-side navigation, ends the home
 	//   first-load animation (home's `name-in`) for the rest of the visit.
 	// - The view-transition name `site-name` is on the Header's name link and on home's h1, so the

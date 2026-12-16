@@ -1,5 +1,5 @@
 /*
- * Design tokens (Decisions 0024 and 0028). Every colour, size and duration is a custom property here.
+ * Design tokens. Every colour, size and duration is a custom property here.
  * Dark neutral is the default on :root, whatever the OS setting. Light neutral applies only
  * under [data-theme='light'], when the visitor picks it.
  */

@@ -1,6 +1,6 @@
 import type { Availability } from '$lib/content/schemas';
 
-/** Fixed wording for the status line under the intro (plan P7). */
+/** Fixed wording for the status line under the intro. */
 const STATUS_LINES: Record<Availability['freelance'], string> = {
 	available: 'Taking new projects.',
 	limited: 'Limited availability: taking a small number of projects.',

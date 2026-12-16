@@ -34,7 +34,7 @@ export const LinkSchema = v.strictObject({
 const mediaSrc = v.pipe(
 	v.string(),
 	v.nonEmpty('must not be empty'),
-	v.check((src) => !EXTERNAL.test(src), 'external media is not allowed (Decision 0007)')
+	v.check((src) => !EXTERNAL.test(src), 'external media is not allowed')
 );
 
 export const CoverSchema = v.strictObject({ src: mediaSrc, alt: text });

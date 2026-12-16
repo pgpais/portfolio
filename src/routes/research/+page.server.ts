@@ -3,7 +3,7 @@ import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = () => {
 	const site = getSite();
-	// getPublications() is already newest first (Decision 0016).
+	// getPublications() is already newest first.
 	const titles = new Map(getProjects().map((project) => [project.slug, project.title]));
 	return {
 		intro: site.research.intro,

@@ -6,7 +6,7 @@ export const REASONS = {
 
 export type Reason = keyof typeof REASONS;
 
-/** The Web3Forms endpoint (Decision 0004). */
+/** The Web3Forms endpoint. */
 export const SUBMIT_URL = 'https://api.web3forms.com/submit';
 
 /** The sender name on the emails: the host of the site URL, without `www.`. */

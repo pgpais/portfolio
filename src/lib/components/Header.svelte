@@ -4,7 +4,7 @@
 		return pathname.startsWith(path.replace(/\/$/, ''));
 	}
 
-	/** The Header shows the name on every page except home, where the intro's h1 holds it (Decision 0022). */
+	/** The Header shows the name on every page except home, where the intro's h1 holds it. */
 	export function showsName(pathname: string): boolean {
 		return pathname !== '/';
 	}

@@ -2,7 +2,4 @@ build
 .svelte-kit
 node_modules
 pnpm-lock.yaml
-docs
-plans
-reports
-CLAUDE.md
+CLAUDE.local.md

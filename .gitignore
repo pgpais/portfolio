@@ -9,8 +9,7 @@ vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 .mcp.json
 
-# Claude local state (contract and rules are tracked)
-!/.claude/
-/.claude/*
-!/.claude/rules/
+# Project docs and Claude files live outside the repo
+CLAUDE.md
 CLAUDE.local.md
+/.claude/

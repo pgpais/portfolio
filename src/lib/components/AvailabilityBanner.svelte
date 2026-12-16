@@ -2,7 +2,7 @@
 	import type { Availability } from '$lib/content/schemas';
 	import { formatMonth } from './labels';
 
-	/** Clause templates (Decisions 0011, 0013). The wording is built from the setting, not per state. */
+	/** Clause templates. The wording is built from the setting, not per state. */
 	export function permanentClause(availability: Availability): string | undefined {
 		if (availability.jobs !== 'open') return undefined;
 		const clause = availability.relocation

@@ -46,7 +46,7 @@ describe('Project and Jam entry schemas', () => {
 		const text = problemText(
 			projectData({ media: [{ src: 'https://example.com/a.png', alt: 'A' }] })
 		);
-		expect(text).toContain('media.0.src: external media is not allowed (Decision 0007)');
+		expect(text).toContain('media.0.src: external media is not allowed');
 	});
 
 	it('refuses media missing alt', () => {
