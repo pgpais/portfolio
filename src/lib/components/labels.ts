@@ -33,7 +33,7 @@ export const TYPE_LABELS: Record<Project['type'], string> = {
 };
 
 export const CATEGORY_LABELS: Record<TimelineEntry['category'], string> = {
-	phd: 'PhD',
+	phd: 'Research',
 	scholarship: 'Scholarship',
 	teaching: 'Teaching',
 	'student-group': 'Student group',

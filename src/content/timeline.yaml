@@ -1,13 +1,13 @@
 - id: phd
-  title: PhD in Computer Science (Interrupted)
-  organisation: Fundação para a Ciência e Tecnologia
+  title: Researcher in Cooperative Game Design
+  organisation: LASIGE, University of Lisbon
   category: phd
   period: { start: '2022', end: '2025' }
-  summary: Research on cooperative games, their design structures, how they affect players, and how they can be designed to promote positive social interactions.
+  summary: Research on cooperative games, their design structures, how they affect players, and how they can be designed to promote positive social interactions. Continued contributing to the LEMON project.
 - id: playfam
-  title: "PlayFam - Plug n' Play: Exploring Asymmetry and Modularity for Inclusive Game Design"
-  organisation: Fundação para a Ciência e Tecnologia
-  category: scholarship
+  title: 'PlayFam: Exploring Asymmetry and Modularity for Inclusive Game Design'
+  organisation: LASIGE, University of Lisbon
+  category: phd
   period: { start: '2023', end: '2024' }
   summary: "In this project, we explored how to decouple the gameplay experience to cater to different sets of constraints simultaneously, while maintaining the benefits of shared play. PlayFam's ultimate goal was to enable any two or more people to play together. The project culminated in a comprehensive framework (LFCG) that has the potential to impact how inclusive game design is approached, informing the work of researchers (e.g., to explore wider benefits of shared play) and designers/developers in industry wishing to design games that bring different players together."
 - id: lemon-fct
@@ -15,7 +15,7 @@
   organisation: Fundação para a Ciência e Tecnologia
   category: scholarship
   period: { start: '2021', end: '2022' }
-  summary: Developed Android app for handwriting analysis study; Integrated Firebase.
+  summary: Built the Android app that recorded participants' handwriting in real time for a study on letter learning, with a Firebase backend.
 - id: ddj-workshops
   title: Game Development Workshops
   organisation: University of Lisbon
