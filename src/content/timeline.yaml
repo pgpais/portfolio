@@ -41,7 +41,7 @@
   period: { start: '2017', end: '2018' }
   summary: Teaching children how to code in a fun and engaging way. Focused on game development with Unity and Fusion. Also taught android development.
 - id: masters
-  title: Integrated Masters in Computer Science
+  title: Integrated Master in Computer Science and Engineering
   organisation: NOVA School of Science and Technology
   category: education
   period: { start: '2015', end: '2021' }
