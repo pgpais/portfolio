@@ -30,7 +30,7 @@ outcome: 'Steam page live, with release planned for 2027.'
 contributions:
   - text: "Designed the online co-op networking on Godot's multiplayer API over Steam with GodotSteam. Each player simulates their own ball for instant control, while the host owns the shared state."
     skills: [networking, multiplayer, steamworks, godot, csharp]
-  - text: 'Removed input lag for the joining player by replacing host correction with owner authority and host-validated claims. Tested at a 100 ms round trip with simulated latency, jitter and packet loss.'
+  - text: 'Removed input lag for the joining player by replacing host correction with owner authority and host-validated claims.'
     skills: [networking, multiplayer, gameplay-programming]
   - text: 'Built the core physics-based gameplay interactions, including target balls and pockets.'
     skills: [gameplay-programming, godot, csharp]
